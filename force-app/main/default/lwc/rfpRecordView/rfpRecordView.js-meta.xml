@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <objects>
+                <object>RFP__c</object>
+            </objects>
+            <property name="maxWidth" type="String" label="Max Width (px, %, vw)" description="Max width of the component (e.g. 1400px, 100%, 90vw)" default="100%"/>
+            <property name="minHeight" type="String" label="Min Height (px, vh)" description="Min height of the component (e.g. 900px, 100vh)" default="auto"/>
+        </targetConfig>
+    </targetConfigs>
+    <masterLabel>RFP Record View</masterLabel>
+    <description>Full-page RFP record view with AI Classification, Distribute actions, and hotel line items table.</description>
+</LightningComponentBundle>

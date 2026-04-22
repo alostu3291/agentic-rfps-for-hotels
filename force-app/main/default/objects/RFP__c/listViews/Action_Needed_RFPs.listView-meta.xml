@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Action_Needed_RFPs</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Due_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Sent</value>
+    </filters>
+    <label>New RFPs Awaiting Participation</label>
+</ListView>

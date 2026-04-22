@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RFP_Custom_Questions</fullName>
+    <columns>NAME</columns>
+    <columns>Custom_Question_1__c</columns>
+    <columns>Custom_Question_2__c</columns>
+    <columns>Custom_Question_3__c</columns>
+    <filterScope>Mine</filterScope>
+    <label>RFP Custom Questions</label>
+</ListView>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bids_in_Review</fullName>
+    <columns>NAME</columns>
+    <columns>Current_Rate__c</columns>
+    <columns>Proposed_Rate__c</columns>
+    <columns>Estimated_Revenue__c</columns>
+    <columns>Estimated_Room_Nights__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>OBJECT_ID</field>
+        <operation>equals</operation>
+        <value>a0EKY000006YwOr</value>
+    </filters>
+    <label>Bids in Review</label>
+</ListView>

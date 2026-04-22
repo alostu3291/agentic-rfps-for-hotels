@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RFPs_Corporate_Negotiation_Review</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Due_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>In_Negotiation__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>RFPs Corporate Negotiation Review</label>
+</ListView>

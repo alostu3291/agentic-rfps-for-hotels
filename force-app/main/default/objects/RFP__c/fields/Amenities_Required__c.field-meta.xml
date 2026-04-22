@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Amenities_Required__c</fullName>
+    <label>Amenities Required</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Breakfast</fullName>
+                <default>false</default>
+                <label>Breakfast</label>
+            </value>
+            <value>
+                <fullName>HSIA</fullName>
+                <default>false</default>
+                <label>HSIA</label>
+            </value>
+            <value>
+                <fullName>WiFi</fullName>
+                <default>false</default>
+                <label>WiFi</label>
+            </value>
+            <value>
+                <fullName>Fitness</fullName>
+                <default>false</default>
+                <label>Fitness</label>
+            </value>
+            <value>
+                <fullName>Early Checkout</fullName>
+                <default>false</default>
+                <label>Early Checkout</label>
+            </value>
+            <value>
+                <fullName>Late Cancelation</fullName>
+                <default>false</default>
+                <label>Late Cancelation</label>
+            </value>
+            <value>
+                <fullName>Airport Transportation</fullName>
+                <default>false</default>
+                <label>Airport Transportation</label>
+            </value>
+            <value>
+                <fullName>Office Transportation</fullName>
+                <default>false</default>
+                <label>Office Transportation</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

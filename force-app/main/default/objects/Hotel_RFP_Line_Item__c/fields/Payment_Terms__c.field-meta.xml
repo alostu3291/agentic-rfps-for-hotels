@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Terms__c</fullName>
+    <label>Payment Terms</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Direct Bill</fullName>
+                <default>false</default>
+                <label>Direct Bill</label>
+            </value>
+            <value>
+                <fullName>Credit Card at Checkout</fullName>
+                <default>false</default>
+                <label>Credit Card at Checkout</label>
+            </value>
+            <value>
+                <fullName>Corporate Card</fullName>
+                <default>false</default>
+                <label>Corporate Card</label>
+            </value>
+            <value>
+                <fullName>Net 30</fullName>
+                <default>false</default>
+                <label>Net 30</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

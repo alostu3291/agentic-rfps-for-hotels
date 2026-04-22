@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Amenities_Included__c</fullName>
+    <label>Amenities Included</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Complimentary Breakfast</fullName>
+                <default>false</default>
+                <label>Complimentary Breakfast</label>
+            </value>
+            <value>
+                <fullName>WiFi</fullName>
+                <default>false</default>
+                <label>WiFi</label>
+            </value>
+            <value>
+                <fullName>Parking</fullName>
+                <default>false</default>
+                <label>Parking</label>
+            </value>
+            <value>
+                <fullName>Fitness Center</fullName>
+                <default>false</default>
+                <label>Fitness Center</label>
+            </value>
+            <value>
+                <fullName>Airport Shuttle</fullName>
+                <default>false</default>
+                <label>Airport Shuttle</label>
+            </value>
+            <value>
+                <fullName>Business Center</fullName>
+                <default>false</default>
+                <label>Business Center</label>
+            </value>
+            <value>
+                <fullName>Room Upgrade</fullName>
+                <default>false</default>
+                <label>Room Upgrade (subject to availability)</label>
+            </value>
+            <value>
+                <fullName>Late Checkout</fullName>
+                <default>false</default>
+                <label>Late Checkout</label>
+            </value>
+            <value>
+                <fullName>Lounge Access</fullName>
+                <default>false</default>
+                <label>Executive Lounge Access</label>
+            </value>
+            <value>
+                <fullName>Pool</fullName>
+                <default>false</default>
+                <label>Pool</label>
+            </value>
+            <value>
+                <fullName>Spa</fullName>
+                <default>false</default>
+                <label>Spa</label>
+            </value>
+            <value>
+                <fullName>Restaurant</fullName>
+                <default>false</default>
+                <label>Restaurant</label>
+            </value>
+            <value>
+                <fullName>Valet Parking</fullName>
+                <default>false</default>
+                <label>Valet Parking</label>
+            </value>
+            <value>
+                <fullName>Beach Access</fullName>
+                <default>false</default>
+                <label>Beach Access</label>
+            </value>
+            <value>
+                <fullName>Kitchen</fullName>
+                <default>false</default>
+                <label>In-Room Kitchen</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>6</visibleLines>
+</CustomField>

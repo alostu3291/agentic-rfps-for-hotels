@@ -1,0 +1,475 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="loading-container">
+            <lightning-spinner alternative-text="Loading dashboard..." size="large"></lightning-spinner>
+        </div>
+    </template>
+
+    <template if:true={error}>
+        <div class="error-container">
+            <lightning-icon icon-name="utility:error" variant="error" size="large"></lightning-icon>
+            <p class="error-text">Unable to load dashboard data. Please refresh.</p>
+        </div>
+    </template>
+
+    <template if:false={isLoading}>
+        <div class="command-center" style={containerStyle}>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="header-left">
+                    <h1 class="page-title">RFP Command Center</h1>
+                    <p class="page-subtitle">Corporate Rate Negotiation Pipeline</p>
+                </div>
+                <div class="header-right">
+                    <button class="header-action-btn header-action-btn_engine" onclick={handleOpenEngineModal}>
+                        <lightning-icon icon-name="utility:flow" size="xx-small" variant="inverse" class="header-btn-icon"></lightning-icon>
+                        RFP Engine
+                    </button>
+                    <button class="header-action-btn header-action-btn_intake" onclick={handleOpenIntakePanel}>
+                        <lightning-icon icon-name="utility:download" size="xx-small" variant="inverse" class="header-btn-icon"></lightning-icon>
+                        RFP Intake
+                    </button>
+                    <button class="header-action-btn header-action-btn_agents" onclick={handleOpenAgentsPanel}>
+                        <lightning-icon icon-name="utility:magicwand" size="xx-small" variant="inverse" class="header-btn-icon"></lightning-icon>
+                        AI Agents
+                    </button>
+                    <lightning-button
+                        label="View All RFPs"
+                        variant="neutral"
+                        icon-name="utility:list"
+                        onclick={handleNavigateToRfpList}
+                        class="view-all-btn">
+                    </lightning-button>
+                </div>
+            </div>
+
+            <!-- KPI Row -->
+            <div class="kpi-row">
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-icon_blue">
+                        <lightning-icon icon-name="standard:document" size="small"></lightning-icon>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-value">{totalRfps}</span>
+                        <span class="kpi-label">Total RFPs</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-icon_orange">
+                        <lightning-icon icon-name="utility:trending" size="small" class="kpi-icon-utility kpi-icon-utility_orange"></lightning-icon>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-value">{activeRfps}</span>
+                        <span class="kpi-label">Active RFPs</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-icon_green">
+                        <lightning-icon icon-name="standard:currency" size="small"></lightning-icon>
+                    </div>
+                    <div class="kpi-body">
+                        <lightning-formatted-number
+                            value={totalRevenue}
+                            format-style="currency"
+                            maximum-fraction-digits="0"
+                            class="kpi-value">
+                        </lightning-formatted-number>
+                        <span class="kpi-label">Est. Revenue</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-icon_purple">
+                        <lightning-icon icon-name="standard:home" size="small"></lightning-icon>
+                    </div>
+                    <div class="kpi-body">
+                        <lightning-formatted-number
+                            value={totalHotels}
+                            maximum-fraction-digits="0"
+                            class="kpi-value">
+                        </lightning-formatted-number>
+                        <span class="kpi-label">Hotels</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-icon_teal">
+                        <lightning-icon icon-name="standard:event" size="small"></lightning-icon>
+                    </div>
+                    <div class="kpi-body">
+                        <lightning-formatted-number
+                            value={totalRoomNights}
+                            maximum-fraction-digits="0"
+                            class="kpi-value">
+                        </lightning-formatted-number>
+                        <span class="kpi-label">Room Nights</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle row: Pipeline + Top Clients -->
+            <div class="analytics-row">
+                <!-- Status Pipeline -->
+                <div class="analytics-card pipeline-card">
+                    <h2 class="card-title">Status Pipeline</h2>
+                    <div class="pipeline-bars">
+                        <template for:each={statusBreakdown} for:item="item">
+                            <div key={item.status} class="pipeline-item">
+                                <div class="pipeline-meta">
+                                    <span class="pipeline-dot" style={item.dotStyle}></span>
+                                    <span class="pipeline-status">{item.status}</span>
+                                    <span class="pipeline-count">{item.count}</span>
+                                </div>
+                                <div class="pipeline-track">
+                                    <div class="pipeline-bar" style={item.barStyle}></div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Top Clients -->
+                <div class="analytics-card clients-card">
+                    <h2 class="card-title">Top Clients by Revenue</h2>
+                    <template if:true={hasTopClients}>
+                        <div class="client-list">
+                            <template for:each={topClients} for:item="client">
+                                <div key={client.clientName} class="client-item" data-id={client.clientId} onclick={handleNavigateToClient}>
+                                    <div class="client-meta">
+                                        <span class="client-name">{client.clientName}</span>
+                                        <lightning-formatted-number
+                                            value={client.totalRevenue}
+                                            format-style="currency"
+                                            maximum-fraction-digits="0"
+                                            class="client-revenue">
+                                        </lightning-formatted-number>
+                                    </div>
+                                    <div class="client-bar-track">
+                                        <div class="client-bar" style={client.barStyle}></div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:false={hasTopClients}>
+                        <p class="empty-message">No client data available</p>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Upcoming Renewals -->
+            <template if:true={hasRenewals}>
+                <div class="analytics-card renewals-card">
+                    <h2 class="card-title">
+                        <lightning-icon icon-name="utility:clock" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                        Upcoming Renewals (Next 120 Days)
+                    </h2>
+                    <div class="renewal-grid">
+                        <template for:each={upcomingRenewals} for:item="renewal">
+                            <div key={renewal.id} class="renewal-tile" data-id={renewal.id} onclick={handleNavigateToRfp}>
+                                <div class="renewal-header">
+                                    <span class="renewal-name">{renewal.name}</span>
+                                    <span class={renewal.urgencyClass}>{renewal.urgencyLabel}</span>
+                                </div>
+                                <div class="renewal-details">
+                                    <span class="renewal-client">{renewal.clientName}</span>
+                                    <span class="renewal-market">{renewal.market}</span>
+                                </div>
+                                <div class="renewal-footer">
+                                    <lightning-formatted-number
+                                        value={renewal.revenue}
+                                        format-style="currency"
+                                        maximum-fraction-digits="0"
+                                        class="renewal-revenue">
+                                    </lightning-formatted-number>
+                                    <lightning-formatted-date-time
+                                        value={renewal.contractEnd}
+                                        year="numeric"
+                                        month="short"
+                                        day="numeric"
+                                        class="renewal-date">
+                                    </lightning-formatted-date-time>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <!-- RFP Table -->
+            <div class="analytics-card table-card">
+                <h2 class="card-title">All RFPs</h2>
+                <template if:true={hasRfps}>
+                    <div class="table-responsive">
+                        <table class="rfp-table">
+                            <thead>
+                                <tr>
+                                    <th>RFP #</th>
+                                    <th>Client</th>
+                                    <th>Market</th>
+                                    <th>Status</th>
+                                    <th>Progress</th>
+                                    <th>Priority</th>
+                                    <th class="text-right">Hotels</th>
+                                    <th class="text-right">Room Nights</th>
+                                    <th class="text-right">Est. Revenue</th>
+                                    <th>Contract End</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={rfps} for:item="rfp">
+                                    <tr key={rfp.id} class="rfp-row" data-id={rfp.id} onclick={handleNavigateToRfp}>
+                                        <td class="rfp-link">{rfp.name}</td>
+                                        <td>{rfp.clientName}</td>
+                                        <td>{rfp.market}</td>
+                                        <td><span class={rfp.statusClass}>{rfp.status}</span></td>
+                                        <td class="progress-cell" data-rfpid={rfp.id} onmouseenter={handleProgressHover} onmouseleave={handleProgressLeave}>
+                                            <div class="progress-wrapper">
+                                                <div class="progress-track">
+                                                    <div class="progress-fill" style={rfp.progressStyle}></div>
+                                                </div>
+                                                <span class={rfp.progressTextClass}>{rfp.progressPercent}%</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class={rfp.priorityClass}></span>
+                                            {rfp.priority}
+                                        </td>
+                                        <td class="text-right">
+                                            <lightning-formatted-number value={rfp.hotelCount} maximum-fraction-digits="0"></lightning-formatted-number>
+                                        </td>
+                                        <td class="text-right">
+                                            <lightning-formatted-number value={rfp.roomNights} maximum-fraction-digits="0"></lightning-formatted-number>
+                                        </td>
+                                        <td class="text-right">
+                                            <lightning-formatted-number value={rfp.revenue} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number>
+                                        </td>
+                                        <td>
+                                            <template if:true={rfp.contractEnd}>
+                                                <lightning-formatted-date-time value={rfp.contractEnd} year="numeric" month="short" day="numeric"></lightning-formatted-date-time>
+                                            </template>
+                                            <template if:false={rfp.contractEnd}>
+                                                <span class="no-data">—</span>
+                                            </template>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+                <template if:false={hasRfps}>
+                    <div class="empty-state">
+                        <lightning-icon icon-name="standard:empty" size="large"></lightning-icon>
+                        <p class="empty-title">No RFPs Found</p>
+                        <p class="empty-subtitle">Run the mock data service to seed demo records.</p>
+                    </div>
+                </template>
+            </div>
+
+            <!-- RFP Intake Slide-Out Panel -->
+            <template if:true={showIntakePanel}>
+                <div class="panel-overlay" onclick={handleCloseIntakePanel}></div>
+                <div class="slide-panel">
+                    <div class="slide-panel__header slide-panel__header_intake">
+                        <div class="slide-panel__title-section">
+                            <h2 class="slide-panel__title">RFP Intake Sources</h2>
+                            <p class="slide-panel__subtitle">{activeIntegrationCount} active integrations</p>
+                        </div>
+                        <button class="slide-panel__close" onclick={handleCloseIntakePanel}>
+                            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        </button>
+                    </div>
+                    <div class="slide-panel__body">
+                        <template for:each={integrations} for:item="intg">
+                            <div key={intg.key} class={intg.cardClass} data-source={intg.name} onclick={handleIntegrationSync}>
+                                <div class="mini-card__left">
+                                    <div class={intg.iconBg}>
+                                        <template if:false={intg.isSyncing}>
+                                            <lightning-icon icon-name={intg.icon} size="small" class="mini-card__icon"></lightning-icon>
+                                        </template>
+                                        <template if:true={intg.isSyncing}>
+                                            <lightning-spinner alternative-text="Syncing" size="small"></lightning-spinner>
+                                        </template>
+                                    </div>
+                                </div>
+                                <div class="mini-card__body">
+                                    <div class="mini-card__top-row">
+                                        <span class="mini-card__name">{intg.name}</span>
+                                        <template if:true={intg.isSynced}>
+                                            <span class="sync-badge">
+                                                <lightning-icon icon-name="utility:check" size="xx-small" class="sync-check-icon"></lightning-icon>
+                                                Synced!
+                                            </span>
+                                        </template>
+                                        <template if:false={intg.isSynced}>
+                                            <span class={intg.statusClass}>
+                                                <span class="status-dot"></span>
+                                                {intg.status}
+                                            </span>
+                                        </template>
+                                    </div>
+                                    <p class="mini-card__desc">{intg.description}</p>
+                                    <span class="mini-card__meta">Last sync: {intg.lastSync}</span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <!-- AI Agents Slide-Out Panel -->
+            <template if:true={showAgentsPanel}>
+                <div class="panel-overlay" onclick={handleCloseAgentsPanel}></div>
+                <div class="slide-panel">
+                    <div class="slide-panel__header slide-panel__header_agents">
+                        <div class="slide-panel__title-section">
+                            <h2 class="slide-panel__title">AI Agents</h2>
+                            <p class="slide-panel__subtitle">{activeAgentCount} of {totalAgentCount} agents online</p>
+                        </div>
+                        <button class="slide-panel__close" onclick={handleCloseAgentsPanel}>
+                            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        </button>
+                    </div>
+                    <div class="slide-panel__body">
+                        <template for:each={agents} for:item="agent">
+                            <div key={agent.key} class="mini-card">
+                                <div class="mini-card__left">
+                                    <div class={agent.iconBg}>
+                                        <lightning-icon icon-name={agent.icon} size="small" class="mini-card__icon"></lightning-icon>
+                                    </div>
+                                    <template if:true={agent.pulse}>
+                                        <span class="pulse-ring"></span>
+                                    </template>
+                                </div>
+                                <div class="mini-card__body">
+                                    <div class="mini-card__top-row">
+                                        <span class="mini-card__name">{agent.name}</span>
+                                        <span class={agent.statusClass}>
+                                            <span class="status-dot"></span>
+                                            {agent.status}
+                                        </span>
+                                    </div>
+                                    <p class="mini-card__desc">{agent.description}</p>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <!-- RFP Engine Process Flow Modal -->
+            <template if:true={showEngineModal}>
+                <div class="engine-overlay" onclick={handleCloseEngineModal}></div>
+                <div class="engine-modal">
+                    <button class="engine-modal__close" onclick={handleCloseEngineModal}>
+                        <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                    </button>
+                    <h2 class="engine-modal__title">RFP Engine</h2>
+                    <div class="engine-flow">
+                        <div class="engine-step engine-step_1">
+                            <div class="engine-step__icon">
+                                <lightning-icon icon-name="utility:download" size="small" class="engine-step__licon"></lightning-icon>
+                            </div>
+                            <span class="engine-step__label">Automated<br/>Intake</span>
+                        </div>
+                        <div class="engine-arrow">
+                            <svg class="engine-arrow__svg" viewBox="0 0 80 24" preserveAspectRatio="none">
+                                <line x1="0" y1="12" x2="60" y2="12" class="engine-arrow__line"/>
+                                <polygon points="58,6 72,12 58,18" class="engine-arrow__head"/>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_1"/>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_2"/>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_3"/>
+                            </svg>
+                        </div>
+                        <div class="engine-step engine-step_2">
+                            <div class="engine-step__icon">
+                                <lightning-icon icon-name="utility:magicwand" size="small" class="engine-step__licon"></lightning-icon>
+                            </div>
+                            <span class="engine-step__label">AI Assisted<br/>RFP Classification</span>
+                        </div>
+                        <div class="engine-arrow">
+                            <svg class="engine-arrow__svg" viewBox="0 0 80 24" preserveAspectRatio="none">
+                                <line x1="0" y1="12" x2="60" y2="12" class="engine-arrow__line"/>
+                                <polygon points="58,6 72,12 58,18" class="engine-arrow__head"/>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_1"/>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_2"/>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_3"/>
+                            </svg>
+                        </div>
+                        <div class="engine-step engine-step_3">
+                            <div class="engine-step__icon">
+                                <lightning-icon icon-name="utility:search" size="small" class="engine-step__licon"></lightning-icon>
+                            </div>
+                            <span class="engine-step__label">Agentforce<br/>Deep Research</span>
+                        </div>
+                        <div class="engine-arrow">
+                            <svg class="engine-arrow__svg" viewBox="0 0 80 24" preserveAspectRatio="none">
+                                <line x1="0" y1="12" x2="60" y2="12" class="engine-arrow__line"/>
+                                <polygon points="58,6 72,12 58,18" class="engine-arrow__head"/>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_1"/>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_2"/>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_3"/>
+                            </svg>
+                        </div>
+                        <div class="engine-step engine-step_4">
+                            <div class="engine-step__icon">
+                                <lightning-icon icon-name="utility:send" size="small" class="engine-step__licon"></lightning-icon>
+                            </div>
+                            <span class="engine-step__label">Distribution<br/>&amp; Liaison</span>
+                        </div>
+                    </div>
+                    <div class="engine-footer">
+                        <span class="engine-footer__label">Powered by:</span>
+                        <span class="engine-footer__tech">Automation Toolings</span>
+                        <span class="engine-footer__sep"></span>
+                        <span class="engine-footer__tech">Generative Features</span>
+                        <span class="engine-footer__sep"></span>
+                        <span class="engine-footer__tech">Background Agents</span>
+                        <span class="engine-footer__sep"></span>
+                        <span class="engine-footer__tech">Service Agents</span>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Fixed-Position Progress Tooltip (rendered outside table to avoid clipping) -->
+            <template if:true={hoveredRfp}>
+                <div class="progress-tooltip" style={tooltipStyle}>
+                    <div class="tooltip-header">
+                        <span class="tooltip-title">Hotel Response Progress</span>
+                        <span class="tooltip-pct">{hoveredRfp.progressPercent}%</span>
+                    </div>
+                    <div class="tooltip-breakdown">
+                        <div class="tooltip-row">
+                            <span class="tooltip-dot tooltip-dot_accepted"></span>
+                            <span class="tooltip-label">Accepted / Finalized</span>
+                            <span class="tooltip-val">{hoveredRfp.acceptedItems}</span>
+                        </div>
+                        <div class="tooltip-row">
+                            <span class="tooltip-dot tooltip-dot_amended"></span>
+                            <span class="tooltip-label">Amended</span>
+                            <span class="tooltip-val">{hoveredRfp.amendedItems}</span>
+                        </div>
+                        <div class="tooltip-row">
+                            <span class="tooltip-dot tooltip-dot_rejected"></span>
+                            <span class="tooltip-label">Rejected</span>
+                            <span class="tooltip-val">{hoveredRfp.rejectedItems}</span>
+                        </div>
+                        <div class="tooltip-row">
+                            <span class="tooltip-dot tooltip-dot_pending"></span>
+                            <span class="tooltip-label">Pending</span>
+                            <span class="tooltip-val">{hoveredRfp.pendingItems}</span>
+                        </div>
+                    </div>
+                    <div class="tooltip-summary">
+                        <span class="tooltip-responded">{hoveredRfp.respondedItems} of {hoveredRfp.totalItems} hotels responded</span>
+                    </div>
+                    <div class="tooltip-action">
+                        <lightning-icon icon-name="utility:info_alt" size="xx-small" class="tooltip-action-icon"></lightning-icon>
+                        <span class="tooltip-action-text">{hoveredRfp.recommendedAction}</span>
+                    </div>
+                </div>
+            </template>
+
+        </div>
+    </template>
+</template>

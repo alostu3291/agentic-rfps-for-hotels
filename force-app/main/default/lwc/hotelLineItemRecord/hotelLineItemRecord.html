@@ -1,0 +1,597 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="loading-container">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            <p class="loading-text">Loading hotel details...</p>
+        </div>
+    </template>
+
+    <template if:true={record}>
+        <div style={containerStyle}>
+        <!-- Header Bar -->
+        <div class="header-bar">
+            <div class="header-left">
+                <div class="header-breadcrumb">
+                    <a class="breadcrumb-link" onclick={handleNavigateToRfp}>{rfpName}</a>
+                    <span class="breadcrumb-sep">›</span>
+                    <span class="breadcrumb-current">{hotelName}</span>
+                </div>
+                <h1 class="header-title">{hotelName}</h1>
+                <div class="header-subtitle">
+                    <span class="brand-label">{hotelBrand}</span>
+                    <span class="star-rating">{starRatingDisplay}</span>
+                    <span class="market-label">{fullAddress}</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class={statusBadgeClass}>{negotiationStatus}</span>
+                <button class="rules-toggle-btn" onclick={handleToggleRules}>
+                    <lightning-icon icon-name="utility:rules" size="x-small" variant="inverse" class="rules-icon"></lightning-icon>
+                    Hotel Rules
+                </button>
+            </div>
+        </div>
+
+        <!-- Path Component -->
+        <div class="path-container">
+            <div class="path-track">
+                <template for:each={pathSteps} for:item="step">
+                    <div key={step.key} class={step.class}>
+                        <span class="path-step__label">{step.label}</span>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- Main Two-Column Layout -->
+        <div class="main-layout">
+            <!-- Left Column -->
+            <div class="col-left">
+
+                <!-- Proposed Rate Card -->
+                <div class="card rate-card">
+                    <div class="rate-card__content">
+                        <div class="rate-primary">
+                            <div class="rate-label-row" data-rate-pricing-host>
+                                <span class="rate-label">Proposed Rate</span>
+                                <span
+                                    class="rate-pricing-trigger-wrap"
+                                    onmouseenter={handlePricingIconEnter}
+                                    onmouseleave={handlePricingIconLeave}
+                                >
+                                    <lightning-button-icon
+                                        icon-name="utility:info"
+                                        variant="bare"
+                                        size="small"
+                                        alternative-text="Room type pricing breakdown"
+                                        title="Room type pricing breakdown"
+                                        class="rate-pricing-info-btn"
+                                        aria-expanded={showRoomPricingPopover}
+                                        onclick={handlePricingInfoToggle}
+                                    ></lightning-button-icon>
+                                </span>
+                                <template lwc:if={showRoomPricingPopover}>
+                                    <div
+                                        class="rate-pricing-popover"
+                                        role="dialog"
+                                        aria-modal="false"
+                                        aria-labelledby="rate-pricing-popover-title"
+                                        tabindex="-1"
+                                        data-popover-panel
+                                        onmouseenter={handlePricingPopoverMouseEnter}
+                                        onmouseleave={handlePricingPopoverMouseLeave}
+                                    >
+                                        <div class="rate-pricing-popover__nubbin" aria-hidden="true"></div>
+                                        <h3 class="rate-pricing-popover__title" id="rate-pricing-popover-title">Room Type Pricing Breakdown</h3>
+                                        <table class="rate-pricing-popover__table">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Room Type</th>
+                                                    <th scope="col" class="rate-pricing-popover__num">Proposed Rate</th>
+                                                    <th scope="col" class="rate-pricing-popover__num">Mix %</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <template for:each={pricingBreakdownRows} for:item="row">
+                                                    <tr key={row.id}>
+                                                        <td>{row.roomType}</td>
+                                                        <td class="rate-pricing-popover__num">{row.proposedRate}</td>
+                                                        <td class="rate-pricing-popover__num">{row.mix}</td>
+                                                    </tr>
+                                                </template>
+                                            </tbody>
+                                        </table>
+                                        <div class="rate-pricing-popover__footer">{weightedAverageProposedFooter}</div>
+                                        <p class="rate-pricing-popover__insight">Double Queen inventory supports premium pricing based on historical demand.</p>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="rate-amount">
+                                <template if:true={proposedRate}>
+                                    <lightning-formatted-number value={proposedRate} format-style="currency" minimum-fraction-digits="0" maximum-fraction-digits="0"></lightning-formatted-number>
+                                </template>
+                                <template if:false={proposedRate}>
+                                    <span class="rate-pending">Pending</span>
+                                </template>
+                                <span class="rate-per-night">/night</span>
+                            </div>
+                            <template if:true={rateChangePercent}>
+                                <div class={rateChangeClass}>{rateChangeLabel}</div>
+                            </template>
+                        </div>
+                        <div class="rate-comparisons">
+                            <div class="rate-comp">
+                                <span class="rate-comp__label">Current Rate</span>
+                                <span class="rate-comp__value">
+                                    <lightning-formatted-number value={currentRate} format-style="currency" minimum-fraction-digits="0" maximum-fraction-digits="0"></lightning-formatted-number>
+                                </span>
+                            </div>
+                            <div class="rate-comp">
+                                <span class="rate-comp__label">Last Year</span>
+                                <span class="rate-comp__value">
+                                    <lightning-formatted-number value={lastYearRate} format-style="currency" minimum-fraction-digits="0" maximum-fraction-digits="0"></lightning-formatted-number>
+                                </span>
+                            </div>
+                            <div class="rate-comp">
+                                <span class="rate-comp__label">Est. Room Nights</span>
+                                <span class="rate-comp__value">
+                                    <lightning-formatted-number value={estimatedRoomNights} format-style="decimal"></lightning-formatted-number>
+                                </span>
+                            </div>
+                            <div class="rate-comp">
+                                <span class="rate-comp__label">Est. Revenue</span>
+                                <span class="rate-comp__value">
+                                    <lightning-formatted-number value={estimatedRevenue} format-style="currency" minimum-fraction-digits="0" maximum-fraction-digits="0"></lightning-formatted-number>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <template if:true={canTakeAction}>
+                        <div class="action-buttons">
+                            <button class="action-btn action-btn_accept" onclick={handleAccept}>
+                                <lightning-icon icon-name="utility:check" size="x-small" variant="inverse" class="action-icon"></lightning-icon>
+                                Approve
+                            </button>
+                            <button class="action-btn action-btn_reject" onclick={handleReject}>
+                                <lightning-icon icon-name="utility:close" size="x-small" variant="inverse" class="action-icon"></lightning-icon>
+                                Reject
+                            </button>
+                            <button class="action-btn action-btn_amend" onclick={handleAmend}>
+                                <lightning-icon icon-name="utility:edit" size="x-small" variant="inverse" class="action-icon"></lightning-icon>
+                                Amend
+                            </button>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Record Details Card -->
+                <div class="card details-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Record Details</h2>
+                    </div>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Client</span>
+                            <span class="detail-value">{clientName}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">RFP</span>
+                            <span class="detail-value">
+                                <a onclick={handleNavigateToRfp}>{rfpName}</a>
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Market</span>
+                            <span class="detail-value">{record.Hotel_Market__c}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Room Type</span>
+                            <span class="detail-value">{roomType}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">CVENT Property Code</span>
+                            <span class="detail-value">{record.CVENT_Property_Code__c}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Internal Hotel Code</span>
+                            <span class="detail-value">{record.Internal_Hotel_Code__c}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Hotel Phone</span>
+                            <span class="detail-value">
+                                <lightning-formatted-phone value={record.Hotel_Phone__c}></lightning-formatted-phone>
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Response Due Date</span>
+                            <span class="detail-value">
+                                <lightning-formatted-date-time value={record.Response_Due_Date__c}></lightning-formatted-date-time>
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Rate Valid From</span>
+                            <span class="detail-value">
+                                <lightning-formatted-date-time value={record.Rate_Valid_From__c}></lightning-formatted-date-time>
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Rate Valid To</span>
+                            <span class="detail-value">
+                                <lightning-formatted-date-time value={record.Rate_Valid_To__c}></lightning-formatted-date-time>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rate Justification -->
+                <template if:true={rateJustification}>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Rate Justification</h2>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-body">{rateJustification}</p>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- RFP Requirements Table -->
+                <template if:true={hasRequirements}>
+                    <div class="card requirements-card">
+                        <div class="card-header requirements-header">
+                            <div class="requirements-title-row">
+                                <lightning-icon icon-name="utility:table" size="x-small" class="req-icon"></lightning-icon>
+                                <h2 class="card-title">RFP Requirements</h2>
+                            </div>
+                            <div class="req-stats">
+                                <span class="req-stat req-stat_amended">{requirementStats.amended} Amended</span>
+                                <span class="req-stat req-stat_new">{requirementStats.new} New</span>
+                                <span class="req-stat req-stat_nochange">{requirementStats.noChange} No Change</span>
+                            </div>
+                        </div>
+                        <div class="requirements-table-wrap">
+                            <table class="req-table">
+                                <thead>
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Module</th>
+                                        <th>Description</th>
+                                        <th class="req-col-req">Requirement</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={rfpRequirements} for:item="req">
+                                        <tr key={req.code}>
+                                            <td class="req-code">{req.code}</td>
+                                            <td class="req-module">{req.module}</td>
+                                            <td class="req-desc">{req.description}</td>
+                                            <td>
+                                                <span class={req.requirementClass}>{req.requirement}</span>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-right">
+                <!-- Agentforce workspace: tabbed when RFP Distributed; else single Deep AI Research card -->
+                <template if:true={showActivityTimeline}>
+                    <div class="card research-card af-workspace-card">
+                        <lightning-tabset variant="default" class="af-tabset">
+                            <lightning-tab label="Deep AI Research" value="research">
+                                <div class="research-tab-panel slds-p-top_medium">
+                                    <template if:true={hasDeepResearch}>
+                                        <div class="card-body research-body">
+                                            <lightning-formatted-rich-text value={formattedResearch}></lightning-formatted-rich-text>
+                                        </div>
+                                    </template>
+                                    <template if:false={hasDeepResearch}>
+                                        <div class="card-body research-empty">
+                                            <lightning-icon icon-name="utility:info" size="small" class="empty-icon"></lightning-icon>
+                                            <p>Deep research has not been generated for this property yet.</p>
+                                            <p class="empty-hint">Research will be available after the AI analysis is run from the parent RFP.</p>
+                                        </div>
+                                    </template>
+                                </div>
+                            </lightning-tab>
+                            <lightning-tab label="Activity Timeline" value="timeline">
+                                <div class="af-timeline-tab slds-p-around_medium">
+                                    <ul class="af-timeline">
+                                        <template for:each={timelineEvents} for:item="ev">
+                                            <li key={ev.id} class="af-timeline__item">
+                                                <div
+                                                    class={ev.rowClass}
+                                                    data-id={ev.id}
+                                                    onclick={handleOpenThread}
+                                                    role="button"
+                                                    tabindex="0"
+                                                    aria-expanded={ev.isExpanded}
+                                                    onkeydown={handleTimelineKeydown}
+                                                >
+                                                    <div class="af-timeline__marker">
+                                                        <lightning-icon icon-name={ev.iconName} size="small" alternative-text={ev.senderLabel}></lightning-icon>
+                                                    </div>
+                                                    <div class="af-timeline__body">
+                                                        <div class="af-timeline__meta">
+                                                            <span class="af-timeline__sender">{ev.senderLabel}</span>
+                                                            <span class={ev.badgeClass}>{ev.badgeLabel}</span>
+                                                        </div>
+                                                        <h3 class="af-timeline__title">{ev.title}</h3>
+                                                        <p class="af-timeline__preview">{ev.preview}</p>
+                                                        <div class="af-timeline__time">
+                                                            <lightning-formatted-date-time value={ev.timestampIso} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <template if:true={ev.isExpanded}>
+                                                    <div class="af-thread-inline slds-box slds-theme_default slds-m-top_x-small slds-p-around_small">
+                                                        <div class="af-thread-inline__header slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_x-small">
+                                                            <h4 class="af-thread-inline__title slds-text-heading_small slds-m-bottom_none">{ev.expandedHeaderLabel}</h4>
+                                                            <lightning-button-icon
+                                                                icon-name="utility:close"
+                                                                alternative-text="Close thread"
+                                                                variant="border-filled"
+                                                                title="Close"
+                                                                onclick={handleCloseThreadPanel}
+                                                            ></lightning-button-icon>
+                                                        </div>
+                                                        <div class="af-thread-list_inline slds-scrollable_y">
+                                                            <template for:each={ev.thread} for:item="msg">
+                                                                <div key={msg.key}>
+                                                                    <template if:true={msg.isActivity}>
+                                                                        <div class="af-activity-update slds-p-around_small">
+                                                                            <span class="af-activity-update__label slds-text-title_caps slds-m-bottom_xx-small">{msg.headline}</span>
+                                                                            <p class="af-activity-update__summary slds-text-body_regular slds-m-bottom_medium">{msg.summary}</p>
+                                                                            <div class="af-activity-update__section slds-m-bottom_small">
+                                                                                <span class="af-activity-update__label slds-text-title_caps slds-m-bottom_xx-small">Reason</span>
+                                                                                <p class="af-activity-update__text slds-text-body_regular slds-m-top_xx-small">{msg.reason}</p>
+                                                                            </div>
+                                                                            <div class="af-activity-update__section">
+                                                                                <span class="af-activity-update__label slds-text-title_caps slds-m-bottom_xx-small">Next step</span>
+                                                                                <p class="af-activity-update__text slds-text-body_regular slds-m-top_xx-small">{msg.nextStep}</p>
+                                                                            </div>
+                                                                        </div>
+                                                                    </template>
+                                                                    <template if:true={msg.isEmail}>
+                                                                        <article class="af-email">
+                                                                            <div class="af-email__meta">
+                                                                                <div class="af-email__row">
+                                                                                    <span class="af-email__label">From</span>
+                                                                                    <span class="af-email__value">{msg.from}</span>
+                                                                                </div>
+                                                                                <div class="af-email__row">
+                                                                                    <span class="af-email__label">To</span>
+                                                                                    <span class="af-email__value">{msg.to}</span>
+                                                                                </div>
+                                                                                <div class="af-email__row">
+                                                                                    <span class="af-email__label">Subject</span>
+                                                                                    <span class="af-email__value">{msg.subject}</span>
+                                                                                </div>
+                                                                                <div class="af-email__row">
+                                                                                    <span class="af-email__label">Date</span>
+                                                                                    <span class="af-email__value">
+                                                                                        <lightning-formatted-date-time
+                                                                                            value={msg.sentAtIso}
+                                                                                            year="numeric"
+                                                                                            month="short"
+                                                                                            day="2-digit"
+                                                                                            hour="numeric"
+                                                                                            minute="2-digit"
+                                                                                            hour12
+                                                                                        ></lightning-formatted-date-time>
+                                                                                    </span>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="af-email__body">{msg.body}</div>
+                                                                        </article>
+                                                                    </template>
+                                                                </div>
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </div>
+                            </lightning-tab>
+                        </lightning-tabset>
+                    </div>
+                </template>
+                <template if:false={showActivityTimeline}>
+                    <div class="card research-card">
+                        <div class="card-header research-header">
+                            <lightning-icon icon-name="utility:magicwand" size="x-small" class="research-icon"></lightning-icon>
+                            <h2 class="card-title">Deep AI Research</h2>
+                        </div>
+                        <template if:true={hasDeepResearch}>
+                            <div class="card-body research-body">
+                                <lightning-formatted-rich-text value={formattedResearch}></lightning-formatted-rich-text>
+                            </div>
+                        </template>
+                        <template if:false={hasDeepResearch}>
+                            <div class="card-body research-empty">
+                                <lightning-icon icon-name="utility:info" size="small" class="empty-icon"></lightning-icon>
+                                <p>Deep research has not been generated for this property yet.</p>
+                                <p class="empty-hint">Research will be available after the AI analysis is run from the parent RFP.</p>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Competitive Analysis -->
+                <template if:true={competitiveAnalysis}>
+                    <div class="card">
+                        <div class="card-header">
+                            <lightning-icon icon-name="utility:trending" size="x-small" class="comp-icon"></lightning-icon>
+                            <h2 class="card-title">Competitive Analysis</h2>
+                        </div>
+                        <div class="card-body">
+                            <lightning-formatted-rich-text value={formattedCompetitive}></lightning-formatted-rich-text>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+        </div>
+
+        <!-- Hotel Rules Slide-Out Panel -->
+        <template if:true={showRulesPanel}>
+            <div class="rules-overlay" onclick={handleCloseRules}></div>
+            <div class="rules-panel">
+                <div class="rules-panel__header">
+                    <div class="rules-panel__title-section">
+                        <h2 class="rules-panel__title">Hotel Rules &amp; Policies</h2>
+                        <p class="rules-panel__subtitle">{hotelName}</p>
+                    </div>
+                    <button class="rules-panel__close" onclick={handleCloseRules}>
+                        <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                    </button>
+                </div>
+
+                <!-- KPI Summary -->
+                <div class="rules-kpi-row">
+                    <div class="rules-kpi">
+                        <span class="rules-kpi__value">
+                            <lightning-formatted-number value={minNightCommitment} format-style="decimal"></lightning-formatted-number>
+                        </span>
+                        <span class="rules-kpi__label">Min. Nights</span>
+                    </div>
+                    <div class="rules-kpi">
+                        <span class="rules-kpi__value">
+                            <template if:true={commissionPercentage}>
+                                <lightning-formatted-number value={commissionPercentage} format-style="percent" minimum-fraction-digits="0" maximum-fraction-digits="0" minimum-integer-digits="1"></lightning-formatted-number>
+                            </template>
+                            <template if:false={commissionPercentage}>0%</template>
+                        </span>
+                        <span class="rules-kpi__label">Commission</span>
+                    </div>
+                    <div class="rules-kpi">
+                        <span class={lraClass}>{lastRoomAvailability}</span>
+                        <span class="rules-kpi__label">LRA</span>
+                    </div>
+                </div>
+
+                <!-- Rules Sections -->
+                <div class="rules-sections">
+                    <div class="rules-section">
+                        <div class="rules-section__header">
+                            <lightning-icon icon-name="utility:ban" size="xx-small" class="rules-section__icon rules-section__icon_warning"></lightning-icon>
+                            <h3 class="rules-section__title">Blackout Dates</h3>
+                        </div>
+                        <p class="rules-section__content">{blackoutDates}</p>
+                    </div>
+
+                    <div class="rules-section">
+                        <div class="rules-section__header">
+                            <lightning-icon icon-name="utility:undo" size="xx-small" class="rules-section__icon"></lightning-icon>
+                            <h3 class="rules-section__title">Cancellation Policy</h3>
+                        </div>
+                        <p class="rules-section__content">{cancellationPolicy}</p>
+                    </div>
+
+                    <div class="rules-section">
+                        <div class="rules-section__header">
+                            <lightning-icon icon-name="utility:warning" size="xx-small" class="rules-section__icon rules-section__icon_error"></lightning-icon>
+                            <h3 class="rules-section__title">No-Show Policy</h3>
+                        </div>
+                        <p class="rules-section__content">{noShowPolicy}</p>
+                    </div>
+
+                    <div class="rules-section">
+                        <div class="rules-section__header">
+                            <lightning-icon icon-name="utility:money" size="xx-small" class="rules-section__icon"></lightning-icon>
+                            <h3 class="rules-section__title">Payment Terms</h3>
+                        </div>
+                        <p class="rules-section__content">{paymentTerms}</p>
+                    </div>
+
+                    <div class="rules-section">
+                        <div class="rules-section__header">
+                            <lightning-icon icon-name="utility:forward" size="xx-small" class="rules-section__icon"></lightning-icon>
+                            <h3 class="rules-section__title">Early Departure Fee</h3>
+                        </div>
+                        <p class="rules-section__content">
+                            <template if:true={record.Early_Departure_Fee__c}>
+                                <lightning-formatted-number value={record.Early_Departure_Fee__c} format-style="currency"></lightning-formatted-number>
+                            </template>
+                            <template if:false={record.Early_Departure_Fee__c}>
+                                No fee
+                            </template>
+                        </p>
+                    </div>
+
+                    <div class="rules-section">
+                        <div class="rules-section__header">
+                            <lightning-icon icon-name="utility:date_input" size="xx-small" class="rules-section__icon"></lightning-icon>
+                            <h3 class="rules-section__title">Rate Validity Period</h3>
+                        </div>
+                        <p class="rules-section__content">
+                            <lightning-formatted-date-time value={rateValidFrom}></lightning-formatted-date-time>
+                            &nbsp;—&nbsp;
+                            <lightning-formatted-date-time value={rateValidTo}></lightning-formatted-date-time>
+                        </p>
+                    </div>
+
+                    <div class="rules-section">
+                        <div class="rules-section__header">
+                            <lightning-icon icon-name="utility:check" size="xx-small" class="rules-section__icon rules-section__icon_success"></lightning-icon>
+                            <h3 class="rules-section__title">Included Amenities</h3>
+                        </div>
+                        <div class="amenities-tags">
+                            <template for:each={amenitiesList} for:item="amenity">
+                                <span key={amenity.key} class="amenity-tag">{amenity.label}</span>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Action Modal -->
+        <template if:true={showActionModal}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <div class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" onclick={handleCancelAction}>
+                            <lightning-icon icon-name="utility:close" size="small" variant="inverse"></lightning-icon>
+                        </button>
+                        <h2 class="slds-modal__title">{actionModalTitle}</h2>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-textarea
+                            label="Response Notes"
+                            value={responseNotes}
+                            onchange={handleNotesChange}
+                            placeholder={responseNotesPlaceholder}
+                            max-length="5000"
+                        ></lightning-textarea>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={handleCancelAction}>Cancel</button>
+                        <button class="slds-button slds-button_brand" onclick={handleConfirmAction} disabled={isProcessing}>
+                            <template if:true={isProcessing}>Processing...</template>
+                            <template if:false={isProcessing}>Confirm</template>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+    </template>
+
+    <template if:true={error}>
+        <div class="error-container">
+            <lightning-icon icon-name="utility:error" size="large" variant="error"></lightning-icon>
+            <p>Error loading record. Please refresh and try again.</p>
+        </div>
+    </template>
+</template>

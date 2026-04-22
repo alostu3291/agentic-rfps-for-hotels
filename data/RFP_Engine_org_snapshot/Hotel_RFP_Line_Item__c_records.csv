@@ -1,0 +1,1241 @@
+Id,IsDeleted,Name,CurrencyIsoCode,CreatedDate,CreatedById,LastModifiedDate,LastModifiedById,SystemModstamp,LastActivityDate,MayEdit,IsLocked,LastViewedDate,LastReferencedDate,RFP__c,Amenities_Included__c,Blackout_Dates__c,CVENT_Property_Code__c,Cancellation_Policy__c,Commission_Percentage__c,Competitive_Analysis__c,Current_Rate__c,Deep_Research_Summary__c,Early_Departure_Fee__c,Estimated_Revenue__c,Estimated_Room_Nights__c,Hotel_Address__c,Hotel_Brand__c,Hotel_City__c,Hotel_Country__c,Hotel_Market__c,Hotel_Name__c,Hotel_Phone__c,Hotel_Postal_Code__c,Hotel_Response_Notes__c,Hotel_State__c,Internal_Hotel_Code__c,Last_Room_Availability__c,Last_Year_Rate__c,Min_Night_Commitment__c,Negotiation_Status__c,No_Show_Policy__c,Payment_Terms__c,Proposed_Rate__c,Rate_Justification__c,Rate_Valid_From__c,Rate_Valid_To__c,Response_Due_Date__c,Room_Type__c,Star_Rating__c
+a0EKY000006YzYT2A0,false,DoubleTree by Hilton Times Square | New York Metro,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,,true,false,,,a0FKY000005HARr2AO,WiFi;Fitness Center;Business Center,"Dec 23-Jan 2, Jul 1-5",PROP-NYC-002,48-hour cancellation. Full night charged within 48 hours.,8,"**Comp Set:**
+- Crowne Plaza Times Square: $219 corporate
+- Holiday Inn Manhattan-Financial District: $189 corporate
+- Courtyard Marriott Times Square: $225 corporate
+
+**Position:** Competitive within mid-tier Times Square segment.",229,"## Market Position Analysis - DoubleTree Times Square
+
+**Overall Score: 78/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 85.1% (market avg: 84.7%)
+- Corporate segment: 35% of total revenue
+- ADR trend: +3.8% YoY
+
+### Competitive Positioning
+Solid mid-tier option in Times Square. Property benefits from proximity to Penn Station and Port Authority, making it convenient for regional corporate travelers. The famous DoubleTree cookie continues to score well in guest satisfaction surveys.
+
+### Rate Recommendation
+The $209/night rate represents strong value for Times Square, sitting 8.7% below rack rate. With 1,000 committed room nights, the hotel has accepted this rate to secure consistent midweek volume.
+
+### Risk Assessment
+LOW RISK - Rate already accepted by property. Strong mutual benefit.
+
+### Notable Events & Rate Impact (2026-2027)
+- **UN General Assembly (Sep 15-22):** +35-50% ADR surge across Midtown. Full blackout recommended. No LRA during this week.
+- **New York Fashion Week (Feb 7-15, Sep 8-16):** +15-25% ADR in Midtown hotels. Limited corporate availability.
+- **NYC Marathon (Nov 1):** Moderate impact on downtown/Midtown. +10-15% ADR Fri-Sun.
+- **Holiday Season (Dec 15 - Jan 3):** Premium leisure rates apply. Standard corporate blackout period.
+- **Javits Center Major Conventions (Mar, Jun, Oct):** +10-20% ADR in Hell's Kitchen/Midtown West.
+- **Rate Impact Summary:** Recommend 4-6 week advance booking during peak events. Flexible cancellation critical during UNGA and Fashion Week.",50,209000,1000,350 W 40th St,DoubleTree by Hilton,New York,US,New York Metro,DoubleTree by Hilton Times Square,(212) 239-7800,10018,,NY,DBT-18723,true,199,150,Accepted,One night room + tax. No-show reported to corporate travel.,Credit Card at Checkout,209,"Rate of $209/night accepted. Justified by 1,000 room night volume, 5.0% YoY increase, and positioning below comp set average of $219.",2026-07-01,2027-06-30,2026-04-21,Standard King,3.5
+a0EKY000006YzYU2A0,false,Hilton Garden Inn Central Park South | New York Metro,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,,true,false,,,a0FKY000005HARr2AO,WiFi;Fitness Center,"Dec 20-Jan 5, Fashion Week (Feb/Sep)",PROP-NYC-003,Same-day cancellation by 4 PM. Full night charged after 4 PM.,8,"**Comp Set:**
+- Courtyard Marriott Central Park: $209 corporate
+- Hyatt Place Midtown South: $195 corporate
+- Holiday Inn Midtown: $179 corporate
+
+**Position:** Mid-range, premium location justifies slight premium.",219,"## Market Position Analysis - Hilton Garden Inn Central Park South
+
+**Overall Score: 74/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 82.3%
+- Corporate segment: 30% of total revenue
+- ADR trend: +3.2% YoY
+
+### Competitive Positioning
+Prime location near Central Park with select-service model keeps costs manageable. Appeals to cost-conscious corporate travelers who still want a premium Manhattan location.
+
+### Rate Recommendation
+Proposed $199/night. Below the $219 rack rate but above last year due to property improvements and strong market demand.
+
+### Risk Assessment
+MEDIUM RISK - Property may push back on LRA given high leisure demand on weekends.
+
+### Notable Events & Rate Impact (2026-2027)
+- **UN General Assembly (Sep 15-22):** +35-50% ADR surge across Midtown. Full blackout recommended. No LRA during this week.
+- **New York Fashion Week (Feb 7-15, Sep 8-16):** +15-25% ADR in Midtown hotels. Limited corporate availability.
+- **NYC Marathon (Nov 1):** Moderate impact on downtown/Midtown. +10-15% ADR Fri-Sun.
+- **Holiday Season (Dec 15 - Jan 3):** Premium leisure rates apply. Standard corporate blackout period.
+- **Javits Center Major Conventions (Mar, Jun, Oct):** +10-20% ADR in Hell's Kitchen/Midtown West.
+- **Rate Impact Summary:** Recommend 4-6 week advance booking during peak events. Flexible cancellation critical during UNGA and Fashion Week.",0,159200,800,237 W 54th St,Hilton Garden Inn,New York,US,New York Metro,Hilton Garden Inn Central Park South,(212) 307-9000,10019,,NY,HGI-33201,false,189,100,Proposed,Full first night charged.,Corporate Card,199,"Proposed $199/night: select-service model, 800 room nights, 5.3% YoY increase. No LRA guarantee requested given leisure demand pressure.",2026-07-01,2027-06-30,2026-04-21,Standard Double,3.5
+a0EKY000006YzYV2A0,false,Conrad New York Downtown | New York Metro,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,,true,false,2026-04-09T02:30:55.000+0000,2026-04-09T02:30:55.000+0000,a0FKY000005HARr2AO,Complimentary Breakfast;WiFi;Fitness Center;Late Checkout;Lounge Access,"Dec 20-Jan 5, Thanksgiving Week",PROP-NYC-004,72-hour cancellation. Penalty equals one full night.,10,"**Comp Set:**
+- Four Seasons Downtown: $425 corporate
+- Ritz-Carlton Battery Park: $389 corporate
+- W New York Downtown: $299 corporate
+- Mandarin Oriental: $450 corporate
+
+**Position:** Strong value within luxury tier, competitive all-suite offering.",349,"## Market Position Analysis - Conrad New York Downtown
+
+**Overall Score: 92/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 87.6%
+- Corporate segment: 48% of total revenue
+- ADR trend: +5.1% YoY, luxury segment outperforming
+
+### Competitive Positioning
+Top-tier luxury property in Lower Manhattan with all-suite configuration. Ideal for senior executives and extended stays. Brookfield Place location offers premium dining and shopping. Recently awarded Forbes Four-Star rating.
+
+### Rate Recommendation
+The $319/night rate for executive suites represents a 8.6% discount from rack. Premium justified by all-suite product, Forbes rating, and executive lounge access.
+
+### Risk Assessment
+MEDIUM RISK - High demand property may restrict LRA during peak periods despite the volume commitment.
+
+### Notable Events & Rate Impact (2026-2027)
+- **UN General Assembly (Sep 15-22):** +35-50% ADR surge across Midtown. Full blackout recommended. No LRA during this week.
+- **New York Fashion Week (Feb 7-15, Sep 8-16):** +15-25% ADR in Midtown hotels. Limited corporate availability.
+- **NYC Marathon (Nov 1):** Moderate impact on downtown/Midtown. +10-15% ADR Fri-Sun.
+- **Holiday Season (Dec 15 - Jan 3):** Premium leisure rates apply. Standard corporate blackout period.
+- **Javits Center Major Conventions (Mar, Jun, Oct):** +10-20% ADR in Hell's Kitchen/Midtown West.
+- **Rate Impact Summary:** Recommend 4-6 week advance booking during peak events. Flexible cancellation critical during UNGA and Fashion Week.",100,319000,1000,102 North End Ave,Conrad Hotels & Resorts,New York,US,New York Metro,Conrad New York Downtown,(212) 945-0100,10282,,NY,CNR-05512,true,299,400,Sent to Hotel,Full first night + tax. Second occurrence triggers rate review.,Direct Bill,319,"Proposed $319/night: all-suite luxury product, 1,000 room nights for executive travelers, Forbes Four-Star. Rate includes breakfast and lounge access (~$45 value). 6.7% YoY increase reflects luxury segment premium growth.",2026-07-01,2027-06-30,2026-04-21,Executive Suite,4.5
+a0EKY000006YzYW2A0,false,Hilton Chicago | Chicago Downtown,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T18:49:30.000+0000,005KY000002NmKrYAK,2026-04-07T18:49:30.000+0000,,true,false,2026-04-09T20:47:35.000+0000,2026-04-09T20:47:35.000+0000,a0FKY000005HBaH2AW,WiFi;Fitness Center;Business Center,"Dec 20-Jan 3, Lollapalooza (Aug), Chicago Marathon (Oct)",PROP-CHI-001,24-hour cancellation. Full night charged for late cancellations.,10,"**Comp Set:**
+- Marriott Magnificent Mile: $209
+- Hyatt Regency Chicago: $199
+- Palmer House Hilton: $189
+
+**Position:** Competitive — strong brand in prime location.",209,"## Market Position Analysis - Hilton Chicago
+
+**Overall Score: 82/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 80.6% (market avg: 77.2%)
+- Corporate segment: 40% of total revenue
+- ADR trend: +3.7% YoY
+
+### Competitive Positioning
+Flagship property on Michigan Avenue with excellent convention center access. Strong group business complements corporate demand. Recently renovated lobby and meeting spaces.
+
+### Rate Recommendation
+Proposed $195/night reflects volume commitment of 900 room nights and competitive Loop positioning.
+
+### Risk Assessment
+LOW RISK - Property benefits significantly from midweek corporate fill.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Lollapalooza (Jul 30 - Aug 2):** +40-60% ADR in Loop/Grant Park. Full blackout recommended.
+- **Chicago Marathon (Oct 11):** +20-30% ADR downtown Sat-Mon. Heavy demand.
+- **NRA Show / McCormick Place (May, Oct):** +15-25% ADR during major conventions.
+- **Auto Show (Feb):** +10-15% ADR in South Loop/McCormick area.
+- **Holiday Season (Dec 20 - Jan 3):** Standard blackout. Leisure-driven rates.
+- **Rate Impact Summary:** Chicago has concentrated event weekends. Weekday corporate rates generally stable. Book 3+ weeks out during Lollapalooza.",50,175500,900,720 S Michigan Ave,Hilton Hotels & Resorts,Chicago,US,Chicago Downtown,Hilton Chicago,(312) 922-4400,60605,,IL,HLT-51002,false,195,200,Sent to Hotel,One night room + tax.,Credit Card at Checkout,195,"Proposed $195: 900 room nights, Michigan Avenue location, 0% YoY change from last year. Convention proximity adds value.",2026-07-01,2027-06-30,2026-04-21,Standard King,4
+a0EKY000006YzYX2A0,false,Embassy Suites Chicago Downtown | Chicago Downtown,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T18:52:01.000+0000,005KY000002NmKrYAK,2026-04-07T18:52:01.000+0000,,true,false,2026-04-09T20:47:22.000+0000,2026-04-09T20:47:22.000+0000,a0FKY000005HBaH2AW,Complimentary Breakfast;WiFi;Parking;Fitness Center,Dec 23-Jan 2,PROP-CHI-002,48-hour cancellation. Full first night penalty.,8,"**Comp Set:**
+- Residence Inn River North: $185
+- Homewood Suites Mag Mile: $169
+- SpringHill Suites Downtown: $159
+
+**Position:** Mid-range, suite value prop stands out.",189,"## Market Position Analysis - Embassy Suites Chicago Downtown
+
+**Overall Score: 77/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 78.3%
+- Corporate segment: 37%
+- ADR trend: +3.2% YoY
+
+### Competitive Positioning
+All-suite product with complimentary breakfast is strong for cost-conscious consulting travelers. River North location.
+
+### Rate Recommendation
+Proposed $175/night. All-suite value proposition with included breakfast offsets lower per-night rate.
+
+### Risk Assessment
+LOW RISK - Embassy Suites model benefits from corporate extended stays.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Lollapalooza (Jul 30 - Aug 2):** +40-60% ADR in Loop/Grant Park. Full blackout recommended.
+- **Chicago Marathon (Oct 11):** +20-30% ADR downtown Sat-Mon. Heavy demand.
+- **NRA Show / McCormick Place (May, Oct):** +15-25% ADR during major conventions.
+- **Auto Show (Feb):** +10-15% ADR in South Loop/McCormick area.
+- **Holiday Season (Dec 20 - Jan 3):** Standard blackout. Leisure-driven rates.
+- **Rate Impact Summary:** Chicago has concentrated event weekends. Weekday corporate rates generally stable. Book 3+ weeks out during Lollapalooza.",0,122500,700,600 N State St,Embassy Suites by Hilton,Chicago,US,Chicago Downtown,Embassy Suites Chicago Downtown,(312) 943-3800,60654,"[2026-04-07 14:52] Status changed to Amended
+I want the price to be $180",IL,ESH-28901,false,179,100,Amended,One night room + tax.,Corporate Card,175,"Proposed $175: all-suite with breakfast (~$20 value included), 700 room nights, River North location. 2.2% below last year justified by volume.",2026-07-01,2027-06-30,2026-04-21,Standard Double,3.5
+a0EKY000006YzYY2A0,false,Hampton by Hilton Chicago Loop | Chicago Downtown,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T18:49:30.000+0000,005KY000002NmKrYAK,2026-04-07T18:49:30.000+0000,,true,false,2026-04-07T19:24:56.000+0000,2026-04-07T19:24:56.000+0000,a0FKY000005HBaH2AW,Complimentary Breakfast;WiFi;Fitness Center,"Dec 23-Jan 2, Jul 1-5",PROP-CHI-003,Same-day cancellation by 6 PM.,0,"**Comp Set:**
+- Holiday Inn Express Loop: $149
+- Fairfield Inn Downtown: $159
+- Aloft Chicago City Center: $165
+
+**Position:** Competitive value in select-service.",169,"## Market Position Analysis - Hampton Chicago Loop
+
+**Overall Score: 73/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 76.1%
+- Corporate segment: 33%
+- ADR trend: +2.8% YoY
+
+### Competitive Positioning
+Budget-friendly Loop option with breakfast included. Ideal for junior consultants and cost-sensitive corporate travel.
+
+### Rate Recommendation
+Proposed $155/night positions below comp set with strong value.
+
+### Risk Assessment
+LOW RISK - Select-service model with high corporate demand.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Lollapalooza (Jul 30 - Aug 2):** +40-60% ADR in Loop/Grant Park. Full blackout recommended.
+- **Chicago Marathon (Oct 11):** +20-30% ADR downtown Sat-Mon. Heavy demand.
+- **NRA Show / McCormick Place (May, Oct):** +15-25% ADR during major conventions.
+- **Auto Show (Feb):** +10-15% ADR in South Loop/McCormick area.
+- **Holiday Season (Dec 20 - Jan 3):** Standard blackout. Leisure-driven rates.
+- **Rate Impact Summary:** Chicago has concentrated event weekends. Weekday corporate rates generally stable. Book 3+ weeks out during Lollapalooza.",0,93000,600,68 E Wacker Pl,Hampton by Hilton,Chicago,US,Chicago Downtown,Hampton by Hilton Chicago Loop,(312) 263-2900,60601,,IL,HMP-44102,true,159,75,Sent to Hotel,One night charged.,Credit Card at Checkout,155,"Proposed $155: budget tier with breakfast, 600 room nights, Wacker Place Loop location. 2.5% below last year.",2026-07-01,2027-06-30,2026-04-21,Standard King,3
+a0EKY000006YzYZ2A0,false,Hilton Garden Inn Chicago Magnificent Mile | Chicago Downtown,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T18:49:30.000+0000,005KY000002NmKrYAK,2026-04-07T18:49:30.000+0000,,true,false,2026-04-08T15:08:43.000+0000,2026-04-08T15:08:43.000+0000,a0FKY000005HBaH2AW,WiFi;Fitness Center;Business Center,Dec 20-Jan 3,PROP-CHI-004,24-hour cancellation.,8,"**Comp Set:**
+- Courtyard Magnificent Mile: $175
+- Hyatt Place Mag Mile: $169
+- AC Hotel Chicago: $179
+
+**Position:** Below comp set avg — strong value play.",179,"## Market Position Analysis - HGI Chicago Magnificent Mile
+
+**Overall Score: 75/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 77.4%
+- Corporate segment: 35%
+- ADR trend: +3.0% YoY
+
+### Competitive Positioning
+Streeterville location near Magnificent Mile shops and dining. Appeals to travelers wanting walkable nightlife options.
+
+### Rate Recommendation
+Proposed $165/night balances Mag Mile premium with select-service value.
+
+### Risk Assessment
+LOW RISK - Established corporate accounts with HGI brand loyalty.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Lollapalooza (Jul 30 - Aug 2):** +40-60% ADR in Loop/Grant Park. Full blackout recommended.
+- **Chicago Marathon (Oct 11):** +20-30% ADR downtown Sat-Mon. Heavy demand.
+- **NRA Show / McCormick Place (May, Oct):** +15-25% ADR during major conventions.
+- **Auto Show (Feb):** +10-15% ADR in South Loop/McCormick area.
+- **Holiday Season (Dec 20 - Jan 3):** Standard blackout. Leisure-driven rates.
+- **Rate Impact Summary:** Chicago has concentrated event weekends. Weekday corporate rates generally stable. Book 3+ weeks out during Lollapalooza.",0,99000,600,166 E Superior St,Hilton Garden Inn,Chicago,US,Chicago Downtown,Hilton Garden Inn Chicago Magnificent Mile,(312) 475-2400,60611,,IL,HGI-67201,false,169,80,Sent to Hotel,Full first night charged.,Corporate Card,165,"Proposed $165: Mag Mile proximity, 600 room nights, select-service efficiency. 2.4% below last year.",2026-07-01,2027-06-30,2026-04-21,Standard King,3.5
+a0EKY000006YzYa2AK,false,Hilton San Francisco Financial District | San Francisco Bay Area,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,,true,false,,,a0FKY000005HBaI2AW,WiFi;Fitness Center;Business Center;Lounge Access,"Dec 20-Jan 3, Dreamforce Week, Jul 1-7",PROP-SF-001,24-hour cancellation. Full night penalty within window.,10,"**Comp Set:**
+- Hyatt Regency SF: $265
+- Marriott Marquis SF: $255
+- Four Seasons Embarcadero: $385
+
+**Position:** Well-positioned in upper-mid tier.",279,"## Market Position Analysis - Hilton SF Financial District
+
+**Overall Score: 83/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 81.4%
+- Corporate segment: 44%
+- ADR trend: +3.9% YoY
+
+### Competitive Positioning
+Strategically located for Financial District corporate travel. Walking distance to Salesforce Tower, Embarcadero, and BART. Strong weekday demand from tech and finance sectors.
+
+### Rate Recommendation
+Proposed $259/night reflects market recovery and volume commitment of 1,800 room nights.
+
+### Risk Assessment
+LOW RISK - Property eager to rebuild corporate base post-pandemic.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Dreamforce (Sep 15-18):** +60-100% ADR surge. THE peak corporate event. Absolute blackout.
+- **RSA Conference (Apr 27 - May 1):** +25-40% ADR in SoMa/Financial District.
+- **Fleet Week (Oct 9-12):** +15-20% ADR in waterfront/North Beach properties.
+- **Apple WWDC (Jun):** +20-30% ADR in downtown/SoMa.
+- **Holiday Season (Dec 20 - Jan 5):** Standard blackout. Bay Area leisure demand moderate.
+- **Rate Impact Summary:** Dreamforce is the single biggest rate driver. Lock corporate rates and availability 8+ weeks in advance. WWDC and RSA increasingly impactful.",75,466200,1800,750 Kearny St,Hilton Hotels & Resorts,San Francisco,US,San Francisco Bay Area,Hilton San Francisco Financial District,(415) 433-6600,94108,,CA,HLT-72301,true,249,500,Sent to Hotel,One night room + tax.,Direct Bill,259,"Proposed $259: 1,800 room nights, Financial District premium, 4.0% YoY increase. Includes lounge access.",2026-07-01,2027-06-30,2026-04-21,Deluxe King,4
+a0EKY000006YzYb2AK,false,Conrad San Francisco Downtown | San Francisco Bay Area,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,,true,false,,,a0FKY000005HBaI2AW,Complimentary Breakfast;WiFi;Fitness Center;Room Upgrade;Late Checkout;Lounge Access,"Dreamforce Week, Dec 20-Jan 5, Fleet Week",PROP-SF-002,72-hour cancellation required.,10,"**Comp Set:**
+- St. Regis SF: $425
+- Palace Hotel: $329
+- W SF: $285
+
+**Position:** Best value in luxury tier with suite product.",329,"## Market Position Analysis - Conrad SF Downtown
+
+**Overall Score: 90/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 84.2%
+- Corporate segment: 51%
+- ADR trend: +4.8% YoY
+
+### Competitive Positioning
+Premium SoMa location, walking distance to Moscone Center and tech offices. Full-service luxury with exceptional meeting facilities.
+
+### Rate Recommendation
+Proposed $299/night for executive suites with full amenity package.
+
+### Risk Assessment
+LOW RISK - Strong partnership potential with high-volume commitment.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Dreamforce (Sep 15-18):** +60-100% ADR surge. THE peak corporate event. Absolute blackout.
+- **RSA Conference (Apr 27 - May 1):** +25-40% ADR in SoMa/Financial District.
+- **Fleet Week (Oct 9-12):** +15-20% ADR in waterfront/North Beach properties.
+- **Apple WWDC (Jun):** +20-30% ADR in downtown/SoMa.
+- **Holiday Season (Dec 20 - Jan 5):** Standard blackout. Bay Area leisure demand moderate.
+- **Rate Impact Summary:** Dreamforce is the single biggest rate driver. Lock corporate rates and availability 8+ weeks in advance. WWDC and RSA increasingly impactful.",100,358800,1200,620 2nd St,Conrad Hotels & Resorts,San Francisco,US,San Francisco Bay Area,Conrad San Francisco Downtown,(415) 957-7600,94107,,CA,CNR-11890,true,289,600,Sent to Hotel,Full first night charged.,Direct Bill,299,"Proposed $299: luxury suite product, 1,200 room nights, full amenity package valued at ~$50/night included. 3.4% YoY increase.",2026-07-01,2027-06-30,2026-04-21,Executive Suite,4.5
+a0EKY000006YzYc2AK,false,Hilton Garden Inn SoMa | San Francisco Bay Area,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,,true,false,,,a0FKY000005HBaI2AW,WiFi;Fitness Center,Dec 23-Jan 2,PROP-SF-003,Same-day cancellation by 6 PM.,8,"**Comp Set:**
+- Courtyard SF Downtown: $225
+- Hyatt Place SF: $209
+- Hampton Inn Union Square: $199
+
+**Position:** Mid-range, location premium justified.",239,"## Market Position Analysis - Hilton Garden Inn SoMa
+
+**Overall Score: 76/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 79.8%
+- Corporate segment: 38%
+- ADR trend: +3.5% YoY
+
+### Competitive Positioning
+Select-service option near Union Square and Moscone. Good value for cost-conscious corporate travel.
+
+### Rate Recommendation
+Proposed $219/night balances value with market rate trends.
+
+### Risk Assessment
+LOW RISK - Straightforward rate negotiation with strong volume support.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Dreamforce (Sep 15-18):** +60-100% ADR surge. THE peak corporate event. Absolute blackout.
+- **RSA Conference (Apr 27 - May 1):** +25-40% ADR in SoMa/Financial District.
+- **Fleet Week (Oct 9-12):** +15-20% ADR in waterfront/North Beach properties.
+- **Apple WWDC (Jun):** +20-30% ADR in downtown/SoMa.
+- **Holiday Season (Dec 20 - Jan 5):** Standard blackout. Bay Area leisure demand moderate.
+- **Rate Impact Summary:** Dreamforce is the single biggest rate driver. Lock corporate rates and availability 8+ weeks in advance. WWDC and RSA increasingly impactful.",50,306600,1400,1 Hallidie Plaza,Hilton Garden Inn,San Francisco,US,San Francisco Bay Area,Hilton Garden Inn SoMa,(415) 781-7800,94102,,CA,HGI-90112,false,209,200,Sent to Hotel,Full first night.,Corporate Card,219,"Proposed $219: select-service value, 1,400 room nights, central location. 4.8% YoY increase.",2026-07-01,2027-06-30,2026-04-21,Standard King,3.5
+a0EKY000006YzYd2AK,false,Homewood Suites SFO Airport | San Francisco Bay Area,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,,true,false,,,a0FKY000005HBaI2AW,Complimentary Breakfast;WiFi;Parking;Fitness Center;Airport Shuttle,None,PROP-SF-004,48-hour cancellation.,5,"**Comp Set:**
+- Marriott SFO Airport: $189
+- Hyatt Regency SFO: $195
+- Holiday Inn SFO: $159
+
+**Position:** Competitive with extended-stay amenity advantage.",199,"## Market Position Analysis - Homewood Suites SFO Airport
+
+**Overall Score: 72/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 76.3%
+- Corporate segment: 55%
+- ADR trend: +2.8% YoY
+
+### Competitive Positioning
+Airport-adjacent extended stay. Strong for crews and overnight layovers. Free shuttle is a differentiator.
+
+### Rate Recommendation
+Proposed $179/night for standard rooms with full kitchen amenities.
+
+### Risk Assessment
+LOW RISK - Airport properties highly motivated to fill weekday corporate demand.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Dreamforce (Sep 15-18):** +60-100% ADR surge. THE peak corporate event. Absolute blackout.
+- **RSA Conference (Apr 27 - May 1):** +25-40% ADR in SoMa/Financial District.
+- **Fleet Week (Oct 9-12):** +15-20% ADR in waterfront/North Beach properties.
+- **Apple WWDC (Jun):** +20-30% ADR in downtown/SoMa.
+- **Holiday Season (Dec 20 - Jan 5):** Standard blackout. Bay Area leisure demand moderate.
+- **Rate Impact Summary:** Dreamforce is the single biggest rate driver. Lock corporate rates and availability 8+ weeks in advance. WWDC and RSA increasingly impactful.",0,214800,1200,300 Gateway Blvd,Homewood Suites,South San Francisco,US,San Francisco Bay Area,Homewood Suites SFO Airport,(650) 827-1600,94080,,CA,HWS-55671,true,169,100,Sent to Hotel,One night charged.,Credit Card at Checkout,179,"Proposed $179: airport extended-stay, 1,200 room nights, shuttle included. 5.9% YoY increase justified by kitchen amenities.",2026-07-01,2027-06-30,2026-04-21,Standard King,3
+a0EKY000006YzYe2AK,false,Hilton Dallas Park Cities | Dallas-Fort Worth,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,,true,false,,,a0FKY000005HBaJ2AW,WiFi;Parking;Fitness Center;Business Center,None,PROP-DFW-001,24-hour cancellation.,8,,179,,0,202800,1200,5954 Luther Ln,Hilton Hotels & Resorts,Dallas,US,Dallas-Fort Worth,Hilton Dallas Park Cities,(214) 368-0400,75225,,TX,HLT-88201,true,159,150,Finalized,One night charged.,Direct Bill,169,,2026-07-01,2027-06-30,2026-04-21,Standard King,3.5
+a0EKY000006YzYf2AK,false,Home2 Suites Dallas Medical District | Dallas-Fort Worth,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,,true,false,,,a0FKY000005HBaJ2AW,Complimentary Breakfast;WiFi;Parking;Fitness Center,None,PROP-DFW-002,Same-day by 6 PM.,5,,139,,0,129000,1000,2175 Medical District Dr,Home2 Suites,Dallas,US,Dallas-Fort Worth,Home2 Suites Dallas Medical District,(214) 905-0200,75235,,TX,H2S-12340,true,119,50,Finalized,One night charged.,Corporate Card,129,,2026-07-01,2027-06-30,2026-04-21,Standard King,3
+a0EKY000006YzYg2AK,false,Homewood Suites Fort Worth Medical Center | Dallas-Fort Worth,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,,true,false,,,a0FKY000005HBaJ2AW,Complimentary Breakfast;WiFi;Parking;Fitness Center;Airport Shuttle,None,PROP-DFW-003,48-hour cancellation.,5,,149,,0,125100,900,1250 8th Ave,Homewood Suites,Fort Worth,US,Dallas-Fort Worth,Homewood Suites Fort Worth Medical Center,(817) 870-2700,76104,,TX,HWS-67890,true,129,50,Finalized,One night charged.,Corporate Card,139,,2026-07-01,2027-06-30,2026-04-21,Standard King,3
+a0EKY000006YzYh2AK,false,Hilton Americas-Houston | Houston Metro,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,,true,false,,,a0FKY000005HBaK2AW,WiFi;Fitness Center;Business Center;Lounge Access,"OTC Week (May), Houston Rodeo (Feb-Mar), Dec 23-Jan 2",PROP-HOU-001,24-hour cancellation. Full night charged within window.,10,"**Comp Set:**
+- Marriott Marquis Houston: $225
+- Hyatt Regency Houston: $209
+- Four Seasons Houston: $385
+
+**Position:** Strong mid-premium, excellent value vs luxury tier.",229,"## Market Position Analysis - Hilton Americas-Houston
+
+**Overall Score: 85/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 82.1%
+- Corporate segment: 45%
+- ADR trend: +4.1% YoY
+
+### Competitive Positioning
+Premier downtown Houston hotel connected to George R. Brown Convention Center. Strong energy sector corporate demand. Recently completed $30M renovation.
+
+### Rate Recommendation
+Proposed $215/night reflects premium positioning and 1,500 room night commitment.
+
+### Risk Assessment
+LOW RISK - Energy sector rebound drives strong demand.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Houston Livestock Show & Rodeo (Feb 24 - Mar 15):** +30-50% ADR across Houston. Major blackout period. 20 days of sustained demand.
+- **OTC (Offshore Technology Conference) (May 4-7):** +40-60% ADR in Energy Corridor and Downtown. THE energy industry event.
+- **CERAWeek (Mar):** +20-30% ADR in Galleria/Downtown. Senior executive travel surge.
+- **Super Bowl / Final Four (if hosted):** Citywide +100-200% ADR. Full blackout.
+- **Hurricane Season (Jun-Nov):** Potential for displaced-person demand surges. Flexible terms recommended.
+- **Rate Impact Summary:** Houston Rodeo and OTC are the two major rate drivers. Energy Corridor properties see highest volatility. Plan 6+ weeks ahead for Feb-May.",75,322500,1500,1600 Lamar St,Hilton Hotels & Resorts,Houston,US,Houston Metro,Hilton Americas-Houston,(713) 739-8000,77010,,TX,HLT-99001,false,219,400,Research Complete,One night room + tax.,Direct Bill,215,"Proposed $215: flagship downtown property, 1,500 room nights, convention access, post-renovation premium. 1.8% below last year.",2026-07-01,2027-06-30,2026-04-21,Deluxe King,4
+a0EKY000006YzYi2AK,false,DoubleTree by Hilton Houston Greenway Plaza | Houston Metro,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,,true,false,2026-04-21T21:17:14.000+0000,2026-04-21T21:17:14.000+0000,a0FKY000005HBaK2AW,WiFi;Parking;Fitness Center,Dec 23-Jan 2,PROP-HOU-002,48-hour cancellation.,8,"**Comp Set:**
+- Marriott Greenway Plaza: $165
+- Crowne Plaza Galleria: $149
+- Westin Galleria: $189
+
+**Position:** Competitive in Greenway/Galleria submarket.",169,"## Market Position Analysis - DoubleTree Houston Greenway
+
+**Overall Score: 76/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 78.5%
+- Corporate segment: 41%
+- ADR trend: +3.3% YoY
+
+### Competitive Positioning
+Greenway Plaza location serves Galleria-area corporate travelers. Good access to energy corridor without suburban drive.
+
+### Rate Recommendation
+Proposed $155/night positions well for mid-tier energy sector travelers.
+
+### Risk Assessment
+LOW RISK - Solid corporate base in Greenway corridor.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Houston Livestock Show & Rodeo (Feb 24 - Mar 15):** +30-50% ADR across Houston. Major blackout period. 20 days of sustained demand.
+- **OTC (Offshore Technology Conference) (May 4-7):** +40-60% ADR in Energy Corridor and Downtown. THE energy industry event.
+- **CERAWeek (Mar):** +20-30% ADR in Galleria/Downtown. Senior executive travel surge.
+- **Super Bowl / Final Four (if hosted):** Citywide +100-200% ADR. Full blackout.
+- **Hurricane Season (Jun-Nov):** Potential for displaced-person demand surges. Flexible terms recommended.
+- **Rate Impact Summary:** Houston Rodeo and OTC are the two major rate drivers. Energy Corridor properties see highest volatility. Plan 6+ weeks ahead for Feb-May.",50,186000,1200,6 Greenway Plaza E,DoubleTree by Hilton,Houston,US,Houston Metro,DoubleTree by Hilton Houston Greenway Plaza,(713) 629-1200,77046,,TX,DBT-33201,false,159,200,Research Complete,Full first night charged.,Credit Card at Checkout,155,"Proposed $155: Greenway Plaza location, 1,200 room nights, mid-tier positioning. 2.5% below last year.",2026-07-01,2027-06-30,2026-04-21,Standard King,3.5
+a0EKY000006YzYj2AK,false,Hampton by Hilton Houston Energy Corridor | Houston Metro,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,,true,false,,,a0FKY000005HBaK2AW,Complimentary Breakfast;WiFi;Parking;Fitness Center,None,PROP-HOU-003,Same-day by 6 PM.,0,"**Comp Set:**
+- Holiday Inn Express Energy Corridor: $129
+- Fairfield Inn Katy Fwy: $119
+- Candlewood Suites EC: $115
+
+**Position:** Competitive with Hampton brand premium.",139,"## Market Position Analysis - Hampton Houston Energy Corridor
+
+**Overall Score: 74/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 75.8%
+- Corporate segment: 58%
+- ADR trend: +2.9% YoY
+
+### Competitive Positioning
+Purpose-built for Energy Corridor field crews. High-volume property with 1,800 room night commitment makes this a key win.
+
+### Rate Recommendation
+Proposed $125/night — aggressive pricing justified by massive volume.
+
+### Risk Assessment
+LOW RISK - Energy Corridor demand resilient with field crew bookings.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Houston Livestock Show & Rodeo (Feb 24 - Mar 15):** +30-50% ADR across Houston. Major blackout period. 20 days of sustained demand.
+- **OTC (Offshore Technology Conference) (May 4-7):** +40-60% ADR in Energy Corridor and Downtown. THE energy industry event.
+- **CERAWeek (Mar):** +20-30% ADR in Galleria/Downtown. Senior executive travel surge.
+- **Super Bowl / Final Four (if hosted):** Citywide +100-200% ADR. Full blackout.
+- **Hurricane Season (Jun-Nov):** Potential for displaced-person demand surges. Flexible terms recommended.
+- **Rate Impact Summary:** Houston Rodeo and OTC are the two major rate drivers. Energy Corridor properties see highest volatility. Plan 6+ weeks ahead for Feb-May.",0,225000,1800,1250 Hwy 6,Hampton by Hilton,Houston,US,Houston Metro,Hampton by Hilton Houston Energy Corridor,(281) 497-5100,77077,,TX,HMP-55601,true,129,75,Research Complete,One night charged.,Credit Card at Checkout,125,"Proposed $125: field crew volume of 1,800 room nights, Energy Corridor, breakfast included. 3.1% below last year.",2026-07-01,2027-06-30,2026-04-21,Standard King,3
+a0EKY000006YzYk2AK,false,Hilton Garden Inn Houston Westchase | Houston Metro,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,,true,false,,,a0FKY000005HBaK2AW,WiFi;Fitness Center;Business Center,"Dec 23-Jan 2, Houston Rodeo (Feb-Mar)",PROP-HOU-004,24-hour cancellation.,8,"**Comp Set:**
+- Courtyard Westchase: $155
+- Hyatt Place Westchase: $149
+- SpringHill Suites Westchase: $139
+
+**Position:** Mid-range in Westchase submarket.",159,"## Market Position Analysis - HGI Houston Westchase
+
+**Overall Score: 73/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 74.2%
+- Corporate segment: 44%
+- ADR trend: +2.7% YoY
+
+### Competitive Positioning
+Westchase District location serves energy and healthcare corporate travelers. Good value positioning.
+
+### Rate Recommendation
+Proposed $145/night balances Westchase location with select-service value.
+
+### Risk Assessment
+LOW RISK - Standard corporate rate negotiation.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Houston Livestock Show & Rodeo (Feb 24 - Mar 15):** +30-50% ADR across Houston. Major blackout period. 20 days of sustained demand.
+- **OTC (Offshore Technology Conference) (May 4-7):** +40-60% ADR in Energy Corridor and Downtown. THE energy industry event.
+- **CERAWeek (Mar):** +20-30% ADR in Galleria/Downtown. Senior executive travel surge.
+- **Super Bowl / Final Four (if hosted):** Citywide +100-200% ADR. Full blackout.
+- **Hurricane Season (Jun-Nov):** Potential for displaced-person demand surges. Flexible terms recommended.
+- **Rate Impact Summary:** Houston Rodeo and OTC are the two major rate drivers. Energy Corridor properties see highest volatility. Plan 6+ weeks ahead for Feb-May.",0,188500,1300,6855 W Sam Houston Pkwy S,Hilton Garden Inn,Houston,US,Houston Metro,Hilton Garden Inn Houston Westchase,(713) 272-7474,77072,,TX,HGI-77201,false,149,100,Research Complete,One night charged.,Corporate Card,145,"Proposed $145: Westchase district, 1,300 room nights, select-service. 2.7% below last year.",2026-07-01,2027-06-30,2026-04-21,Standard King,3.5
+a0EKY000006YzYl2AK,false,Home2 Suites Houston Katy | Houston Metro,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-07T15:27:19.000+0000,,true,false,,,a0FKY000005HBaK2AW,Complimentary Breakfast;WiFi;Parking;Fitness Center,None,PROP-HOU-005,Same-day by 6 PM.,0,"**Comp Set:**
+- TownePlace Suites Katy: $109
+- Candlewood Suites Katy: $99
+- Staybridge Suites Katy: $115
+
+**Position:** Mid-range in Katy extended-stay market.",119,"## Market Position Analysis - Home2 Suites Houston Katy
+
+**Overall Score: 70/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 72.1%
+- Corporate segment: 52%
+- ADR trend: +2.5% YoY
+
+### Competitive Positioning
+Extended-stay value option in Katy for field crews working west Houston projects. Kitchen amenities reduce per diem costs.
+
+### Rate Recommendation
+Proposed $105/night — budget positioning for high-volume field crew stays.
+
+### Risk Assessment
+LOW RISK - Extended stay properties motivated to fill weekday demand.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Houston Livestock Show & Rodeo (Feb 24 - Mar 15):** +30-50% ADR across Houston. Major blackout period. 20 days of sustained demand.
+- **OTC (Offshore Technology Conference) (May 4-7):** +40-60% ADR in Energy Corridor and Downtown. THE energy industry event.
+- **CERAWeek (Mar):** +20-30% ADR in Galleria/Downtown. Senior executive travel surge.
+- **Super Bowl / Final Four (if hosted):** Citywide +100-200% ADR. Full blackout.
+- **Hurricane Season (Jun-Nov):** Potential for displaced-person demand surges. Flexible terms recommended.
+- **Rate Impact Summary:** Houston Rodeo and OTC are the two major rate drivers. Energy Corridor properties see highest volatility. Plan 6+ weeks ahead for Feb-May.",0,105000,1000,22110 Katy Fwy,Home2 Suites,Katy,US,Houston Metro,Home2 Suites Houston Katy,(281) 574-4200,77450,,TX,H2S-44501,true,109,50,Research Complete,Full first night.,Credit Card at Checkout,105,"Proposed $105: extended-stay budget tier, 1,000 room nights, kitchen amenities. 3.7% below last year.",2026-07-01,2027-06-30,2026-04-21,Standard King,3
+a0EKY000006YwOr2AK,false,Hilton Midtown Manhattan | New York Metro,USD,2026-04-07T15:27:19.000+0000,005KY000003AMIcYAO,2026-04-09T14:50:18.000+0000,005KY000002NmKrYAK,2026-04-09T14:50:18.000+0000,,true,false,2026-04-08T14:35:39.000+0000,2026-04-08T14:35:39.000+0000,a0FKY000005HARr2AO,Complimentary Breakfast;WiFi;Fitness Center;Lounge Access,"Dec 20-Jan 3, Feb 14-16, Sep 15-22 (UNGA Week)",PROP-NYC-001,24-hour cancellation. No penalty if cancelled before 6 PM day of arrival.,10,"**Comp Set:**
+- Marriott Marquis Times Square: $259 corporate rate
+- Sheraton New York Times Square: $239 corporate rate
+- Hyatt Grand Central: $269 corporate rate
+- InterContinental Times Square: $279 corporate rate
+
+**Position:** Mid-range of comp set, offering best value considering included amenities.",269,"## Market Position Analysis - Hilton Midtown Manhattan
+
+**Overall Score: 87/100**
+
+### Occupancy & Demand
+- YTD Occupancy: 89.2% (market avg: 84.7%)
+- Corporate segment: 42% of total revenue
+- ADR trend: +4.3% YoY, outpacing market growth of 3.1%
+
+### Competitive Positioning
+This property consistently ranks in the top 15% of Midtown Manhattan hotels for corporate traveler satisfaction. Its location on 6th Avenue provides direct access to major corporate offices in Midtown, including the Salesforce Tower NYC, JPMorgan Chase HQ, and major consulting firm offices.
+
+### Rate Recommendation
+The proposed rate of $249/night represents a 7.4% discount from rack rate and a 4.2% increase from last year. This is justified by:
+- Above-market occupancy indicating strong demand
+- Client volume commitment of 1,400 room nights
+- Comparable corporate rates in the $240-$265 range
+- Property recently completed $12M renovation of guest rooms
+
+### Risk Assessment
+LOW RISK - Property has strong incentive to maintain Meridian as a key account given the volume commitment and Monday-Thursday booking pattern which aligns with their occupancy gaps.
+
+### Notable Events & Rate Impact (2026-2027)
+- **UN General Assembly (Sep 15-22):** +35-50% ADR surge across Midtown. Full blackout recommended. No LRA during this week.
+- **New York Fashion Week (Feb 7-15, Sep 8-16):** +15-25% ADR in Midtown hotels. Limited corporate availability.
+- **NYC Marathon (Nov 1):** Moderate impact on downtown/Midtown. +10-15% ADR Fri-Sun.
+- **Holiday Season (Dec 15 - Jan 3):** Premium leisure rates apply. Standard corporate blackout period.
+- **Javits Center Major Conventions (Mar, Jun, Oct):** +10-20% ADR in Hell's Kitchen/Midtown West.
+- **Rate Impact Summary:** Recommend 4-6 week advance booking during peak events. Flexible cancellation critical during UNGA and Fashion Week.",75,348600,1400,1335 Avenue of the Americas,Hilton Hotels & Resorts,New York,US,New York Metro,Hilton Midtown Manhattan,(212) 586-7000,10019,,NY,HLT-42891,true,239,250,Accepted,One night room + tax charged for no-shows.,Direct Bill,249,"Proposed $249/night based on: 1,400 room night commitment, Mon-Thu pattern filling midweek demand, comparable corporate rates at $240-265, and 4.2% YoY increase aligned with market ADR growth of 3.1%. Rate includes executive lounge access valued at ~$25/night.",2026-07-01,2027-06-30,2026-04-21,Standard King,4
+a0EKY000006hlM62AI,false,Conrad Atlanta Buckhead | Atlanta Metro,USD,2026-04-09T14:41:39.000+0000,005KY000002NmKrYAK,2026-04-09T14:47:22.000+0000,005KY000002NmKrYAK,2026-04-09T14:47:22.000+0000,,true,false,2026-04-09T14:47:22.000+0000,2026-04-09T14:47:22.000+0000,a0FKY000005LgPj2AK,WiFi;Fitness Center;Lounge Access;Pool;Spa;Valet Parking,"DragonCon (Sep), SEC Championship (Dec), Dec 20-Jan 3",PROP-ATL-979,72-hour cancellation required.,10,"## Competitive Set — Conrad Atlanta Buckhead
+
+### Market Position in Atlanta Metro
+- Comp set average (luxury): $248/night
+- Property rate vs. comp set: 12.7% above average
+- STR Quality Index: 112.7
+- Value ranking: Premium positioning
+
+### Key Competitive Factors
+- Conrad Hotels & Resorts Honors loyalty integration and elite recognition
+- No LRA — limits availability during peak demand periods
+- Strong commission at 10% supports TMC partner economics
+- Location advantage within Atlanta Metro submarket
+
+### Recommendation
+Rate is above competitive set average. Consider negotiating LRA, enhanced cancellation flexibility, or value-add amenities to offset premium.",299,"## Market Overview — Atlanta Metro
+
+The Atlanta Metro corporate lodging market represents approximately $2.3B in annual hotel spend, driven primarily by logistics, media & entertainment, telecommunications, and healthcare. Current market conditions show rates up 2.5% year-over-year, with average negotiated corporate rates at approximately $225/night.
+
+### RevPAR & Occupancy Trends
+- Market RevPAR: $158 (up 3.1% YoY)
+- Average occupancy: 72.8% (trailing 12-month average)
+- Year-over-year rate movement: up 2.5%
+- Conrad Hotels & Resorts portfolio: 75.2% occupancy, outperforming market by 2.4 pts
+
+## Property Analysis — Conrad Atlanta Buckhead
+
+Conrad Atlanta Buckhead is a 4.5-star luxury property located at 10 Alliance Center, Atlanta. Luxury Buckhead property in Alliance Center. Premier address for C-suite and executive corporate travel to Atlanta.
+
+### Demand Drivers
+- Fortune 500 headquarters (Coca-Cola, UPS, Delta, Home Depot)
+- Media and entertainment (CNN, Turner Broadcasting)
+- Consulting and professional services
+- Buckhead financial district executives
+
+### Rate Positioning
+The proposed rate of $279/night positions this property competitively within the Atlanta Metro luxury segment. Compared to the current rate of $299/night, this represents a reduction of 6.7%. Based on 1100 estimated annual room nights, the projected annual spend is $306900.
+
+### Notable Events & Rate Impact (2026-2027)
+- **DragonCon (Sep 4-7):** +30-50% ADR in downtown Atlanta. Blackout recommended.
+- **SEC Championship (Dec):** +25-35% ADR downtown. Mercedes-Benz Stadium events.
+- **Atlanta Film Festival (Apr):** +10-15% ADR in Midtown.
+- **Peach Bowl / College Football Playoff (Dec-Jan):** +40-60% ADR if hosted. Full blackout.
+- **Holiday Season (Dec 20 - Jan 3):** Standard blackout.
+- **Rate Impact Summary:** DragonCon and SEC Championship are the primary rate drivers. Downtown hotels see the most volatility.",100,,1100,10 Alliance Center,Conrad Hotels & Resorts,Atlanta,US,Atlanta Metro,Conrad Atlanta Buckhead,(404) 949-0000,30326,,GA,CNR-16806,false,269,500,Sent to Hotel,Full first night + tax.,Direct Bill,279,"Proposed rate of $279/night represents a 6.7% reduction from the current $299/night (last year: $269). Market analysis of the Atlanta Metro upper upscale segment supports this rate, with the competitive set averaging $248/night. Projected annual savings of $22000 across 1100 room nights. Total estimated annual value: $306900.",2026-05-09,2027-05-09,,Deluxe King,4.5
+a0EKY000006hlM92AI,false,Hampton Inn Atlanta Midtown | Atlanta Metro,USD,2026-04-09T14:41:39.000+0000,005KY000002NmKrYAK,2026-04-09T14:47:22.000+0000,005KY000002NmKrYAK,2026-04-09T14:47:22.000+0000,,true,false,2026-04-09T14:47:22.000+0000,2026-04-09T14:47:22.000+0000,a0FKY000005LgPj2AK,Complimentary Breakfast;WiFi;Fitness Center,"DragonCon (Sep), Dec 20-Jan 3",PROP-ATL-145,Same-day by 6 PM.,0,"## Competitive Set — Hampton Inn Atlanta Midtown
+
+### Market Position in Atlanta Metro
+- Comp set average (upper midscale): $184/night
+- Property rate vs. comp set: 19.2% below average
+- STR Quality Index: 80.8
+- Value ranking: Strong value positioning
+
+### Key Competitive Factors
+- Hampton by Hilton Honors loyalty integration and elite recognition
+- Last Room Availability guaranteed — critical for peak-period access
+- Zero commission — net rate structure
+- Location advantage within Atlanta Metro submarket
+
+### Recommendation
+Rate is well-positioned below competitive set average. Recommend proceeding if cancellation and blackout terms are acceptable.",169,"## Market Overview — Atlanta Metro
+
+The Atlanta Metro corporate lodging market represents approximately $2.3B in annual hotel spend, driven primarily by logistics, media & entertainment, telecommunications, and healthcare. Current market conditions show rates up 2.5% year-over-year, with average negotiated corporate rates at approximately $225/night.
+
+### RevPAR & Occupancy Trends
+- Market RevPAR: $158 (up 3.1% YoY)
+- Average occupancy: 72.8% (trailing 12-month average)
+- Year-over-year rate movement: up 2.5%
+- Hampton by Hilton portfolio: 75.2% occupancy, outperforming market by 2.4 pts
+
+## Property Analysis — Hampton Inn Atlanta Midtown
+
+Hampton Inn Atlanta Midtown is a 3.0-star upper midscale property located at 244 North Ave NE, Atlanta. Midtown location near Georgia Tech and the growing tech/startup corridor. MARTA North Avenue station adjacent.
+
+### Demand Drivers
+- Georgia Tech research and recruiting
+- Midtown tech corridor growth
+- Healthcare (Emory Midtown, Piedmont)
+- Arts and cultural institution travelers
+
+### Rate Positioning
+The proposed rate of $149/night positions this property competitively within the Atlanta Metro upper midscale segment. Compared to the current rate of $169/night, this represents a reduction of 11.8%. Based on 1500 estimated annual room nights, the projected annual spend is $223500.
+
+### Notable Events & Rate Impact (2026-2027)
+- **DragonCon (Sep 4-7):** +30-50% ADR in downtown Atlanta. Blackout recommended.
+- **SEC Championship (Dec):** +25-35% ADR downtown. Mercedes-Benz Stadium events.
+- **Atlanta Film Festival (Apr):** +10-15% ADR in Midtown.
+- **Peach Bowl / College Football Playoff (Dec-Jan):** +40-60% ADR if hosted. Full blackout.
+- **Holiday Season (Dec 20 - Jan 3):** Standard blackout.
+- **Rate Impact Summary:** DragonCon and SEC Championship are the primary rate drivers. Downtown hotels see the most volatility.",0,,1500,244 North Ave NE,Hampton by Hilton,Atlanta,US,Atlanta Metro,Hampton Inn Atlanta Midtown,(404) 881-0881,30308,,GA,HMP-48374,true,139,100,Sent to Hotel,One night charged.,Corporate Card,149,"Proposed rate of $149/night represents a 11.8% reduction from the current $169/night (last year: $139). Market analysis of the Atlanta Metro upper midscale segment supports this rate, with the competitive set averaging $214/night. Projected annual savings of $30000 across 1500 room nights. Total estimated annual value: $223500.",2026-05-09,2027-05-09,,Standard King,3
+a0EKY000006hlM82AI,false,DoubleTree by Hilton Atlanta Perimeter | Atlanta Metro,USD,2026-04-09T14:41:39.000+0000,005KY000002NmKrYAK,2026-04-09T14:47:22.000+0000,005KY000002NmKrYAK,2026-04-09T14:47:22.000+0000,,true,false,2026-04-09T14:47:22.000+0000,2026-04-09T14:47:22.000+0000,a0FKY000005LgPj2AK,WiFi;Parking;Fitness Center;Pool;Restaurant,Dec 20-Jan 3,PROP-ATL-754,48-hour cancellation.,8,"## Competitive Set — DoubleTree by Hilton Atlanta Perimeter
+
+### Market Position in Atlanta Metro
+- Comp set average (upscale): $214/night
+- Property rate vs. comp set: 25.6% below average
+- STR Quality Index: 74.4
+- Value ranking: Strong value positioning
+
+### Key Competitive Factors
+- DoubleTree by Hilton Honors loyalty integration and elite recognition
+- Last Room Availability guaranteed — critical for peak-period access
+- Standard commission at 8%
+- Location advantage within Atlanta Metro submarket
+
+### Recommendation
+Rate is well-positioned below competitive set average. Recommend proceeding if cancellation and blackout terms are acceptable.",179,"## Market Overview — Atlanta Metro
+
+The Atlanta Metro corporate lodging market represents approximately $2.3B in annual hotel spend, driven primarily by logistics, media & entertainment, telecommunications, and healthcare. Current market conditions show rates up 2.5% year-over-year, with average negotiated corporate rates at approximately $225/night.
+
+### RevPAR & Occupancy Trends
+- Market RevPAR: $158 (up 3.1% YoY)
+- Average occupancy: 72.8% (trailing 12-month average)
+- Year-over-year rate movement: up 2.5%
+- DoubleTree by Hilton portfolio: 75.2% occupancy, outperforming market by 2.4 pts
+
+## Property Analysis — DoubleTree by Hilton Atlanta Perimeter
+
+DoubleTree by Hilton Atlanta Perimeter is a 3.5-star upscale property located at 4386 Chamblee Dunwoody Rd, Atlanta. Perimeter Center property serving the concentration of corporate offices along I-285. MARTA Dunwoody station nearby.
+
+### Demand Drivers
+- Perimeter Center corporate offices (State Farm, Cox Enterprises)
+- Healthcare (Northside Hospital, Children's Healthcare)
+- Technology firms (NCR, Sage Software)
+- CDC and public health travelers
+
+### Rate Positioning
+The proposed rate of $159/night positions this property competitively within the Atlanta Metro upscale segment. Compared to the current rate of $179/night, this represents a reduction of 11.2%. Based on 1400 estimated annual room nights, the projected annual spend is $222600.
+
+### Notable Events & Rate Impact (2026-2027)
+- **DragonCon (Sep 4-7):** +30-50% ADR in downtown Atlanta. Blackout recommended.
+- **SEC Championship (Dec):** +25-35% ADR downtown. Mercedes-Benz Stadium events.
+- **Atlanta Film Festival (Apr):** +10-15% ADR in Midtown.
+- **Peach Bowl / College Football Playoff (Dec-Jan):** +40-60% ADR if hosted. Full blackout.
+- **Holiday Season (Dec 20 - Jan 3):** Standard blackout.
+- **Rate Impact Summary:** DragonCon and SEC Championship are the primary rate drivers. Downtown hotels see the most volatility.",0,,1400,4386 Chamblee Dunwoody Rd,DoubleTree by Hilton,Atlanta,US,Atlanta Metro,DoubleTree by Hilton Atlanta Perimeter,(770) 457-6363,30341,,GA,DBT-17111,true,149,200,Sent to Hotel,One night charged.,Credit Card at Checkout,159,"Proposed rate of $159/night represents a 11.2% reduction from the current $179/night (last year: $149). Market analysis of the Atlanta Metro upscale segment supports this rate, with the competitive set averaging $214/night. Projected annual savings of $28000 across 1400 room nights. Total estimated annual value: $222600.",2026-05-09,2027-05-09,,Standard King,3.5
+a0EKY000006hlM72AI,false,Hilton Atlanta Downtown | Atlanta Metro,USD,2026-04-09T14:41:39.000+0000,005KY000002NmKrYAK,2026-04-09T14:47:22.000+0000,005KY000002NmKrYAK,2026-04-09T14:47:22.000+0000,,true,false,2026-04-09T14:47:22.000+0000,2026-04-09T14:47:22.000+0000,a0FKY000005LgPj2AK,WiFi;Fitness Center;Business Center;Pool;Restaurant,"DragonCon (Sep), Peach Bowl (Dec/Jan), Dec 20-Jan 3",PROP-ATL-200,24-hour cancellation.,10,"## Competitive Set — Hilton Atlanta Downtown
+
+### Market Position in Atlanta Metro
+- Comp set average (upper upscale): $248/night
+- Property rate vs. comp set: 11.5% below average
+- STR Quality Index: 88.5
+- Value ranking: Strong value positioning
+
+### Key Competitive Factors
+- Hilton Hotels & Resorts Honors loyalty integration and elite recognition
+- No LRA — limits availability during peak demand periods
+- Strong commission at 10% supports TMC partner economics
+- Location advantage within Atlanta Metro submarket
+
+### Recommendation
+Rate is well-positioned below competitive set average. Recommend proceeding if cancellation and blackout terms are acceptable.",239,"## Market Overview — Atlanta Metro
+
+The Atlanta Metro corporate lodging market represents approximately $2.3B in annual hotel spend, driven primarily by logistics, media & entertainment, telecommunications, and healthcare. Current market conditions show rates up 2.5% year-over-year, with average negotiated corporate rates at approximately $225/night.
+
+### RevPAR & Occupancy Trends
+- Market RevPAR: $158 (up 3.1% YoY)
+- Average occupancy: 72.8% (trailing 12-month average)
+- Year-over-year rate movement: up 2.5%
+- Hilton Hotels & Resorts portfolio: 75.2% occupancy, outperforming market by 2.4 pts
+
+## Property Analysis — Hilton Atlanta Downtown
+
+Hilton Atlanta Downtown is a 4.0-star upper upscale property located at 255 Courtland St NE, Atlanta. Flagship downtown property adjacent to Centennial Olympic Park and Georgia World Congress Center. MARTA rail accessible.
+
+### Demand Drivers
+- Georgia World Congress Center conventions
+- Downtown government and civic travelers
+- Georgia State University and Grady Hospital
+- Entertainment and sports events (State Farm Arena, Mercedes-Benz)
+
+### Rate Positioning
+The proposed rate of $219/night positions this property competitively within the Atlanta Metro upper upscale segment. Compared to the current rate of $239/night, this represents a reduction of 8.4%. Based on 1300 estimated annual room nights, the projected annual spend is $284700.
+
+### Notable Events & Rate Impact (2026-2027)
+- **DragonCon (Sep 4-7):** +30-50% ADR in downtown Atlanta. Blackout recommended.
+- **SEC Championship (Dec):** +25-35% ADR downtown. Mercedes-Benz Stadium events.
+- **Atlanta Film Festival (Apr):** +10-15% ADR in Midtown.
+- **Peach Bowl / College Football Playoff (Dec-Jan):** +40-60% ADR if hosted. Full blackout.
+- **Holiday Season (Dec 20 - Jan 3):** Standard blackout.
+- **Rate Impact Summary:** DragonCon and SEC Championship are the primary rate drivers. Downtown hotels see the most volatility.",75,,1300,255 Courtland St NE,Hilton Hotels & Resorts,Atlanta,US,Atlanta Metro,Hilton Atlanta Downtown,(404) 659-2000,30303,,GA,HLT-99393,false,209,350,Sent to Hotel,Full first night charged.,Direct Bill,219,"Proposed rate of $219/night represents a 8.4% reduction from the current $239/night (last year: $209). Market analysis of the Atlanta Metro upper upscale segment supports this rate, with the competitive set averaging $248/night. Projected annual savings of $26000 across 1300 room nights. Total estimated annual value: $284700.",2026-05-09,2027-05-09,,Deluxe King,4
+a0EKY000006i4GI2AY,false,Hilton Denver City Center | Denver Metro,USD,2026-04-11T06:08:24.000+0000,005KY000002NmKrYAK,2026-04-11T06:09:09.000+0000,005KY000002NmKrYAK,2026-04-11T06:09:09.000+0000,,true,false,2026-04-14T16:08:31.000+0000,2026-04-14T16:08:31.000+0000,a0FKY000005LxRo2AK,WiFi;Fitness Center;Business Center;Lounge Access;Restaurant,"National Western Stock Show (Jan), Great American Beer Fest (Oct), Dec 20-Jan 3",PROP-DEN-148,24-hour cancellation required.,10,"## Competitive Set — Hilton Denver City Center
+
+### Market Position in Denver Metro
+- Comp set average (upper upscale): $236/night
+- Property rate vs. comp set: 3.2% below average
+- STR Quality Index: 96.8
+- Value ranking: Strong value positioning
+
+### Key Competitive Factors
+- Hilton Hotels & Resorts Honors loyalty integration and elite recognition
+- No LRA — limits availability during peak demand periods
+- Strong commission at 10% supports TMC partner economics
+- Location advantage within Denver Metro submarket
+
+### Recommendation
+Rate is well-positioned below competitive set average. Recommend proceeding if cancellation and blackout terms are acceptable.",249,"## Market Overview — Denver Metro
+
+The Denver Metro corporate lodging market represents approximately $1.4B in annual hotel spend, driven primarily by energy, aerospace, telecommunications, and outdoor recreation. Current market conditions show rates stable at 1.9% year-over-year, with average negotiated corporate rates at approximately $215/night.
+
+### RevPAR & Occupancy Trends
+- Market RevPAR: $152 (up 2.3% YoY)
+- Average occupancy: 73.5% (trailing 12-month average)
+- Year-over-year rate movement: stable at 1.9%
+- Hilton Hotels & Resorts portfolio: 75.9% occupancy, outperforming market by 2.4 pts
+
+## Property Analysis — Hilton Denver City Center
+
+Hilton Denver City Center is a 4.0-star upper upscale property located at 1701 California St, Denver. Premier downtown property on the 16th Street Mall. Walking distance to Colorado Convention Center and Union Station.
+
+### Demand Drivers
+- Energy sector headquarters (DCP Midstream, Newmont)
+- Aerospace and defense (Lockheed Martin, Ball Corp)
+- Telecommunications (DISH Network, Lumen)
+- Convention center event demand
+
+### Rate Positioning
+The proposed rate of $229/night positions this property competitively within the Denver Metro upper upscale segment. Compared to the current rate of $249/night, this represents a reduction of 8.0%. Based on 1300 estimated annual room nights, the projected annual spend is $297700.
+
+### Notable Events & Rate Impact (2026-2027)
+- **National Western Stock Show (Jan 11-26):** +20-30% ADR downtown and north Denver.
+- **Great American Beer Festival (Oct):** +15-20% ADR downtown. Popular corporate entertainment event.
+- **Outdoor Retailer Show (Jun):** +10-15% ADR in convention center area.
+- **Ski Season Spillover (Dec-Mar):** Moderate weekend ADR increases for mountain-bound travelers.
+- **Holiday Season (Dec 20 - Jan 3):** Standard blackout.
+- **Rate Impact Summary:** Denver has predictable, moderate event impacts. Stock Show in January is the largest rate driver.",75,,1300,1701 California St,Hilton Hotels & Resorts,Denver,US,Denver Metro,Hilton Denver City Center,(303) 297-1300,80202,,CO,HLT-18182,false,219,350,Sent to Hotel,Full first night charged.,Direct Bill,229,"Proposed rate of $229/night represents a 8.0% reduction from the current $249/night (last year: $219). Market analysis of the Denver Metro upper upscale segment supports this rate, with the competitive set averaging $236/night. Projected annual savings of $26000 across 1300 room nights. Total estimated annual value: $297700.",2026-05-11,2027-05-11,,Deluxe King,4
+a0EKY000006i5Cc2AI,false,DoubleTree by Hilton Denver Tech Center | Denver Metro,USD,2026-04-11T06:08:24.000+0000,005KY000002NmKrYAK,2026-04-11T06:10:47.000+0000,005KY000002NmKrYAK,2026-04-11T06:10:47.000+0000,,true,false,2026-04-14T15:30:06.000+0000,2026-04-14T15:30:06.000+0000,a0FKY000005LxRo2AK,WiFi;Parking;Fitness Center;Pool;Restaurant,Dec 20-Jan 3,PROP-DEN-112,48-hour cancellation.,8,"## Competitive Set — DoubleTree by Hilton Denver Tech Center
+
+### Market Position in Denver Metro
+- Comp set average (upscale): $204/night
+- Property rate vs. comp set: 17.3% below average
+- STR Quality Index: 82.7
+- Value ranking: Strong value positioning
+
+### Key Competitive Factors
+- DoubleTree by Hilton Honors loyalty integration and elite recognition
+- Last Room Availability guaranteed — critical for peak-period access
+- Standard commission at 8%
+- Location advantage within Denver Metro submarket
+
+### Recommendation
+Rate is well-positioned below competitive set average. Recommend proceeding if cancellation and blackout terms are acceptable.",189,"## Market Overview — Denver Metro
+
+The Denver Metro corporate lodging market represents approximately $1.4B in annual hotel spend, driven primarily by energy, aerospace, telecommunications, and outdoor recreation. Current market conditions show rates stable at 1.9% year-over-year, with average negotiated corporate rates at approximately $215/night.
+
+### RevPAR & Occupancy Trends
+- Market RevPAR: $152 (up 2.3% YoY)
+- Average occupancy: 73.5% (trailing 12-month average)
+- Year-over-year rate movement: stable at 1.9%
+- DoubleTree by Hilton portfolio: 75.9% occupancy, outperforming market by 2.4 pts
+
+## Property Analysis — DoubleTree by Hilton Denver Tech Center
+
+DoubleTree by Hilton Denver Tech Center is a 3.5-star upscale property located at 7801 E Orchard Rd, Greenwood Village. South Denver Tech Center location serving the concentration of corporate offices along the I-25 corridor.
+
+### Demand Drivers
+- Denver Tech Center corporate offices
+- IT and telecommunications sector
+- Financial services (Charles Schwab, Arrow Electronics)
+- Healthcare administration
+
+### Rate Positioning
+The proposed rate of $169/night positions this property competitively within the Denver Metro upscale segment. Compared to the current rate of $189/night, this represents a reduction of 10.6%. Based on 1400 estimated annual room nights, the projected annual spend is $236600.
+
+### Notable Events & Rate Impact (2026-2027)
+- **National Western Stock Show (Jan 11-26):** +20-30% ADR downtown and north Denver.
+- **Great American Beer Festival (Oct):** +15-20% ADR downtown. Popular corporate entertainment event.
+- **Outdoor Retailer Show (Jun):** +10-15% ADR in convention center area.
+- **Ski Season Spillover (Dec-Mar):** Moderate weekend ADR increases for mountain-bound travelers.
+- **Holiday Season (Dec 20 - Jan 3):** Standard blackout.
+- **Rate Impact Summary:** Denver has predictable, moderate event impacts. Stock Show in January is the largest rate driver.",0,,1400,7801 E Orchard Rd,DoubleTree by Hilton,Greenwood Village,US,Denver Metro,DoubleTree by Hilton Denver Tech Center,(303) 779-6161,80111,,CO,DBT-12519,true,159,200,Accepted,One night charged.,Credit Card at Checkout,169,"Proposed rate of $169/night represents a 10.6% reduction from the current $189/night (last year: $159). Market analysis of the Denver Metro upscale segment supports this rate, with the competitive set averaging $204/night. Projected annual savings of $28000 across 1400 room nights. Total estimated annual value: $236600.",2026-05-11,2027-05-11,,Standard King,3.5
+a0EKY000006i5Cd2AI,false,Hilton Garden Inn Denver Union Station | Denver Metro,USD,2026-04-11T06:08:24.000+0000,005KY000002NmKrYAK,2026-04-11T06:09:09.000+0000,005KY000002NmKrYAK,2026-04-11T06:09:09.000+0000,,true,false,2026-04-13T16:15:33.000+0000,2026-04-13T16:15:33.000+0000,a0FKY000005LxRo2AK,WiFi;Fitness Center;Business Center;Restaurant,"Stock Show (Jan), Dec 20-Jan 3",PROP-DEN-171,24-hour cancellation.,8,"## Competitive Set — Hilton Garden Inn Denver Union Station
+
+### Market Position in Denver Metro
+- Comp set average (upscale): $204/night
+- Property rate vs. comp set: 2.3% above average
+- STR Quality Index: 102.3
+- Value ranking: Premium positioning
+
+### Key Competitive Factors
+- Hilton Garden Inn Honors loyalty integration and elite recognition
+- No LRA — limits availability during peak demand periods
+- Standard commission at 8%
+- Location advantage within Denver Metro submarket
+
+### Recommendation
+Rate is above competitive set average. Consider negotiating LRA, enhanced cancellation flexibility, or value-add amenities to offset premium.",229,"## Market Overview — Denver Metro
+
+The Denver Metro corporate lodging market represents approximately $1.4B in annual hotel spend, driven primarily by energy, aerospace, telecommunications, and outdoor recreation. Current market conditions show rates stable at 1.9% year-over-year, with average negotiated corporate rates at approximately $215/night.
+
+### RevPAR & Occupancy Trends
+- Market RevPAR: $152 (up 2.3% YoY)
+- Average occupancy: 73.5% (trailing 12-month average)
+- Year-over-year rate movement: stable at 1.9%
+- Hilton Garden Inn portfolio: 75.9% occupancy, outperforming market by 2.4 pts
+
+## Property Analysis — Hilton Garden Inn Denver Union Station
+
+Hilton Garden Inn Denver Union Station is a 3.5-star upscale property located at 1999 Chestnut Pl, Denver. Modern property in Denver's revitalized LoDo district adjacent to Union Station. A-Line rail to airport.
+
+### Demand Drivers
+- Downtown corporate meetings and events
+- Transit-connected travelers (A-Line to DEN)
+- Energy industry professionals
+- Startup and venture capital ecosystem
+
+### Rate Positioning
+The proposed rate of $209/night positions this property competitively within the Denver Metro upscale segment. Compared to the current rate of $229/night, this represents a reduction of 8.7%. Based on 1100 estimated annual room nights, the projected annual spend is $229900.
+
+### Notable Events & Rate Impact (2026-2027)
+- **National Western Stock Show (Jan 11-26):** +20-30% ADR downtown and north Denver.
+- **Great American Beer Festival (Oct):** +15-20% ADR downtown. Popular corporate entertainment event.
+- **Outdoor Retailer Show (Jun):** +10-15% ADR in convention center area.
+- **Ski Season Spillover (Dec-Mar):** Moderate weekend ADR increases for mountain-bound travelers.
+- **Holiday Season (Dec 20 - Jan 3):** Standard blackout.
+- **Rate Impact Summary:** Denver has predictable, moderate event impacts. Stock Show in January is the largest rate driver.",50,,1100,1999 Chestnut Pl,Hilton Garden Inn,Denver,US,Denver Metro,Hilton Garden Inn Denver Union Station,(303) 292-9090,80202,,CO,HGI-74106,false,199,150,Sent to Hotel,One night charged.,Corporate Card,209,"Proposed rate of $209/night represents a 8.7% reduction from the current $229/night (last year: $199). Market analysis of the Denver Metro upscale segment supports this rate, with the competitive set averaging $204/night. Projected annual savings of $22000 across 1100 room nights. Total estimated annual value: $229900.",2026-05-11,2027-05-11,,Standard King,3.5
+a0EKY000006i5Ce2AI,false,Home2 Suites Denver Airport | Denver Metro,USD,2026-04-11T06:08:24.000+0000,005KY000002NmKrYAK,2026-04-11T06:09:09.000+0000,005KY000002NmKrYAK,2026-04-11T06:09:09.000+0000,,true,false,2026-04-11T06:09:09.000+0000,2026-04-11T06:09:09.000+0000,a0FKY000005LxRo2AK,Complimentary Breakfast;WiFi;Parking;Fitness Center;Kitchen,None,PROP-DEN-443,Same-day by 6 PM.,0,"## Competitive Set — Home2 Suites Denver Airport
+
+### Market Position in Denver Metro
+- Comp set average (upper midscale): $176/night
+- Property rate vs. comp set: 26.8% below average
+- STR Quality Index: 73.2
+- Value ranking: Strong value positioning
+
+### Key Competitive Factors
+- Home2 Suites Honors loyalty integration and elite recognition
+- Last Room Availability guaranteed — critical for peak-period access
+- Zero commission — net rate structure
+- Location advantage within Denver Metro submarket
+
+### Recommendation
+Rate is well-positioned below competitive set average. Recommend proceeding if cancellation and blackout terms are acceptable.",149,"## Market Overview — Denver Metro
+
+The Denver Metro corporate lodging market represents approximately $1.4B in annual hotel spend, driven primarily by energy, aerospace, telecommunications, and outdoor recreation. Current market conditions show rates stable at 1.9% year-over-year, with average negotiated corporate rates at approximately $215/night.
+
+### RevPAR & Occupancy Trends
+- Market RevPAR: $152 (up 2.3% YoY)
+- Average occupancy: 73.5% (trailing 12-month average)
+- Year-over-year rate movement: stable at 1.9%
+- Home2 Suites portfolio: 75.9% occupancy, outperforming market by 2.4 pts
+
+## Property Analysis — Home2 Suites Denver Airport
+
+Home2 Suites Denver Airport is a 3.0-star upper midscale property located at 22400 E Crestline Ave, Aurora. Extended-stay airport-area property. Ideal for project teams and cost-conscious travelers needing DEN proximity.
+
+### Demand Drivers
+- Airport-area demand
+- Buckley SFB military/defense travelers
+- Extended-stay project teams
+- Cost-conscious transient travelers
+
+### Rate Positioning
+The proposed rate of $129/night positions this property competitively within the Denver Metro upper midscale segment. Compared to the current rate of $149/night, this represents a reduction of 13.4%. Based on 1500 estimated annual room nights, the projected annual spend is $193500.
+
+### Notable Events & Rate Impact (2026-2027)
+- **National Western Stock Show (Jan 11-26):** +20-30% ADR downtown and north Denver.
+- **Great American Beer Festival (Oct):** +15-20% ADR downtown. Popular corporate entertainment event.
+- **Outdoor Retailer Show (Jun):** +10-15% ADR in convention center area.
+- **Ski Season Spillover (Dec-Mar):** Moderate weekend ADR increases for mountain-bound travelers.
+- **Holiday Season (Dec 20 - Jan 3):** Standard blackout.
+- **Rate Impact Summary:** Denver has predictable, moderate event impacts. Stock Show in January is the largest rate driver.",0,,1500,22400 E Crestline Ave,Home2 Suites,Aurora,US,Denver Metro,Home2 Suites Denver Airport,(303) 375-2200,80015,,CO,H2S-29096,true,119,50,Sent to Hotel,One night charged.,Corporate Card,129,"Proposed rate of $129/night represents a 13.4% reduction from the current $149/night (last year: $119). Market analysis of the Denver Metro upper midscale segment supports this rate, with the competitive set averaging $204/night. Projected annual savings of $30000 across 1500 room nights. Total estimated annual value: $193500.",2026-05-11,2027-05-11,,Standard Studio,3
+a0EKY000006jjLl2AI,false,Hilton Boston Back Bay | Boston Metro,USD,2026-04-21T07:32:38.000+0000,005KY000002NmKrYAK,2026-04-21T07:33:40.000+0000,005KY000002NmKrYAK,2026-04-21T07:33:40.000+0000,,true,false,2026-04-21T07:33:40.000+0000,2026-04-21T07:33:40.000+0000,a0FKY000005NOPG2A4,WiFi;Fitness Center;Business Center;Lounge Access,"Marathon Weekend (Apr), Graduation Week (May-Jun)",PROP-BOS-121,24-hour cancellation required.,10,"## Competitive Set — Hilton Boston Back Bay
+
+### Market Position in Boston Metro
+- Comp set average (upper upscale): $270/night
+- Property rate vs. comp set: 7.6% below average
+- STR Quality Index: 92.4
+- Value ranking: Strong value positioning
+
+### Key Competitive Factors
+- Hilton Hotels & Resorts Honors loyalty integration and elite recognition
+- No LRA — limits availability during peak demand periods
+- Strong commission at 10% supports TMC partner economics
+- Location advantage within Boston Metro submarket
+
+### Recommendation
+Rate is well-positioned below competitive set average. Recommend proceeding if cancellation and blackout terms are acceptable.",269,"## Market Overview — Boston Metro
+
+The Boston Metro corporate lodging market represents approximately $2.1B in annual hotel spend, driven primarily by healthcare, biotech, higher education, and financial services. Current market conditions show rates up 3.2% year-over-year, with average negotiated corporate rates at approximately $245/night.
+
+### RevPAR & Occupancy Trends
+- Market RevPAR: $178 (up 4.1% YoY)
+- Average occupancy: 76.8% (trailing 12-month average)
+- Year-over-year rate movement: up 3.2%
+- Hilton Hotels & Resorts portfolio: 79.2% occupancy, outperforming market by 2.4 pts
+
+## Property Analysis — Hilton Boston Back Bay
+
+Hilton Boston Back Bay is a 4.0-star upper upscale property located at 40 Dalton St, Boston. Premier Back Bay property adjacent to Prudential Center and Hynes Convention Center. Completed $28M renovation in 2024.
+
+### Demand Drivers
+- Healthcare & biotech travelers (Longwood Medical, Cambridge corridor)
+- Financial services (State Street, Fidelity, downtown firms)
+- Technology sector demand (Route 128, Kendall Square)
+- Convention overflow from Hynes and BCEC
+
+### Rate Positioning
+The proposed rate of $249/night positions this property competitively within the Boston Metro upper upscale segment. Compared to the current rate of $269/night, this represents a reduction of 7.4%. Based on 1400 estimated annual room nights, the projected annual spend is $348600.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Boston Marathon (Apr 21):** +30-40% ADR surge. Blackout recommended for Back Bay and downtown.
+- **Head of the Charles Regatta (Oct):** +15-20% ADR in Cambridge and Back Bay properties.
+- **Graduation Season (May-Jun):** +20-30% ADR near universities. Extended blackout period.
+- **Seafood Expo North America (Mar):** +10-15% ADR in Seaport District.
+- **Holiday Season (Dec 20 - Jan 3):** Standard corporate blackout. Leisure-driven rates.
+- **Rate Impact Summary:** Marathon and graduation season are the two peak periods. Book 4-6 weeks ahead for April-June.",75,,1400,40 Dalton St,Hilton Hotels & Resorts,Boston,US,Boston Metro,Hilton Boston Back Bay,(617) 236-1100,02115,,MA,HLT-27584,false,239,400,Sent to Hotel,Full first night charged.,Direct Bill,249,"Proposed rate of $249/night represents a 7.4% reduction from the current $269/night (last year: $239). Market analysis of the Boston Metro upper upscale segment supports this rate, with the competitive set averaging $270/night. Projected annual savings of $28000 across 1400 room nights. Total estimated annual value: $348600.",2026-05-21,2027-05-21,,Deluxe King,4
+a0EKY000006jjLm2AI,false,DoubleTree by Hilton Boston Downtown | Boston Metro,USD,2026-04-21T07:32:38.000+0000,005KY000002NmKrYAK,2026-04-21T07:33:40.000+0000,005KY000002NmKrYAK,2026-04-21T07:33:40.000+0000,,true,false,2026-04-22T20:19:19.000+0000,2026-04-22T20:19:19.000+0000,a0FKY000005NOPG2A4,WiFi;Fitness Center;Restaurant,"Marathon Weekend (Apr), Dec 23-Jan 2",PROP-BOS-186,48-hour cancellation.,8,"## Competitive Set — DoubleTree by Hilton Boston Downtown
+
+### Market Position in Boston Metro
+- Comp set average (upscale): $233/night
+- Property rate vs. comp set: 10.2% below average
+- STR Quality Index: 89.8
+- Value ranking: Strong value positioning
+
+### Key Competitive Factors
+- DoubleTree by Hilton Honors loyalty integration and elite recognition
+- No LRA — limits availability during peak demand periods
+- Standard commission at 8%
+- Location advantage within Boston Metro submarket
+
+### Recommendation
+Rate is well-positioned below competitive set average. Recommend proceeding if cancellation and blackout terms are acceptable.",229,"## Market Overview — Boston Metro
+
+The Boston Metro corporate lodging market represents approximately $2.1B in annual hotel spend, driven primarily by healthcare, biotech, higher education, and financial services. Current market conditions show rates up 3.2% year-over-year, with average negotiated corporate rates at approximately $245/night.
+
+### RevPAR & Occupancy Trends
+- Market RevPAR: $178 (up 4.1% YoY)
+- Average occupancy: 76.8% (trailing 12-month average)
+- Year-over-year rate movement: up 3.2%
+- DoubleTree by Hilton portfolio: 79.2% occupancy, outperforming market by 2.4 pts
+
+## Property Analysis — DoubleTree by Hilton Boston Downtown
+
+DoubleTree by Hilton Boston Downtown is a 3.5-star upscale property located at 821 Washington St, Boston. Centrally located downtown hotel in the Theater District. Walking distance to Boston Common, Chinatown, and Financial District.
+
+### Demand Drivers
+- Theater District entertainment demand
+- Downtown financial and legal sector
+- Medical tourism (Tufts Medical Center adjacent)
+- Convention attendee overflow
+
+### Rate Positioning
+The proposed rate of $209/night positions this property competitively within the Boston Metro upscale segment. Compared to the current rate of $229/night, this represents a reduction of 8.7%. Based on 1200 estimated annual room nights, the projected annual spend is $250800.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Boston Marathon (Apr 21):** +30-40% ADR surge. Blackout recommended for Back Bay and downtown.
+- **Head of the Charles Regatta (Oct):** +15-20% ADR in Cambridge and Back Bay properties.
+- **Graduation Season (May-Jun):** +20-30% ADR near universities. Extended blackout period.
+- **Seafood Expo North America (Mar):** +10-15% ADR in Seaport District.
+- **Holiday Season (Dec 20 - Jan 3):** Standard corporate blackout. Leisure-driven rates.
+- **Rate Impact Summary:** Marathon and graduation season are the two peak periods. Book 4-6 weeks ahead for April-June.",50,,1200,821 Washington St,DoubleTree by Hilton,Boston,US,Boston Metro,DoubleTree by Hilton Boston Downtown,(617) 956-7900,02111,,MA,DBT-14771,false,199,200,Sent to Hotel,Full first night charged.,Credit Card at Checkout,209,"Proposed rate of $209/night represents a 8.7% reduction from the current $229/night (last year: $199). Market analysis of the Boston Metro upscale segment supports this rate, with the competitive set averaging $233/night. Projected annual savings of $24000 across 1200 room nights. Total estimated annual value: $250800.",2026-05-21,2027-05-21,,Standard King,3.5
+a0EKY000006jjLn2AI,false,Hampton Inn Boston Seaport | Boston Metro,USD,2026-04-21T07:32:38.000+0000,005KY000002NmKrYAK,2026-04-21T07:33:40.000+0000,005KY000002NmKrYAK,2026-04-21T07:33:40.000+0000,,true,false,2026-04-21T20:34:01.000+0000,2026-04-21T20:34:01.000+0000,a0FKY000005NOPG2A4,Complimentary Breakfast;WiFi;Fitness Center,Dec 23-Jan 2,PROP-BOS-132,Same-day cancellation by 6 PM.,0,"## Competitive Set — Hampton Inn Boston Seaport
+
+### Market Position in Boston Metro
+- Comp set average (upper midscale): $201/night
+- Property rate vs. comp set: 10.9% below average
+- STR Quality Index: 89.1
+- Value ranking: Strong value positioning
+
+### Key Competitive Factors
+- Hampton by Hilton Honors loyalty integration and elite recognition
+- Last Room Availability guaranteed — critical for peak-period access
+- Zero commission — net rate structure
+- Location advantage within Boston Metro submarket
+
+### Recommendation
+Rate is well-positioned below competitive set average. Recommend proceeding if cancellation and blackout terms are acceptable.",199,"## Market Overview — Boston Metro
+
+The Boston Metro corporate lodging market represents approximately $2.1B in annual hotel spend, driven primarily by healthcare, biotech, higher education, and financial services. Current market conditions show rates up 3.2% year-over-year, with average negotiated corporate rates at approximately $245/night.
+
+### RevPAR & Occupancy Trends
+- Market RevPAR: $178 (up 4.1% YoY)
+- Average occupancy: 76.8% (trailing 12-month average)
+- Year-over-year rate movement: up 3.2%
+- Hampton by Hilton portfolio: 79.2% occupancy, outperforming market by 2.4 pts
+
+## Property Analysis — Hampton Inn Boston Seaport
+
+Hampton Inn Boston Seaport is a 3.0-star upper midscale property located at 320 D St, Boston. Modern select-service property in the rapidly growing Seaport/Innovation District. Adjacent to Boston Convention Center.
+
+### Demand Drivers
+- Innovation District tech companies
+- BCEC convention demand
+- Seaport waterfront development growth
+- Life sciences corridor spillover
+
+### Rate Positioning
+The proposed rate of $179/night positions this property competitively within the Boston Metro upper midscale segment. Compared to the current rate of $199/night, this represents a reduction of 10.1%. Based on 1600 estimated annual room nights, the projected annual spend is $286400.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Boston Marathon (Apr 21):** +30-40% ADR surge. Blackout recommended for Back Bay and downtown.
+- **Head of the Charles Regatta (Oct):** +15-20% ADR in Cambridge and Back Bay properties.
+- **Graduation Season (May-Jun):** +20-30% ADR near universities. Extended blackout period.
+- **Seafood Expo North America (Mar):** +10-15% ADR in Seaport District.
+- **Holiday Season (Dec 20 - Jan 3):** Standard corporate blackout. Leisure-driven rates.
+- **Rate Impact Summary:** Marathon and graduation season are the two peak periods. Book 4-6 weeks ahead for April-June.",0,,1600,320 D St,Hampton by Hilton,Boston,US,Boston Metro,Hampton Inn Boston Seaport,(617) onal-1500,02127,,MA,HMP-15399,true,169,100,Sent to Hotel,One night charged.,Corporate Card,179,"Proposed rate of $179/night represents a 10.1% reduction from the current $199/night (last year: $169). Market analysis of the Boston Metro upper midscale segment supports this rate, with the competitive set averaging $233/night. Projected annual savings of $32000 across 1600 room nights. Total estimated annual value: $286400.",2026-05-21,2027-05-21,,Standard King,3
+a0EKY000006jjLo2AI,false,Homewood Suites Boston Cambridge | Boston Metro,USD,2026-04-21T07:32:38.000+0000,005KY000002NmKrYAK,2026-04-21T07:33:40.000+0000,005KY000002NmKrYAK,2026-04-21T07:33:40.000+0000,,true,false,2026-04-21T07:33:40.000+0000,2026-04-21T07:33:40.000+0000,a0FKY000005NOPG2A4,Complimentary Breakfast;WiFi;Parking;Fitness Center;Kitchen,"Graduation Week (May-Jun), Dec 23-Jan 2",PROP-BOS-100,48-hour cancellation.,5,"## Competitive Set — Homewood Suites Boston Cambridge
+
+### Market Position in Boston Metro
+- Comp set average (upper midscale): $201/night
+- Property rate vs. comp set: 2.9% below average
+- STR Quality Index: 97.1
+- Value ranking: Strong value positioning
+
+### Key Competitive Factors
+- Homewood Suites Honors loyalty integration and elite recognition
+- Last Room Availability guaranteed — critical for peak-period access
+- Standard commission at 5%
+- Location advantage within Boston Metro submarket
+
+### Recommendation
+Rate is well-positioned below competitive set average. Recommend proceeding if cancellation and blackout terms are acceptable.",219,"## Market Overview — Boston Metro
+
+The Boston Metro corporate lodging market represents approximately $2.1B in annual hotel spend, driven primarily by healthcare, biotech, higher education, and financial services. Current market conditions show rates up 3.2% year-over-year, with average negotiated corporate rates at approximately $245/night.
+
+### RevPAR & Occupancy Trends
+- Market RevPAR: $178 (up 4.1% YoY)
+- Average occupancy: 76.8% (trailing 12-month average)
+- Year-over-year rate movement: up 3.2%
+- Homewood Suites portfolio: 79.2% occupancy, outperforming market by 2.4 pts
+
+## Property Analysis — Homewood Suites Boston Cambridge
+
+Homewood Suites Boston Cambridge is a 3.0-star upper midscale property located at 60 Monsignor O'Brien Hwy, Cambridge. Extended-stay property near Kendall Square and MIT. Ideal for project-based corporate stays in the Cambridge biotech hub.
+
+### Demand Drivers
+- Biotech extended stays (Kendall Square, Cambridge)
+- MIT and Harvard affiliated travelers
+- Consulting firm project teams
+- Healthcare research collaborations
+
+### Rate Positioning
+The proposed rate of $195/night positions this property competitively within the Boston Metro upper midscale segment. Compared to the current rate of $219/night, this represents a reduction of 11.0%. Based on 1100 estimated annual room nights, the projected annual spend is $214500.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Boston Marathon (Apr 21):** +30-40% ADR surge. Blackout recommended for Back Bay and downtown.
+- **Head of the Charles Regatta (Oct):** +15-20% ADR in Cambridge and Back Bay properties.
+- **Graduation Season (May-Jun):** +20-30% ADR near universities. Extended blackout period.
+- **Seafood Expo North America (Mar):** +10-15% ADR in Seaport District.
+- **Holiday Season (Dec 20 - Jan 3):** Standard corporate blackout. Leisure-driven rates.
+- **Rate Impact Summary:** Marathon and graduation season are the two peak periods. Book 4-6 weeks ahead for April-June.",0,,1100,60 Monsignor O'Brien Hwy,Homewood Suites,Cambridge,US,Boston Metro,Homewood Suites Boston Cambridge,(617) 234-1234,02141,,MA,HWS-23003,true,185,150,Sent to Hotel,One night charged.,Direct Bill,195,"Proposed rate of $195/night represents a 11.0% reduction from the current $219/night (last year: $185). Market analysis of the Boston Metro upper midscale segment supports this rate, with the competitive set averaging $233/night. Projected annual savings of $26400 across 1100 room nights. Total estimated annual value: $214500.",2026-05-21,2027-05-21,,Studio Suite,3
+a0EKY000006i1LJ2AY,false,Hampton Inn Miami Brickell | Miami-Fort Lauderdale,USD,2026-04-10T19:45:36.000+0000,005KY000002NmKrYAK,2026-04-10T19:46:10.000+0000,005KY000002NmKrYAK,2026-04-10T19:46:10.000+0000,,true,false,2026-04-10T19:46:10.000+0000,2026-04-10T19:46:10.000+0000,a0FKY000005Lub92AC,Complimentary Breakfast;WiFi;Fitness Center;Pool,"Art Basel (Dec 1-4), Dec 20-Jan 3",PROP-MIA-115,Same-day by 6 PM.,0,"## Competitive Set — Hampton Inn Miami Brickell
+
+### Market Position in Miami-Fort Lauderdale
+- Comp set average (upper midscale): $193/night
+- Property rate vs. comp set: 17.5% below average
+- STR Quality Index: 82.5
+- Value ranking: Strong value positioning
+
+### Key Competitive Factors
+- Hampton by Hilton Honors loyalty integration and elite recognition
+- Last Room Availability guaranteed — critical for peak-period access
+- Zero commission — net rate structure
+- Location advantage within Miami-Fort Lauderdale submarket
+
+### Recommendation
+Rate is well-positioned below competitive set average. Recommend proceeding if cancellation and blackout terms are acceptable.",179,"## Market Overview — Miami-Fort Lauderdale
+
+The Miami-Fort Lauderdale corporate lodging market represents approximately $1.8B in annual hotel spend, driven primarily by tourism, cruise operations, international trade, and financial services. Current market conditions show rates up 4.5% year-over-year, with average negotiated corporate rates at approximately $235/night.
+
+### RevPAR & Occupancy Trends
+- Market RevPAR: $165 (up 5.2% YoY)
+- Average occupancy: 74.2% (trailing 12-month average)
+- Year-over-year rate movement: up 4.5%
+- Hampton by Hilton portfolio: 76.6% occupancy, outperforming market by 2.4 pts
+
+## Property Analysis — Hampton Inn Miami Brickell
+
+Hampton Inn Miami Brickell is a 3.0-star upper midscale property located at 50 SW 12th St, Miami. Select-service property at the edge of Brickell, offering strong value positioning for the Miami financial district.
+
+### Demand Drivers
+- Junior-level financial sector travelers
+- Government and municipal workers
+- Healthcare workers (Jackson Memorial nearby)
+- Tech startup teams
+
+### Rate Positioning
+The proposed rate of $159/night positions this property competitively within the Miami-Fort Lauderdale upper midscale segment. Compared to the current rate of $179/night, this represents a reduction of 11.2%. Based on 1500 estimated annual room nights, the projected annual spend is $238500.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Art Basel Miami Beach (Dec 1-4):** +50-80% ADR in Miami Beach and Brickell. Full blackout recommended.
+- **Ultra Music Festival (Mar):** +25-40% ADR downtown Miami.
+- **Miami International Boat Show (Feb):** +15-25% ADR in downtown and Brickell.
+- **Cruise Season (Nov-Apr):** Sustained 10-15% ADR elevation near PortMiami.
+- **Hurricane Season (Jun-Nov):** Potential for displaced-person demand surges. Flexible terms critical.
+- **Rate Impact Summary:** Art Basel is the single biggest rate driver. Book 8+ weeks ahead for December.",0,,1500,50 SW 12th St,Hampton by Hilton,Miami,US,Miami-Fort Lauderdale,Hampton Inn Miami Brickell,(305) 377-0700,33130,,FL,HMP-11881,true,149,100,Sent to Hotel,One night charged.,Corporate Card,159,"Proposed rate of $159/night represents a 11.2% reduction from the current $179/night (last year: $149). Market analysis of the Miami-Fort Lauderdale upper midscale segment supports this rate, with the competitive set averaging $223/night. Projected annual savings of $30000 across 1500 room nights. Total estimated annual value: $238500.",2026-05-10,2027-05-10,,Standard King,3
+a0EKY000006i1LG2AY,false,Conrad Miami | Miami-Fort Lauderdale,USD,2026-04-10T19:45:36.000+0000,005KY000002NmKrYAK,2026-04-10T19:46:10.000+0000,005KY000002NmKrYAK,2026-04-10T19:46:10.000+0000,,true,false,2026-04-20T20:34:45.000+0000,2026-04-20T20:34:45.000+0000,a0FKY000005Lub92AC,WiFi;Fitness Center;Lounge Access;Pool;Spa;Valet Parking,"Art Basel (Dec 1-4), Ultra Music Festival (Mar), Dec 20-Jan 3",PROP-MIA-723,72-hour cancellation required.,10,"## Competitive Set — Conrad Miami
+
+### Market Position in Miami-Fort Lauderdale
+- Comp set average (luxury): $258/night
+- Property rate vs. comp set: 14.1% above average
+- STR Quality Index: 114.1
+- Value ranking: Premium positioning
+
+### Key Competitive Factors
+- Conrad Hotels & Resorts Honors loyalty integration and elite recognition
+- No LRA — limits availability during peak demand periods
+- Strong commission at 10% supports TMC partner economics
+- Location advantage within Miami-Fort Lauderdale submarket
+
+### Recommendation
+Rate is above competitive set average. Consider negotiating LRA, enhanced cancellation flexibility, or value-add amenities to offset premium.",319,"## Market Overview — Miami-Fort Lauderdale
+
+The Miami-Fort Lauderdale corporate lodging market represents approximately $1.8B in annual hotel spend, driven primarily by tourism, cruise operations, international trade, and financial services. Current market conditions show rates up 4.5% year-over-year, with average negotiated corporate rates at approximately $235/night.
+
+### RevPAR & Occupancy Trends
+- Market RevPAR: $165 (up 5.2% YoY)
+- Average occupancy: 74.2% (trailing 12-month average)
+- Year-over-year rate movement: up 4.5%
+- Conrad Hotels & Resorts portfolio: 76.6% occupancy, outperforming market by 2.4 pts
+
+## Property Analysis — Conrad Miami
+
+Conrad Miami is a 4.5-star luxury property located at 1395 Brickell Ave, Miami. Luxury Brickell property with panoramic bay views. Central to Miami's financial district with direct Metromover access.
+
+### Demand Drivers
+- Latin American banking and trade (Brickell financial hub)
+- International corporate headquarters
+- Legal and consulting firms (downtown corridor)
+- Luxury leisure crossover demand
+
+### Rate Positioning
+The proposed rate of $295/night positions this property competitively within the Miami-Fort Lauderdale luxury segment. Compared to the current rate of $319/night, this represents a reduction of 7.5%. Based on 1200 estimated annual room nights, the projected annual spend is $354000.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Art Basel Miami Beach (Dec 1-4):** +50-80% ADR in Miami Beach and Brickell. Full blackout recommended.
+- **Ultra Music Festival (Mar):** +25-40% ADR downtown Miami.
+- **Miami International Boat Show (Feb):** +15-25% ADR in downtown and Brickell.
+- **Cruise Season (Nov-Apr):** Sustained 10-15% ADR elevation near PortMiami.
+- **Hurricane Season (Jun-Nov):** Potential for displaced-person demand surges. Flexible terms critical.
+- **Rate Impact Summary:** Art Basel is the single biggest rate driver. Book 8+ weeks ahead for December.",100,,1200,1395 Brickell Ave,Conrad Hotels & Resorts,Miami,US,Miami-Fort Lauderdale,Conrad Miami,(305) 523-6800,33131,,FL,CNR-19909,false,279,500,Sent to Hotel,Full first night + tax.,Direct Bill,295,"Proposed rate of $295/night represents a 7.5% reduction from the current $319/night (last year: $279). Market analysis of the Miami-Fort Lauderdale upper upscale segment supports this rate, with the competitive set averaging $258/night. Projected annual savings of $28800 across 1200 room nights. Total estimated annual value: $354000.",2026-05-10,2027-05-10,,Deluxe King,4.5
+a0EKY000006i1LH2AY,false,Hilton Fort Lauderdale Beach | Miami-Fort Lauderdale,USD,2026-04-10T19:45:36.000+0000,005KY000002NmKrYAK,2026-04-10T19:46:10.000+0000,005KY000002NmKrYAK,2026-04-10T19:46:10.000+0000,,true,false,2026-04-10T19:46:10.000+0000,2026-04-10T19:46:10.000+0000,a0FKY000005Lub92AC,WiFi;Fitness Center;Pool;Restaurant;Beach Access,"Spring Break (Mar), Boat Show (Oct), Dec 20-Jan 3",PROP-MIA-776,48-hour cancellation.,10,"## Competitive Set — Hilton Fort Lauderdale Beach
+
+### Market Position in Miami-Fort Lauderdale
+- Comp set average (upper upscale): $258/night
+- Property rate vs. comp set: 0.2% above average
+- STR Quality Index: 100.2
+- Value ranking: Premium positioning
+
+### Key Competitive Factors
+- Hilton Hotels & Resorts Honors loyalty integration and elite recognition
+- No LRA — limits availability during peak demand periods
+- Strong commission at 10% supports TMC partner economics
+- Location advantage within Miami-Fort Lauderdale submarket
+
+### Recommendation
+Rate is above competitive set average. Consider negotiating LRA, enhanced cancellation flexibility, or value-add amenities to offset premium.",279,"## Market Overview — Miami-Fort Lauderdale
+
+The Miami-Fort Lauderdale corporate lodging market represents approximately $1.8B in annual hotel spend, driven primarily by tourism, cruise operations, international trade, and financial services. Current market conditions show rates up 4.5% year-over-year, with average negotiated corporate rates at approximately $235/night.
+
+### RevPAR & Occupancy Trends
+- Market RevPAR: $165 (up 5.2% YoY)
+- Average occupancy: 74.2% (trailing 12-month average)
+- Year-over-year rate movement: up 4.5%
+- Hilton Hotels & Resorts portfolio: 76.6% occupancy, outperforming market by 2.4 pts
+
+## Property Analysis — Hilton Fort Lauderdale Beach
+
+Hilton Fort Lauderdale Beach is a 4.0-star upper upscale property located at 505 N Fort Lauderdale Beach Blvd, Fort Lauderdale. Beachfront resort property ideal for corporate retreats and incentive travel. Recently renovated meeting spaces.
+
+### Demand Drivers
+- Corporate retreat and incentive travel
+- Cruise line pre/post hotel demand
+- Marine industry (Boat Show, yachting)
+- Healthcare conferences
+
+### Rate Positioning
+The proposed rate of $259/night positions this property competitively within the Miami-Fort Lauderdale upper upscale segment. Compared to the current rate of $279/night, this represents a reduction of 7.2%. Based on 1000 estimated annual room nights, the projected annual spend is $259000.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Art Basel Miami Beach (Dec 1-4):** +50-80% ADR in Miami Beach and Brickell. Full blackout recommended.
+- **Ultra Music Festival (Mar):** +25-40% ADR downtown Miami.
+- **Miami International Boat Show (Feb):** +15-25% ADR in downtown and Brickell.
+- **Cruise Season (Nov-Apr):** Sustained 10-15% ADR elevation near PortMiami.
+- **Hurricane Season (Jun-Nov):** Potential for displaced-person demand surges. Flexible terms critical.
+- **Rate Impact Summary:** Art Basel is the single biggest rate driver. Book 8+ weeks ahead for December.",75,,1000,505 N Fort Lauderdale Beach Blvd,Hilton Hotels & Resorts,Fort Lauderdale,US,Miami-Fort Lauderdale,Hilton Fort Lauderdale Beach,(954) 760-7177,33304,,FL,HLT-10568,false,249,350,Sent to Hotel,Full first night charged.,Direct Bill,259,"Proposed rate of $259/night represents a 7.2% reduction from the current $279/night (last year: $249). Market analysis of the Miami-Fort Lauderdale upper upscale segment supports this rate, with the competitive set averaging $258/night. Projected annual savings of $20000 across 1000 room nights. Total estimated annual value: $259000.",2026-05-10,2027-05-10,,Deluxe King Ocean View,4
+a0EKY000006i1LI2AY,false,DoubleTree by Hilton Miami Airport | Miami-Fort Lauderdale,USD,2026-04-10T19:45:36.000+0000,005KY000002NmKrYAK,2026-04-10T19:46:10.000+0000,005KY000002NmKrYAK,2026-04-10T19:46:10.000+0000,,true,false,2026-04-10T19:46:10.000+0000,2026-04-10T19:46:10.000+0000,a0FKY000005Lub92AC,WiFi;Parking;Fitness Center;Airport Shuttle;Pool,Dec 20-Jan 3,PROP-MIA-167,24-hour cancellation.,8,"## Competitive Set — DoubleTree by Hilton Miami Airport
+
+### Market Position in Miami-Fort Lauderdale
+- Comp set average (upscale): $223/night
+- Property rate vs. comp set: 19.8% below average
+- STR Quality Index: 80.2
+- Value ranking: Strong value positioning
+
+### Key Competitive Factors
+- DoubleTree by Hilton Honors loyalty integration and elite recognition
+- Last Room Availability guaranteed — critical for peak-period access
+- Standard commission at 8%
+- Location advantage within Miami-Fort Lauderdale submarket
+
+### Recommendation
+Rate is well-positioned below competitive set average. Recommend proceeding if cancellation and blackout terms are acceptable.",199,"## Market Overview — Miami-Fort Lauderdale
+
+The Miami-Fort Lauderdale corporate lodging market represents approximately $1.8B in annual hotel spend, driven primarily by tourism, cruise operations, international trade, and financial services. Current market conditions show rates up 4.5% year-over-year, with average negotiated corporate rates at approximately $235/night.
+
+### RevPAR & Occupancy Trends
+- Market RevPAR: $165 (up 5.2% YoY)
+- Average occupancy: 74.2% (trailing 12-month average)
+- Year-over-year rate movement: up 4.5%
+- DoubleTree by Hilton portfolio: 76.6% occupancy, outperforming market by 2.4 pts
+
+## Property Analysis — DoubleTree by Hilton Miami Airport
+
+DoubleTree by Hilton Miami Airport is a 3.5-star upscale property located at 711 NW 72nd Ave, Miami. Convenient airport-adjacent property with complimentary shuttle. Popular for early/late flights and connection stays.
+
+### Demand Drivers
+- Airport transit and connection demand
+- Doral business park corporate travelers
+- Latin American trade route travelers
+- Cost-conscious project teams
+
+### Rate Positioning
+The proposed rate of $179/night positions this property competitively within the Miami-Fort Lauderdale upscale segment. Compared to the current rate of $199/night, this represents a reduction of 10.1%. Based on 1400 estimated annual room nights, the projected annual spend is $250600.
+
+### Notable Events & Rate Impact (2026-2027)
+- **Art Basel Miami Beach (Dec 1-4):** +50-80% ADR in Miami Beach and Brickell. Full blackout recommended.
+- **Ultra Music Festival (Mar):** +25-40% ADR downtown Miami.
+- **Miami International Boat Show (Feb):** +15-25% ADR in downtown and Brickell.
+- **Cruise Season (Nov-Apr):** Sustained 10-15% ADR elevation near PortMiami.
+- **Hurricane Season (Jun-Nov):** Potential for displaced-person demand surges. Flexible terms critical.
+- **Rate Impact Summary:** Art Basel is the single biggest rate driver. Book 8+ weeks ahead for December.",0,,1400,711 NW 72nd Ave,DoubleTree by Hilton,Miami,US,Miami-Fort Lauderdale,DoubleTree by Hilton Miami Airport,(305) 261-3800,33126,,FL,DBT-10441,true,169,200,Sent to Hotel,One night charged.,Credit Card at Checkout,179,"Proposed rate of $179/night represents a 10.1% reduction from the current $199/night (last year: $169). Market analysis of the Miami-Fort Lauderdale upscale segment supports this rate, with the competitive set averaging $223/night. Projected annual savings of $28000 across 1400 room nights. Total estimated annual value: $250600.",2026-05-10,2027-05-10,,Standard King,3.5

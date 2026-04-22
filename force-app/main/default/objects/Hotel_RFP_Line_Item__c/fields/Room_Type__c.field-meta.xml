@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Room_Type__c</fullName>
+    <label>Room Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Standard King</fullName>
+                <default>true</default>
+                <label>Standard King</label>
+            </value>
+            <value>
+                <fullName>Standard Double</fullName>
+                <default>false</default>
+                <label>Standard Double</label>
+            </value>
+            <value>
+                <fullName>Deluxe King</fullName>
+                <default>false</default>
+                <label>Deluxe King</label>
+            </value>
+            <value>
+                <fullName>Executive Suite</fullName>
+                <default>false</default>
+                <label>Executive Suite</label>
+            </value>
+            <value>
+                <fullName>Junior Suite</fullName>
+                <default>false</default>
+                <label>Junior Suite</label>
+            </value>
+            <value>
+                <fullName>Deluxe King Ocean View</fullName>
+                <default>false</default>
+                <label>Deluxe King Ocean View</label>
+            </value>
+            <value>
+                <fullName>Studio Suite</fullName>
+                <default>false</default>
+                <label>Studio Suite</label>
+            </value>
+            <value>
+                <fullName>Standard Studio</fullName>
+                <default>false</default>
+                <label>Standard Studio</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

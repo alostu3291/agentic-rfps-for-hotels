@@ -1,0 +1,348 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="loading-container">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            <p class="loading-text">Loading RFP details...</p>
+        </div>
+    </template>
+
+    <template if:true={rfp}>
+        <div style={containerStyle}>
+        <!-- Header -->
+        <div class="header-bar">
+            <div class="header-left">
+                <h1 class="header-title">{rfpName}</h1>
+                <div class="header-subtitle">
+                    <a class="client-link" onclick={handleNavigateToAccount}>{clientName}</a>
+                    <span class="header-sep">|</span>
+                    <span>{market}</span>
+                    <span class="header-sep">|</span>
+                    <span>CVENT: {cventId}</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class={priorityClass}>{priority}</span>
+                <span class={statusBadgeClass}>{status}</span>
+            </div>
+        </div>
+
+        <!-- Path -->
+        <div class="path-container">
+            <div class="path-track">
+                <template for:each={pathSteps} for:item="step">
+                    <div key={step.key} class={step.class}>
+                        <span class="path-step__label">{step.label}</span>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- Action Bar + KPIs -->
+        <div class="action-kpi-bar">
+            <div class="kpi-row">
+                <div class="kpi-card">
+                    <span class="kpi-value">{totalHotels}</span>
+                    <span class="kpi-label">Hotels</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-value">
+                        <lightning-formatted-number value={totalRoomNights} format-style="decimal"></lightning-formatted-number>
+                    </span>
+                    <span class="kpi-label">Room Nights</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-value">
+                        <lightning-formatted-number value={estimatedRevenue} format-style="currency" minimum-fraction-digits="0" maximum-fraction-digits="0"></lightning-formatted-number>
+                    </span>
+                    <span class="kpi-label">Est. Revenue</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-value">
+                        <lightning-formatted-date-time value={contractStart}></lightning-formatted-date-time>
+                    </span>
+                    <span class="kpi-label">Contract Start</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-value">
+                        <lightning-formatted-date-time value={contractEnd}></lightning-formatted-date-time>
+                    </span>
+                    <span class="kpi-label">Contract End</span>
+                </div>
+            </div>
+            <div class="action-row">
+                <template if:true={canRunAiFill}>
+                    <button class="action-btn action-btn_aifill" onclick={handleOpenAiFill}>
+                        <lightning-icon icon-name="utility:magicwand" size="x-small" variant="inverse" class="btn-icon"></lightning-icon>
+                        RFP AI Fill
+                    </button>
+                </template>
+                <template if:true={canDistribute}>
+                    <button class="action-btn action-btn_distribute" onclick={handleDistributeClick} disabled={isDistributing}>
+                        <lightning-icon icon-name="utility:send" size="x-small" variant="inverse" class="btn-icon"></lightning-icon>
+                        <template if:true={isDistributing}>
+                            <lightning-spinner alternative-text="Distributing" size="small" variant="inverse" class="btn-spinner"></lightning-spinner>
+                            Distributing...
+                        </template>
+                        <template if:false={isDistributing}>
+                            Distribute to Hotels
+                        </template>
+                    </button>
+                </template>
+            </div>
+        </div>
+
+        <!-- Classification Summary (if populated) -->
+        <template if:true={hasClassificationData}>
+            <div class="classification-bar">
+                <div class="class-chips">
+                    <template if:true={complexity}>
+                        <div class="class-chip">
+                            <span class="class-chip__label">Complexity</span>
+                            <span class="class-chip__value">{complexity}</span>
+                        </div>
+                    </template>
+                    <template if:true={clientTier}>
+                        <div class="class-chip">
+                            <span class="class-chip__label">Client Tier</span>
+                            <span class="class-chip__value">{clientTier}</span>
+                        </div>
+                    </template>
+                    <template if:true={volumeCategory}>
+                        <div class="class-chip">
+                            <span class="class-chip__label">Volume</span>
+                            <span class="class-chip__value">{volumeCategory}</span>
+                        </div>
+                    </template>
+                    <template if:true={riskLevel}>
+                        <div class="class-chip">
+                            <span class="class-chip__label">Risk</span>
+                            <span class="class-chip__value">{riskLevel}</span>
+                        </div>
+                    </template>
+                    <template if:true={strategy}>
+                        <div class="class-chip">
+                            <span class="class-chip__label">Strategy</span>
+                            <span class="class-chip__value">{strategy}</span>
+                        </div>
+                    </template>
+                    <template if:true={negotiator}>
+                        <div class="class-chip">
+                            <span class="class-chip__label">Negotiator</span>
+                            <span class="class-chip__value">{negotiator}</span>
+                        </div>
+                    </template>
+                    <template if:true={targetReduction}>
+                        <div class="class-chip">
+                            <span class="class-chip__label">Target Reduction</span>
+                            <span class="class-chip__value">
+                                <lightning-formatted-number value={targetReduction} format-style="percent" minimum-fraction-digits="1" maximum-fraction-digits="1"></lightning-formatted-number>
+                            </span>
+                        </div>
+                    </template>
+                    <template if:true={responseDeadline}>
+                        <div class="class-chip">
+                            <span class="class-chip__label">Deadline</span>
+                            <span class="class-chip__value">
+                                <lightning-formatted-date-time value={responseDeadline} year="numeric" month="short" day="numeric"></lightning-formatted-date-time>
+                            </span>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="content-row">
+                <template if:true={hasRequirements}>
+                    <div class="card flex-card">
+                        <div class="card-header">
+                            <h2 class="card-title">Client Requirements</h2>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-body">{clientRequirements}</p>
+                        </div>
+                    </div>
+                </template>
+                <template if:true={hasTravelPolicy}>
+                    <div class="card flex-card">
+                        <div class="card-header">
+                            <h2 class="card-title">Travel Policy</h2>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-body">{travelPolicy}</p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Hotel Line Items Table -->
+            <div class="card">
+                <div class="card-header table-header">
+                    <h2 class="card-title">Hotel Line Items ({lineItemCount})</h2>
+                </div>
+                <template if:true={hasLineItems}>
+                    <div class="table-wrap">
+                        <table class="items-table">
+                            <thead>
+                                <tr>
+                                    <th>Hotel</th>
+                                    <th>Brand</th>
+                                    <th>Status</th>
+                                    <th class="num-col">Current</th>
+                                    <th class="num-col">Proposed</th>
+                                    <th class="num-col">Room Nights</th>
+                                    <th class="num-col">Est. Revenue</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={lineItems} for:item="item">
+                                    <tr key={item.Id} class="item-row" data-id={item.Id} onclick={handleNavigateToItem}>
+                                        <td class="hotel-cell">
+                                            <span class="hotel-name-link">{item.Hotel_Name__c}</span>
+                                            <span class="hotel-stars">{item.starDisplay}</span>
+                                        </td>
+                                        <td class="brand-cell">{item.Hotel_Brand__c}</td>
+                                        <td>
+                                            <span class={item.statusClass}>{item.Negotiation_Status__c}</span>
+                                        </td>
+                                        <td class="num-col">
+                                            <lightning-formatted-number value={item.Current_Rate__c} format-style="currency" minimum-fraction-digits="0" maximum-fraction-digits="0"></lightning-formatted-number>
+                                        </td>
+                                        <td class="num-col">
+                                            <template if:true={item.Proposed_Rate__c}>
+                                                <lightning-formatted-number value={item.Proposed_Rate__c} format-style="currency" minimum-fraction-digits="0" maximum-fraction-digits="0"></lightning-formatted-number>
+                                            </template>
+                                            <template if:false={item.Proposed_Rate__c}>
+                                                <span class="pending-text">&mdash;</span>
+                                            </template>
+                                        </td>
+                                        <td class="num-col">
+                                            <lightning-formatted-number value={item.Estimated_Room_Nights__c} format-style="decimal"></lightning-formatted-number>
+                                        </td>
+                                        <td class="num-col">
+                                            <template if:true={item.Estimated_Revenue__c}>
+                                                <lightning-formatted-number value={item.Estimated_Revenue__c} format-style="currency" minimum-fraction-digits="0" maximum-fraction-digits="0"></lightning-formatted-number>
+                                            </template>
+                                            <template if:false={item.Estimated_Revenue__c}>
+                                                <span class="pending-text">&mdash;</span>
+                                            </template>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+                <template if:false={hasLineItems}>
+                    <div class="empty-table">
+                        <p>No hotel line items found for this RFP.</p>
+                    </div>
+                </template>
+            </div>
+        </div>
+        </div>
+
+        <!-- AI Fill Slide-Out Panel -->
+        <template if:true={showAiFillPanel}>
+            <div class="panel-overlay" onclick={handleCloseAiFill}></div>
+            <div class="aifill-panel">
+                <div class="aifill-panel__header">
+                    <div class="aifill-panel__title-section">
+                        <h2 class="aifill-panel__title">RFP AI Fill</h2>
+                        <p class="aifill-panel__subtitle">
+                            <template if:false={isLoadingSuggestions}>
+                                {acceptedCount} of {totalSuggestionCount} suggestions accepted
+                            </template>
+                            <template if:true={isLoadingSuggestions}>
+                                Analyzing RFP data...
+                            </template>
+                        </p>
+                    </div>
+                    <button class="aifill-panel__close" onclick={handleCloseAiFill}>
+                        <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                    </button>
+                </div>
+
+                <template if:true={isLoadingSuggestions}>
+                    <div class="aifill-loading">
+                        <lightning-spinner alternative-text="Generating suggestions..." size="medium"></lightning-spinner>
+                        <p class="aifill-loading__text">AI is analyzing RFP data, market conditions, and historical patterns...</p>
+                    </div>
+                </template>
+
+                <template if:false={isLoadingSuggestions}>
+                    <!-- Bulk Actions -->
+                    <div class="aifill-bulk-actions">
+                        <button class="bulk-btn" onclick={handleAcceptAll}>Accept All</button>
+                        <button class="bulk-btn bulk-btn_secondary" onclick={handleRejectAll}>Clear All</button>
+                    </div>
+
+                    <!-- Suggestion Cards -->
+                    <div class="aifill-suggestions">
+                        <template for:each={suggestions} for:item="suggestion">
+                            <div key={suggestion.key} class="suggestion-card" data-field={suggestion.fieldName} onclick={handleToggleSuggestion}>
+                                <div class="suggestion-card__top">
+                                    <div class="suggestion-card__toggle">
+                                        <template if:true={suggestion.accepted}>
+                                            <div class="toggle-check toggle-check_on">
+                                                <lightning-icon icon-name="utility:check" size="xx-small" class="toggle-icon"></lightning-icon>
+                                            </div>
+                                        </template>
+                                        <template if:false={suggestion.accepted}>
+                                            <div class="toggle-check toggle-check_off"></div>
+                                        </template>
+                                    </div>
+                                    <div class="suggestion-card__info">
+                                        <div class="suggestion-card__label-row">
+                                            <span class="suggestion-card__label">{suggestion.fieldLabel}</span>
+                                            <span class={suggestion.confidenceClass}>{suggestion.confidenceLabel}</span>
+                                        </div>
+                                        <div class="suggestion-card__values">
+                                            <template if:true={suggestion.hasCurrentValue}>
+                                                <div class="suggestion-val suggestion-val_current">
+                                                    <span class="val-tag">Current</span>
+                                                    <span class="val-text">{suggestion.currentValue}</span>
+                                                </div>
+                                                <lightning-icon icon-name="utility:forward" size="xx-small" class="arrow-icon"></lightning-icon>
+                                            </template>
+                                            <div class="suggestion-val suggestion-val_suggested">
+                                                <span class="val-tag">Suggested</span>
+                                                <span class="val-text val-text_suggested">{suggestion.suggestedValue}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="suggestion-card__reasoning">
+                                    <lightning-icon icon-name="utility:info_alt" size="xx-small" class="reason-icon"></lightning-icon>
+                                    <span class="reason-text">{suggestion.reasoning}</span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Apply Button -->
+                    <div class="aifill-footer">
+                        <button class="apply-btn" onclick={handleApplySelections} disabled={isApplyingSuggestions}>
+                            <template if:true={isApplyingSuggestions}>
+                                <lightning-spinner alternative-text="Applying" size="small" variant="inverse" class="apply-spinner"></lightning-spinner>
+                                Applying...
+                            </template>
+                            <template if:false={isApplyingSuggestions}>
+                                <lightning-icon icon-name="utility:check" size="x-small" variant="inverse" class="apply-icon"></lightning-icon>
+                                Apply {acceptedCount} Selected
+                            </template>
+                        </button>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </template>
+
+    <template if:true={error}>
+        <div class="error-container">
+            <lightning-icon icon-name="utility:error" size="large" variant="error"></lightning-icon>
+            <p>Error loading RFP. Please refresh and try again.</p>
+        </div>
+    </template>
+</template>
