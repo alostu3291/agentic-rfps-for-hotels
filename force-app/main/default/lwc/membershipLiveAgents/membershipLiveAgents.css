@@ -1,0 +1,245 @@
+:host {
+    display: block;
+    box-sizing: border-box;
+}
+
+.mla-shell {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1.15rem 1.25rem 1.35rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    color: #181b1f;
+}
+
+.mla-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.mla-kicker {
+    margin: 0;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #2e844a;
+}
+
+.mla-title {
+    margin: 0.25rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #181b1f;
+}
+
+.mla-sub {
+    margin: 0.35rem 0 0;
+    font-size: 0.82rem;
+    color: #6b7280;
+    max-width: 48rem;
+    line-height: 1.45;
+}
+
+.mla-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.mla-summary {
+    font-size: 0.78rem;
+    color: #6b7280;
+}
+
+.mla-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 8px;
+    padding: 0.45rem 1rem;
+    font-weight: 600;
+    font-size: 0.78rem;
+    cursor: pointer;
+    border: none;
+    background: linear-gradient(135deg, #1a7a3a 0%, #14612e 100%);
+    color: #ffffff;
+}
+
+.mla-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.mla-btn-ic {
+    --sds-c-icon-color-foreground-default: #ffffff;
+}
+
+.mla-preview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+@media (max-width: 480px) {
+    .mla-preview {
+        grid-template-columns: 1fr;
+    }
+}
+
+.mla-card {
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    border: 1px solid #e5e7eb;
+    background: #fafafa;
+}
+
+.mla-sev-critical {
+    border-left: 3px solid #c23934;
+    background: #ffffff;
+}
+
+.mla-sev-warning {
+    border-left: 3px solid #dd7a01;
+    background: #ffffff;
+}
+
+.mla-sev-info {
+    border-left: 3px solid #0176d3;
+    background: #ffffff;
+}
+
+.mla-sev-success {
+    border-left: 3px solid #2e844a;
+    background: #ffffff;
+}
+
+.mla-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.35rem;
+}
+
+.mla-role {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: #5a3e9e;
+}
+
+.mla-sevtag {
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: #6b7280;
+}
+
+.mla-ttl {
+    margin: 0 0 0.35rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #181b1f;
+}
+
+.mla-body {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: #374151;
+}
+
+.mla-cond {
+    margin: 0.55rem 0 0;
+    font-size: 0.72rem;
+    color: #6b7280;
+}
+
+.mla-cond-lbl {
+    font-weight: 700;
+    color: #6b7280;
+    margin-right: 0.25rem;
+}
+
+.mla-err,
+.mla-empty {
+    padding: 1rem;
+    color: #6b7280;
+    font-size: 0.85rem;
+}
+
+.mla-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.52);
+    z-index: 9500;
+}
+
+.mla-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 100%;
+    max-width: 460px;
+    z-index: 9501;
+    background: #ffffff;
+    border-left: 1px solid #e5e7eb;
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+}
+
+.mla-drawer-head {
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(135deg, #1b2537 0%, #2e4460 100%);
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.mla-drawer-head .mla-kicker {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.mla-drawer-title {
+    margin: 0.2rem 0 0;
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+.mla-iconbtn {
+    border: none;
+    border-radius: 8px;
+    padding: 0.35rem;
+    background: rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+    --sds-c-icon-color-foreground-default: #ffffff;
+}
+
+.mla-iconbtn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.mla-drawer-body {
+    padding: 1rem 1.25rem 2rem;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    flex: 1;
+    background: #f9fafb;
+}

@@ -1,0 +1,171 @@
+<template>
+    <template if:true={showRail}>
+        <section class="mir-root" aria-label="Contract and billing snapshot">
+            <div class="mir-shell">
+                <div class="mir-panel mir-panel_split">
+                    <header class="mir-card-head">
+                        <div class="mir-card-head-text">
+                            <span class="mir-card-kicker">Membership Hub</span>
+                            <h2 class="mir-card-title">Contract &amp; billing</h2>
+                            <p class="mir-card-sub">Agreement snapshot · invoice tiles — illustrative preview only</p>
+                        </div>
+                    </header>
+
+                    <template if:true={loading}>
+                        <div class="mir-split-loading">
+                            <lightning-spinner alternative-text="Loading contract and invoices" size="small"></lightning-spinner>
+                        </div>
+                    </template>
+
+                    <template if:false={loading}>
+                        <div class="mir-split-body">
+                            <!-- Left: contract document preview -->
+                            <div class="mir-col mir-col_contract">
+                                <template if:true={error}>
+                                    <p class="mir-err">Could not load this panel. {errorDetail}</p>
+                                </template>
+                                <template if:false={error}>
+                                    <template if:true={contract}>
+                                        <div class="mir-doc-sheet">
+                                            <div class="mir-doc-ribbon" aria-hidden="true">Summary</div>
+                                            <div class="mir-doc-letterhead">
+                                                <span class="mir-doc-watermark">AGREEMENT</span>
+                                                <span class="mir-doc-badge">Preview</span>
+                                            </div>
+                                            <p class="mir-doc-lead">Membership agreement</p>
+                                            <p class="mir-doc-id">Record {contract.membershipNumber}</p>
+
+                                            <div class="mir-doc-body">
+                                                <div class="mir-doc-row">
+                                                    <span class="mir-doc-label">Member</span>
+                                                    <span class="mir-doc-value">{contract.memberName}</span>
+                                                </div>
+                                                <div class="mir-doc-row">
+                                                    <span class="mir-doc-label">Home club</span>
+                                                    <span class="mir-doc-value">{contract.homeClubName}</span>
+                                                </div>
+                                                <div class="mir-doc-row">
+                                                    <span class="mir-doc-label">Tier</span>
+                                                    <span class="mir-doc-value mir-doc-em">{contract.tierLabel}</span>
+                                                </div>
+                                                <div class="mir-doc-row">
+                                                    <span class="mir-doc-label">Status</span>
+                                                    <span class="mir-doc-value">{contract.statusLabel}</span>
+                                                </div>
+                                                <div class="mir-doc-block">
+                                                    <span class="mir-doc-label">Access &amp; benefits</span>
+                                                    <p class="mir-doc-para">{contract.accessScopeNarrative}</p>
+                                                </div>
+                                                <div class="mir-doc-row">
+                                                    <span class="mir-doc-label">Billing agreement</span>
+                                                    <span class="mir-doc-value">{contract.billingAgreementLabel}</span>
+                                                </div>
+                                                <div class="mir-doc-row">
+                                                    <span class="mir-doc-label">Current rate</span>
+                                                    <span class="mir-doc-value mir-doc-rate">{contract.currentRateDisplay}</span>
+                                                </div>
+                                                <div class="mir-doc-row">
+                                                    <span class="mir-doc-label">Dues</span>
+                                                    <span class="mir-doc-value">{contract.duesStatusLabel}</span>
+                                                </div>
+                                                <div class="mir-doc-row">
+                                                    <span class="mir-doc-label">Contract language</span>
+                                                    <span class="mir-doc-value">{contract.contractLanguageLabel}</span>
+                                                </div>
+                                                <div class="mir-doc-row">
+                                                    <span class="mir-doc-label">Member since</span>
+                                                    <span class="mir-doc-value">{contract.memberSinceLabel}</span>
+                                                </div>
+                                                <template if:true={contract.promoLine}>
+                                                    <div class="mir-doc-promo">{contract.promoLine}</div>
+                                                </template>
+                                            </div>
+
+                                            <div class="mir-doc-divider"></div>
+                                            <p class="mir-doc-clause">{contract.exhibitClauseLine}</p>
+                                            <div class="mir-doc-sig">
+                                                <span class="mir-doc-sig-line"></span>
+                                                <span class="mir-doc-sig-lbl">Club authorized signatory</span>
+                                            </div>
+                                            <p class="mir-doc-foot">{contract.documentFooterLine}</p>
+                                        </div>
+                                    </template>
+                                </template>
+                            </div>
+
+                            <!-- Right: invoices -->
+                            <div class="mir-col mir-col_invoices">
+                            <div class="mir-inv-head">
+                                <div class="mir-inv-head-left">
+                                    <lightning-icon icon-name="utility:money" size="x-small" class="mir-ic"></lightning-icon>
+                                    <div class="mir-inv-titles">
+                                        <span class="mir-inv-title">Previous invoices</span>
+                                        <span class="mir-inv-sub">Billing · not a statement of record</span>
+                                    </div>
+                                </div>
+                                <div class="mir-inv-head-right">
+                                    <template if:true={tiles.length}>
+                                        <span class="mir-count">{countLabel}</span>
+                                    </template>
+                                    <lightning-button
+                                        variant="base"
+                                        label="Related list"
+                                        title="Open full invoice related list"
+                                        class="mir-linkish"
+                                        onclick={handleViewRelated}
+                                    ></lightning-button>
+                                </div>
+                            </div>
+
+                                <template if:true={error}>
+                                    <p class="mir-err mir-err_r">Invoice strip skipped — panel load failed.</p>
+                                </template>
+
+                                <template if:false={error}>
+                                <template if:true={emptyInvoices}>
+                                    <div class="mir-empty mir-empty_block">
+                                        <p class="mir-empty-title">No invoice rows yet.</p>
+                                        <p class="mir-empty-copy">
+                                            Run <strong>Seed Demo</strong> from Membership Hub Home after <strong>Clear demo data</strong>
+                                            if you seeded before invoices existed.
+                                        </p>
+                                    </div>
+                                </template>
+
+                                <template if:false={emptyInvoices}>
+                                    <template if:true={tiles.length}>
+                                        <div class="mir-scroll">
+                                            <template for:each={tiles} for:item="row">
+                                                <div key={row.id} class="mir-tile">
+                                                    <div class={row.connectorClass} aria-hidden="true"></div>
+                                                    <div class="mir-tile-inner">
+                                                        <div class="mir-tile-top">
+                                                            <span class="mir-doc">{row.documentNumber}</span>
+                                                            <span class={row.statusPillClass}>{row.statusLabel}</span>
+                                                        </div>
+                                                        <div class="mir-amt">{row.amountLabel}</div>
+                                                        <div class="mir-meta">
+                                                            <span class="mir-date">{row.invoiceDateLabel}</span>
+                                                            <template if:true={row.billingPeriodLabel}>
+                                                                <span class="mir-dot">·</span>
+                                                                <span class="mir-period">{row.billingPeriodLabel}</span>
+                                                            </template>
+                                                        </div>
+                                                        <template if:true={row.summaryLine}>
+                                                            <p class="mir-sum">{row.summaryLine}</p>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </template>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+    </template>
+</template>

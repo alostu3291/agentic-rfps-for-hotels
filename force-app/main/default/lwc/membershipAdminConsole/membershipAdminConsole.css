@@ -1,0 +1,333 @@
+:host {
+    --mac-bg: #f4f6f9;
+    --mac-card: #ffffff;
+    --mac-border: #e5e7eb;
+    --mac-text: #181b1f;
+    --mac-muted: #6b7280;
+    --mac-teal: #0f766e;
+    --mac-teal-soft: rgba(15, 118, 110, 0.12);
+    --mac-accent: #0176d3;
+    --mac-radius: 12px;
+    display: block;
+    background: var(--mac-bg);
+    min-height: 100%;
+    color: var(--mac-text);
+}
+
+.mac-empty-banner {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 1rem 1.1rem;
+    margin-bottom: 1.25rem;
+    border-radius: var(--mac-radius);
+    border: 1px solid #fcd34d;
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.mac-empty-title {
+    margin: 0 0 0.35rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.mac-empty-body {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+.mac-empty-ic {
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.mac-root {
+    padding: 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.mac-loading,
+.mac-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 320px;
+    color: var(--mac-muted);
+}
+
+.mac-error {
+    color: #c23934;
+}
+
+.mac-header {
+    margin-bottom: 2rem;
+}
+
+.mac-header_grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem 1.25rem;
+}
+
+.mac-header_copy {
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.mac-header_actions {
+    flex: 0 0 auto;
+    align-self: flex-start;
+}
+
+.mac-create-btn {
+    border-radius: 999px;
+}
+
+.mac-kicker {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mac-teal);
+    font-weight: 600;
+    margin: 0 0 0.35rem;
+}
+
+.mac-title {
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+}
+
+.mac-sub {
+    margin: 0;
+    max-width: 52rem;
+    color: var(--mac-muted);
+    line-height: 1.5;
+}
+
+.mac-section {
+    margin-bottom: 2.25rem;
+}
+
+.mac-section_last {
+    margin-bottom: 0;
+}
+
+.mac-sec-title {
+    font-size: 1.15rem;
+    margin: 0 0 0.35rem;
+}
+
+.mac-sec-sub {
+    margin: 0 0 1rem;
+    color: var(--mac-muted);
+    font-size: 0.92rem;
+}
+
+.mac-benefit-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.mac-card {
+    background: var(--mac-card);
+    border: 1px solid var(--mac-border);
+    border-radius: var(--mac-radius);
+    padding: 1rem 1.1rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.mac-benefit-cat {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--mac-muted);
+    margin: 0 0 0.25rem;
+}
+
+.mac-benefit-name {
+    font-size: 1rem;
+    margin: 0 0 0.35rem;
+}
+
+.mac-benefit-sum {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--mac-muted);
+    line-height: 1.45;
+}
+
+.mac-scroll {
+    overflow-x: auto;
+    border-radius: var(--mac-radius);
+    border: 1px solid var(--mac-border);
+    background: var(--mac-card);
+}
+
+.mac-matrix,
+.mac-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.mac-matrix th,
+.mac-matrix td,
+.mac-grid th,
+.mac-grid td {
+    border-bottom: 1px solid var(--mac-border);
+    padding: 0.65rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.mac-th-benefit {
+    min-width: 200px;
+}
+
+.mac-th-tier {
+    text-align: center;
+    font-weight: 600;
+    color: var(--mac-teal);
+    background: var(--mac-teal-soft);
+}
+
+.mac-td-benefit {
+    max-width: 280px;
+}
+
+.mac-benefit-table-name {
+    display: block;
+    font-weight: 600;
+}
+
+.mac-benefit-table-meta {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--mac-muted);
+}
+
+.mac-td-check {
+    text-align: center;
+}
+
+.mac-mark {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.mac-mark_on {
+    color: var(--mac-teal);
+}
+
+.mac-mark_off {
+    color: #d1d5db;
+}
+
+.mac-th-loc {
+    min-width: 220px;
+    font-weight: 600;
+}
+
+.mac-th-tier-col {
+    text-align: center;
+    min-width: 110px;
+    background: #f9fafb;
+}
+
+.mac-tier-hdr {
+    font-weight: 600;
+    color: #374151;
+}
+
+.mac-td-loc {
+    font-weight: 500;
+}
+
+.mac-price {
+    font-weight: 600;
+    color: var(--mac-text);
+    text-align: center;
+}
+
+.mac-scope {
+    font-size: 0.72rem;
+    color: var(--mac-muted);
+    text-align: center;
+    margin-top: 0.2rem;
+}
+
+.mac-promo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.mac-promo-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.mac-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.mac-badge_on {
+    background: rgba(46, 132, 74, 0.15);
+    color: #2e844a;
+}
+
+.mac-badge_off {
+    background: #f3f4f6;
+    color: var(--mac-muted);
+}
+
+.mac-promo-disc {
+    font-weight: 700;
+    color: var(--mac-accent);
+}
+
+.mac-promo-name {
+    margin: 0 0 0.35rem;
+    font-size: 1.05rem;
+}
+
+.mac-promo-code {
+    margin: 0 0 0.25rem;
+    font-size: 0.85rem;
+    color: var(--mac-muted);
+}
+
+.mac-promo-role {
+    margin: 0 0 0.35rem;
+    font-size: 0.82rem;
+    color: var(--mac-teal);
+    font-weight: 600;
+}
+
+.mac-promo-sum {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--mac-muted);
+    line-height: 1.45;
+}
+
+.mac-promo-end {
+    margin: 0.6rem 0 0;
+    font-size: 0.78rem;
+    color: var(--mac-muted);
+}

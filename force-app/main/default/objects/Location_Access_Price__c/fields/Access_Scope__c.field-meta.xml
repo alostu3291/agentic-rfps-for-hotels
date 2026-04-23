@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Access_Scope__c</fullName>
+    <externalId>false</externalId>
+    <label>Access Scope</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Home_Club_Only</fullName><default>false</default><label>Home club only</label></value>
+            <value><fullName>Regional_Network</fullName><default>false</default><label>Regional network</label></value>
+            <value><fullName>Full_Network</fullName><default>false</default><label>Full network</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

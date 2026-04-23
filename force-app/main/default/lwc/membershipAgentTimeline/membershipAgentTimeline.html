@@ -1,0 +1,44 @@
+<template>
+    <div class="mat-shell">
+        <div class="mat-head">
+            <div>
+                <p class="mat-kicker">Agent activity</p>
+                <h2 class="mat-title">Live orchestration timeline</h2>
+                <p class="mat-sub">Every automation writes an auditable log row — simulated runs are labeled.</p>
+            </div>
+            <lightning-button variant="neutral" label="Refresh" icon-name="utility:refresh" onclick={handleRefresh} class="mat-refresh"></lightning-button>
+        </div>
+
+        <template if:true={error}>
+            <div class="mat-error">Unable to load agent logs.</div>
+        </template>
+
+        <template if:true={hasLogs}>
+            <div class="mat-feed">
+                <template for:each={logs} for:item="log">
+                    <article key={log.Id} class={log.cardClass}>
+                        <div class="mat-card-top">
+                            <span class={log.roleClass}>{log.Agent_Role__c}</span>
+                            <span class="mat-sev">{log.Severity__c}</span>
+                            <template if:true={log.Is_Simulated__c}>
+                                <span class="mat-sim">Simulated</span>
+                            </template>
+                        </div>
+                        <h3 class="mat-action">{log.Action_Type__c}</h3>
+                        <p class="mat-summary">{log.Summary__c}</p>
+                        <p class="mat-time">{log.timeFormatted}</p>
+                    </article>
+                </template>
+            </div>
+        </template>
+        <template if:false={hasLogs}>
+            <template if:false={error}>
+                <div class="mat-empty">
+                    <lightning-icon icon-name="utility:insights" size="medium"></lightning-icon>
+                    <p>No agent logs yet.</p>
+                    <p class="mat-empty-sub">Visit the Command Center and run <strong>Seed demo</strong> or trigger participation / freeze actions.</p>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

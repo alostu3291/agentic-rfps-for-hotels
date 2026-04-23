@@ -1,0 +1,181 @@
+<template>
+    <div class="mac-root">
+        <template if:true={pending}>
+            <div class="mac-loading">
+                <lightning-spinner alternative-text="Loading catalog" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:true={error}>
+            <div class="mac-error">
+                <lightning-icon icon-name="utility:error" variant="error" size="small"></lightning-icon>
+                <span>
+                    Unable to load membership catalog.
+                    <template if:true={errorMessage}>— {errorMessage}</template>
+                    Seed demo data from the Command Center if tables are empty, and confirm Membership Hub Access or Admin permission
+                    sets are assigned.
+                </span>
+            </div>
+        </template>
+
+        <template if:true={hasData}>
+            <template if:true={showCatalogEmptyHint}>
+                <div class="mac-empty-banner" role="status">
+                    <lightning-icon icon-name="utility:info" size="small" class="mac-empty-ic"></lightning-icon>
+                    <div>
+                        <p class="mac-empty-title">No catalog rows returned</p>
+                        <p class="mac-empty-body">
+                            Run <strong>Seed Demo</strong> from the Command Center above (or purge then seed). Confirm your user has the
+                            <strong>Membership Hub Access</strong> or <strong>Membership Hub Admin</strong> permission set so catalog
+                            objects are readable. Then refresh this page once.
+                        </p>
+                    </div>
+                </div>
+            </template>
+            <header class="mac-header mac-header_grid">
+                <div class="mac-header_copy">
+                    <p class="mac-kicker">Membership Hub</p>
+                    <h1 class="mac-title">Catalog &amp; promotions</h1>
+                    <p class="mac-sub">
+                        Visualization of tiers, benefit assignments, standard rates by club, and agent-led campaigns. Edit underlying
+                        records from object tabs when enabled for your profile.
+                    </p>
+                </div>
+                <div class="mac-header_actions">
+                    <lightning-button-menu
+                        alternative-text="Create new catalog record"
+                        icon-name="utility:add"
+                        label="Create new"
+                        variant="border-filled"
+                        class="mac-create-btn"
+                        onselect={handleCreateCatalogItem}
+                    >
+                        <lightning-menu-item
+                            value="Benefit_Definition__c"
+                            label="Benefit definition"
+                            prefix-icon-name="utility:picklist_choice"
+                        ></lightning-menu-item>
+                        <lightning-menu-item
+                            value="Promotion_Campaign__c"
+                            label="Promotion campaign"
+                            prefix-icon-name="utility:campaign"
+                        ></lightning-menu-item>
+                        <lightning-menu-item
+                            value="Membership_Tier_Benefit__c"
+                            label="Tier benefit assignment"
+                            prefix-icon-name="utility:link"
+                        ></lightning-menu-item>
+                        <lightning-menu-item
+                            value="Location_Access_Price__c"
+                            label="Location price row"
+                            prefix-icon-name="utility:location"
+                        ></lightning-menu-item>
+                    </lightning-button-menu>
+                </div>
+            </header>
+
+            <section class="mac-section">
+                <h2 class="mac-sec-title">Benefit definitions</h2>
+                <p class="mac-sec-sub">Canonical perks referenced by tier assignments below.</p>
+                <div class="mac-benefit-cards">
+                    <template for:each={benefits} for:item="b">
+                        <article key={b.id} class="mac-card mac-card_benefit">
+                            <p class="mac-benefit-cat">{b.category}</p>
+                            <h3 class="mac-benefit-name">{b.name}</h3>
+                            <p class="mac-benefit-sum">{b.summary}</p>
+                        </article>
+                    </template>
+                </div>
+            </section>
+
+            <section class="mac-section">
+                <h2 class="mac-sec-title">Tier × benefit matrix</h2>
+                <p class="mac-sec-sub">Which tiers unlock each benefit (demo assignments from seed data).</p>
+                <div class="mac-scroll">
+                    <table class="mac-matrix">
+                        <thead>
+                            <tr>
+                                <th class="mac-th-benefit">Benefit</th>
+                                <template for:each={tierColumns} for:item="col">
+                                    <th key={col.key} class="mac-th-tier">{col.label}</th>
+                                </template>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={benefitMatrixRows} for:item="row">
+                                <tr key={row.benefitId}>
+                                    <td class="mac-td-benefit">
+                                        <span class="mac-benefit-table-name">{row.name}</span>
+                                        <span class="mac-benefit-table-meta">{row.category}</span>
+                                    </td>
+                                    <template for:each={row.cells} for:item="cell">
+                                        <td key={cell.key} class="mac-td-check">
+                                            <span class={cell.markClass} aria-label={cell.ariaInc}>●</span>
+                                        </td>
+                                    </template>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="mac-section">
+                <h2 class="mac-sec-title">Location access &amp; standard pricing</h2>
+                <p class="mac-sec-sub">Monthly rate by home club and tier; scope describes network access included at that price point.</p>
+                <div class="mac-scroll">
+                    <table class="mac-grid">
+                        <thead>
+                            <tr>
+                                <th class="mac-th-loc">Club</th>
+                                <template for:each={tierColumns} for:item="col">
+                                    <th key={col.key} class="mac-th-tier-col">
+                                        <span class="mac-tier-hdr">{col.label}</span>
+                                    </th>
+                                </template>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={pricingRows} for:item="prow">
+                                <tr key={prow.locationId}>
+                                    <td class="mac-td-loc">{prow.locationName}</td>
+                                    <template for:each={prow.cells} for:item="c">
+                                        <td key={c.key}>
+                                            <div class="mac-price">{c.rateLabel}</div>
+                                            <div class="mac-scope">{c.scopeLabel}</div>
+                                        </td>
+                                    </template>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="mac-section mac-section_last">
+                <h2 class="mac-sec-title">Promotions → agent campaigns</h2>
+                <p class="mac-sec-sub">
+                    Codes and discounts designed to route through the orchestration layer; primary agent role suggests which specialist leads
+                    follow-up in agent logs.
+                </p>
+                <div class="mac-promo-grid">
+                    <template for:each={promotions} for:item="p">
+                        <article key={p.id} class="mac-card mac-card_promo">
+                            <div class="mac-promo-top">
+                                <span class={p.badgeClass}>{p.badgeText}</span>
+                                <span class="mac-promo-disc">{p.discountLabel}</span>
+                            </div>
+                            <h3 class="mac-promo-name">{p.name}</h3>
+                            <p class="mac-promo-code">Code · <strong>{p.promoCode}</strong></p>
+                            <p class="mac-promo-role">Lead role · {p.roleLabel}</p>
+                            <p class="mac-promo-sum">{p.summary}</p>
+                            <template if:true={p.endDateLabel}>
+                                <p class="mac-promo-end">Ends {p.endDateLabel}</p>
+                            </template>
+                        </article>
+                    </template>
+                </div>
+            </section>
+        </template>
+    </div>
+</template>

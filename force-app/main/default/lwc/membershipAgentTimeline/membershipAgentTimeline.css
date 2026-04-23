@@ -1,0 +1,181 @@
+:host {
+    display: block;
+    box-sizing: border-box;
+}
+
+.mat-shell {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1.25rem 1.35rem 1.5rem;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    color: #181b1f;
+}
+
+.mat-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.mat-kicker {
+    margin: 0;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #2e844a;
+    font-weight: 700;
+}
+
+.mat-title {
+    margin: 0.35rem 0 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #181b1f;
+}
+
+.mat-sub {
+    margin: 0.35rem 0 0;
+    font-size: 0.82rem;
+    color: #6b7280;
+    max-width: 42rem;
+    line-height: 1.45;
+}
+
+.mat-refresh {
+    --slds-c-button-neutral-color-background: #ffffff;
+    --slds-c-button-text-color: #0176d3;
+    --slds-c-button-neutral-color-border: #e5e7eb;
+}
+
+.mat-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    max-height: 520px;
+    overflow: auto;
+    padding-right: 0.25rem;
+}
+
+.mat-card {
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    border: 1px solid #e5e7eb;
+    background: #fafafa;
+}
+
+.mat-card_info {
+    border-left: 3px solid #0176d3;
+    background: #ffffff;
+}
+
+.mat-card_success {
+    border-left: 3px solid #2e844a;
+    background: #ffffff;
+}
+
+.mat-card_warning {
+    border-left: 3px solid #dd7a01;
+    background: #ffffff;
+}
+
+.mat-card_critical {
+    border-left: 3px solid #c23934;
+    background: #ffffff;
+}
+
+.mat-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+    margin-bottom: 0.35rem;
+}
+
+.mat-role {
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    background: #f3e5f5;
+    color: #5a3e9e;
+}
+
+.mat-role_Intake {
+    background: #e3f2fd;
+    color: #0176d3;
+}
+
+.mat-role_Engagement {
+    background: #e8f5e9;
+    color: #2e844a;
+}
+
+.mat-role_Retention {
+    background: #fff3e0;
+    color: #dd7a01;
+}
+
+.mat-role_Policy_Billing {
+    background: #f3e5f5;
+    color: #5a3e9e;
+}
+
+.mat-role_Growth {
+    background: #fce7f3;
+    color: #a21caf;
+}
+
+.mat-role_System {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+.mat-sev {
+    font-size: 0.65rem;
+    color: #6b7280;
+}
+
+.mat-sim {
+    font-size: 0.62rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    border: 1px dashed #d1d5db;
+    color: #6b7280;
+}
+
+.mat-action {
+    margin: 0.15rem 0 0.35rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #181b1f;
+}
+
+.mat-summary {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #374151;
+}
+
+.mat-time {
+    margin: 0.55rem 0 0;
+    font-size: 0.72rem;
+    color: #9ca3af;
+}
+
+.mat-empty,
+.mat-error {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #6b7280;
+}
+
+.mat-empty-sub {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+}

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Participation_Source__c</fullName>
+    <description>Where participation was captured. Extend as integrations land (access control, wearables, partner apps).</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Select how this visit or session was recorded. Bulk imports map here too.</inlineHelpText>
+    <label>Participation Source</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Access_Control_Scan</fullName>
+                <default>false</default>
+                <label>Access Control / Door Scan</label>
+            </value>
+            <value>
+                <fullName>Front_Desk_Kiosk</fullName>
+                <default>false</default>
+                <label>Front Desk / Kiosk Check-In</label>
+            </value>
+            <value>
+                <fullName>Mobile_App_Check_In</fullName>
+                <default>false</default>
+                <label>Mobile App Check-In</label>
+            </value>
+            <value>
+                <fullName>Staff_Manual_Entry</fullName>
+                <default>false</default>
+                <label>Staff Manual Entry</label>
+            </value>
+            <value>
+                <fullName>Website_Class_Booking</fullName>
+                <default>false</default>
+                <label>Website Class or Session Booking</label>
+            </value>
+            <value>
+                <fullName>Wearable_Or_Partner_API</fullName>
+                <default>false</default>
+                <label>Wearable or Partner API</label>
+            </value>
+            <value>
+                <fullName>CRM_Bulk_Import</fullName>
+                <default>false</default>
+                <label>CRM Bulk Import</label>
+            </value>
+            <value>
+                <fullName>Demo_Simulator</fullName>
+                <default>true</default>
+                <label>Demo Simulator</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

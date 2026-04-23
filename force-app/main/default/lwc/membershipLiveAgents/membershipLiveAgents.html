@@ -1,0 +1,74 @@
+<template>
+    <div class="mla-shell">
+        <div class="mla-header">
+            <div class="mla-title-block">
+                <p class="mla-kicker">Condition-based agents</p>
+                <h2 class="mla-title">Live agent briefing</h2>
+                <p class="mla-sub">Recommendations update from membership status, visits, freeze, trial, and sponsor fields.</p>
+            </div>
+            <div class="mla-actions">
+                <template if:true={summaryLine}>
+                    <span class="mla-summary">{summaryLine}</span>
+                </template>
+                <button type="button" class="mla-btn" onclick={handleOpenBriefing} disabled={briefingDisabled}>
+                    <lightning-icon icon-name="utility:einstein" size="x-small" class="mla-btn-ic"></lightning-icon>
+                    Full briefing
+                </button>
+            </div>
+        </div>
+
+        <template if:true={error}>
+            <div class="mla-err">Could not load insights.</div>
+        </template>
+
+        <template if:true={hasInsights}>
+            <div class="mla-preview">
+                <template for:each={previewInsights} for:item="row">
+                    <article key={row.keyAttr} class={row.cardClass}>
+                        <div class="mla-card-top">
+                            <span class="mla-role" data-role={row.roleSlug}>{row.agentRole}</span>
+                            <span class="mla-sevtag">{row.severity}</span>
+                        </div>
+                        <h3 class="mla-ttl">{row.title}</h3>
+                        <p class="mla-body">{row.body}</p>
+                        <p class="mla-cond"><span class="mla-cond-lbl">When</span> {row.conditionLabel}</p>
+                    </article>
+                </template>
+            </div>
+        </template>
+
+        <template if:false={hasInsights}>
+            <template if:false={error}>
+                <div class="mla-empty">Loading briefing…</div>
+            </template>
+        </template>
+    </div>
+
+    <template if:true={showDrawer}>
+        <div class="mla-overlay" onclick={handleCloseBriefing}></div>
+        <aside class="mla-drawer">
+            <div class="mla-drawer-head">
+                <div>
+                    <p class="mla-kicker">Full playbook</p>
+                    <h3 class="mla-drawer-title">Agent signals</h3>
+                </div>
+                <button type="button" class="mla-iconbtn" onclick={handleCloseBriefing}>
+                    <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                </button>
+            </div>
+            <div class="mla-drawer-body">
+                <template for:each={insights} for:item="row">
+                    <article key={row.keyAttr} class={row.cardClass}>
+                        <div class="mla-card-top">
+                            <span class="mla-role">{row.agentRole}</span>
+                            <span class="mla-sevtag">{row.severity}</span>
+                        </div>
+                        <h3 class="mla-ttl">{row.title}</h3>
+                        <p class="mla-body">{row.body}</p>
+                        <p class="mla-cond"><span class="mla-cond-lbl">When</span> {row.conditionLabel}</p>
+                    </article>
+                </template>
+            </div>
+        </aside>
+    </template>
+</template>

@@ -1052,7 +1052,7 @@
 }
 
 .af-thread-list_inline {
-    max-height: min(50vh, 22rem);
+    max-height: 22rem;
     padding-right: 0.25rem;
     display: flex;
     flex-direction: column;

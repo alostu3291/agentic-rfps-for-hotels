@@ -1,0 +1,449 @@
+:host {
+    display: block;
+}
+
+.mir-root {
+    padding: 0 1rem 1rem;
+    margin-top: -0.25rem;
+}
+
+.mir-shell {
+    display: flex;
+    justify-content: center;
+}
+
+.mir-panel {
+    width: min(1100px, 100%);
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    background: linear-gradient(160deg, #f8fafc 0%, #f1f5f9 55%, #eef2f7 100%);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+}
+
+.mir-card-head {
+    padding: 0.85rem 1rem 0.65rem;
+    border-bottom: 1px solid #e2e8f0;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.mir-card-kicker {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #0f766e;
+    margin-bottom: 0.2rem;
+}
+
+.mir-card-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.mir-card-sub {
+    margin: 0.25rem 0 0;
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.mir-split-loading {
+    padding: 2rem 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 120px;
+}
+
+.mir-split-body {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) minmax(280px, 1.05fr);
+    gap: 0;
+    align-items: stretch;
+}
+
+@media (max-width: 768px) {
+    .mir-split-body {
+        grid-template-columns: 1fr;
+    }
+}
+
+.mir-col {
+    padding: 0.85rem 1rem 1rem;
+    min-width: 0;
+}
+
+.mir-col_contract {
+    border-right: 1px solid #e2e8f0;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.mir-col_invoices {
+    background: rgba(248, 250, 252, 0.9);
+}
+
+/* --- Document sheet (left) --- */
+.mir-doc-sheet {
+    position: relative;
+    background: #fffef9;
+    border: 1px solid #e7e2d6;
+    border-radius: 4px;
+    padding: 0.85rem 0.95rem 1rem;
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.mir-doc-ribbon {
+    position: absolute;
+    top: 0.65rem;
+    right: -0.35rem;
+    background: linear-gradient(135deg, #0f766e, #0d9488);
+    color: #ecfdf5;
+    font-family: var(--lwc-fontFamily, 'Salesforce Sans', Arial, sans-serif);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 0.2rem 0.45rem;
+    border-radius: 2px;
+    box-shadow: 0 2px 4px rgba(15, 118, 110, 0.35);
+}
+
+.mir-doc-letterhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.mir-doc-watermark {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(15, 23, 42, 0.08);
+    text-transform: uppercase;
+    user-select: none;
+}
+
+.mir-doc-badge {
+    font-family: var(--lwc-fontFamily, 'Salesforce Sans', Arial, sans-serif);
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: #64748b;
+    border: 1px solid #cbd5e1;
+    padding: 0.08rem 0.35rem;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.mir-doc-lead {
+    margin: 0 0 0.1rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.mir-doc-id {
+    margin: 0 0 0.65rem;
+    font-size: 0.72rem;
+    color: #64748b;
+    font-family: var(--lwc-fontFamily, 'Salesforce Sans', Arial, sans-serif);
+}
+
+.mir-doc-body {
+    font-family: var(--lwc-fontFamily, 'Salesforce Sans', Arial, sans-serif);
+}
+
+.mir-doc-row {
+    display: grid;
+    grid-template-columns: 108px 1fr;
+    gap: 0.35rem 0.65rem;
+    font-size: 0.76rem;
+    margin-bottom: 0.35rem;
+    align-items: baseline;
+}
+
+.mir-doc-label {
+    color: #64748b;
+    font-weight: 600;
+}
+
+.mir-doc-value {
+    color: #0f172a;
+}
+
+.mir-doc-em {
+    font-weight: 700;
+    color: #0f766e;
+}
+
+.mir-doc-rate {
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+.mir-doc-block {
+    margin: 0.45rem 0 0.5rem;
+}
+
+.mir-doc-block .mir-doc-label {
+    display: block;
+    margin-bottom: 0.2rem;
+}
+
+.mir-doc-para {
+    margin: 0;
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: #334155;
+}
+
+.mir-doc-promo {
+    margin-top: 0.45rem;
+    padding: 0.4rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(1, 118, 211, 0.06);
+    border-left: 3px solid #0176d3;
+    font-size: 0.72rem;
+    color: #1e40af;
+    font-family: var(--lwc-fontFamily, 'Salesforce Sans', Arial, sans-serif);
+}
+
+.mir-doc-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d6d3c9, transparent);
+    margin: 0.65rem 0 0.5rem;
+}
+
+.mir-doc-clause {
+    margin: 0 0 0.65rem;
+    font-size: 0.68rem;
+    line-height: 1.45;
+    color: #475569;
+    font-style: italic;
+}
+
+.mir-doc-sig {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.mir-doc-sig-line {
+    display: block;
+    height: 1px;
+    width: 55%;
+    background: #94a3b8;
+}
+
+.mir-doc-sig-lbl {
+    font-size: 0.62rem;
+    color: #64748b;
+    font-family: var(--lwc-fontFamily, 'Salesforce Sans', Arial, sans-serif);
+}
+
+.mir-doc-foot {
+    margin: 0;
+    font-size: 0.58rem;
+    line-height: 1.4;
+    color: #94a3b8;
+    font-family: var(--lwc-fontFamily, 'Salesforce Sans', Arial, sans-serif);
+}
+
+/* --- Invoice column (right) --- */
+.mir-inv-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.55rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.mir-inv-head-left {
+    display: flex;
+    gap: 0.45rem;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.mir-inv-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+}
+
+.mir-inv-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.mir-inv-sub {
+    font-size: 0.68rem;
+    color: #94a3b8;
+}
+
+.mir-inv-head-right {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+}
+
+.mir-ic {
+    margin-top: 0.12rem;
+    color: #64748b;
+}
+
+.mir-count {
+    font-size: 0.72rem;
+    color: #64748b;
+}
+
+.mir-linkish {
+    --slds-c-button-text-color: #0176d3;
+}
+
+.mir-err {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #b91c1c;
+}
+
+.mir-err_r {
+    padding: 0.35rem 0 0.5rem;
+}
+
+.mir-empty {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+.mir-empty_block {
+    padding: 0.25rem 0 0.25rem;
+}
+
+.mir-empty-title {
+    margin: 0 0 0.35rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.mir-empty-copy {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
+.mir-scroll {
+    display: flex;
+    gap: 0.65rem;
+    overflow-x: auto;
+    padding-top: 0.15rem;
+    scroll-snap-type: x proximity;
+}
+
+.mir-tile {
+    display: flex;
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    max-width: 180px;
+}
+
+.mir-line {
+    width: 3px;
+    border-radius: 999px;
+    margin-right: 0.45rem;
+    flex-shrink: 0;
+    background: #cbd5e1;
+}
+
+.mir-line_ok {
+    background: #94a3b8;
+}
+
+.mir-line_warn {
+    background: #dd7a01;
+}
+
+.mir-tile-inner {
+    min-width: 0;
+}
+
+.mir-tile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+}
+
+.mir-doc {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0.02em;
+}
+
+.mir-pill {
+    font-size: 0.58rem;
+    font-weight: 700;
+    padding: 0.08rem 0.35rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.mir-pill_ok {
+    background: rgba(46, 132, 74, 0.15);
+    color: #2e844a;
+}
+
+.mir-pill_open {
+    background: rgba(1, 118, 211, 0.12);
+    color: #0176d3;
+}
+
+.mir-pill_warn {
+    background: rgba(221, 122, 1, 0.15);
+    color: #b45309;
+}
+
+.mir-pill_soft {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.mir-amt {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 0.15rem;
+}
+
+.mir-meta {
+    font-size: 0.72rem;
+    color: #64748b;
+    margin-top: 0.2rem;
+}
+
+.mir-dot {
+    margin: 0 0.2rem;
+}
+
+.mir-sum {
+    margin: 0.35rem 0 0;
+    font-size: 0.72rem;
+    color: #475569;
+    line-height: 1.35;
+}

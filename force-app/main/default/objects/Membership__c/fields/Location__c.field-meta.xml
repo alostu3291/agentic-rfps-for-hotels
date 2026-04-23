@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Location__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Club or venue where this membership is primarily managed. Used to filter Command Center KPIs.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Assign every membership to a location for multi-site reporting.</inlineHelpText>
+    <label>Home Location</label>
+    <referenceTo>Location__c</referenceTo>
+    <relationshipLabel>Memberships</relationshipLabel>
+    <relationshipName>Memberships</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

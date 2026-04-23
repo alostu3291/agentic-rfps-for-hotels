@@ -1,0 +1,365 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="mcc-loading">
+            <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+        </div>
+    </template>
+    <template if:true={error}>
+        <div class="mcc-error">
+            <lightning-icon icon-name="utility:error" variant="error" size="large"></lightning-icon>
+            <p class="mcc-error-text">Unable to load membership intelligence layer.</p>
+        </div>
+    </template>
+
+    <template if:false={isLoading}>
+        <div class="command-center">
+
+            <div class="page-header">
+                <div class="header-left">
+                    <h1 class="page-title">Membership Command Center</h1>
+                    <p class="page-subtitle">Live signals across trials, visits, freezes, and retention</p>
+                </div>
+                <div class="header-right">
+                    <button type="button" class="header-action-btn header-action-btn_engine" onclick={handleOpenEngineModal}>
+                        <lightning-icon icon-name="utility:flow" size="xx-small" variant="inverse" class="header-btn-icon"></lightning-icon>
+                        Membership OS
+                    </button>
+                    <button type="button" class="header-action-btn header-action-btn_intake" onclick={handleOpenDataSourcesPanel} disabled={seedingOrPurging}>
+                        <lightning-icon icon-name="utility:connected_apps" size="xx-small" variant="inverse" class="header-btn-icon"></lightning-icon>
+                        Data sources
+                    </button>
+                    <button type="button" class="header-action-btn header-action-btn_agents" onclick={handleOpenAgentsPanel}>
+                        <lightning-icon icon-name="utility:magicwand" size="xx-small" variant="inverse" class="header-btn-icon"></lightning-icon>
+                        AI Agents
+                    </button>
+                    <button type="button" class="header-action-btn header-action-btn_pulse" onclick={handleSimulatePulse} disabled={pulsing}>
+                        <template if:true={pulsing}><lightning-spinner alternative-text="Pulse" size="small"></lightning-spinner></template>
+                        <template if:false={pulsing}>
+                            <lightning-icon icon-name="utility:metrics" size="xx-small" variant="inverse" class="header-btn-icon"></lightning-icon>
+                            Agent pulse
+                        </template>
+                    </button>
+                    <lightning-button
+                        label="All memberships"
+                        variant="neutral"
+                        icon-name="utility:list"
+                        onclick={handleNavigateToList}
+                        class="view-all-btn">
+                    </lightning-button>
+                    <lightning-button-menu
+                        alternative-text="Demo workspace tools"
+                        icon-name="utility:settings"
+                        variant="border-filled"
+                        menu-alignment="right"
+                        class="mcc-gear-menu"
+                        onselect={handleDemoToolsSelect}>
+                        <lightning-menu-item value="seed" label="Seed demo data"></lightning-menu-item>
+                        <lightning-menu-item value="clear" label="Clear demo data"></lightning-menu-item>
+                    </lightning-button-menu>
+                </div>
+            </div>
+
+            <section class="mcc-scope-wrap">
+                <div class="mcc-scope analytics-card">
+                    <lightning-icon icon-name="utility:location" size="small" class="mcc-scope-ic"></lightning-icon>
+                    <span class="mcc-scope-label">Location scope</span>
+                    <lightning-combobox
+                        name="locationFilter"
+                        variant="label-hidden"
+                        label="Filter by location"
+                        value={selectedLocationId}
+                        options={locationOptions}
+                        placeholder="All locations"
+                        onchange={handleLocationChange}
+                        class="mcc-scope-combo">
+                    </lightning-combobox>
+                    <template if:true={showLocationScopeChip}>
+                        <span class="mcc-scope-chip">{locationScopeLabel}</span>
+                    </template>
+                </div>
+            </section>
+
+            <div class="kpi-row">
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-icon_blue">
+                        <lightning-icon icon-name="standard:customers" size="small"></lightning-icon>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-value">{totalMembers}</span>
+                        <span class="kpi-label">Members</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-icon_orange">
+                        <lightning-icon icon-name="utility:chart" size="small" class="kpi-icon-utility kpi-icon-utility_orange"></lightning-icon>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-value">{activeMembers}</span>
+                        <span class="kpi-label">Active pipeline</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-icon_purple">
+                        <lightning-icon icon-name="utility:percent" size="small"></lightning-icon>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-value">{avgEngagement}</span>
+                        <span class="kpi-label">Avg engagement</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-icon_teal">
+                        <lightning-icon icon-name="utility:warning" size="small"></lightning-icon>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-value">{atRiskCount}</span>
+                        <span class="kpi-label">At risk</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-icon_green">
+                        <lightning-icon icon-name="utility:clock" size="small"></lightning-icon>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-value">{frozenCount}</span>
+                        <span class="kpi-label">Frozen</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-row">
+                <div class="analytics-card pipeline-card">
+                    <h2 class="card-title">Lifecycle pulse</h2>
+                    <div class="pipeline-bars">
+                        <template for:each={statusBreakdown} for:item="item">
+                            <div key={item.status} class="pipeline-item">
+                                <div class="pipeline-meta">
+                                    <span class="pipeline-dot" style={item.dotStyle}></span>
+                                    <span class="pipeline-status">{item.status}</span>
+                                    <span class="pipeline-count">{item.count}</span>
+                                </div>
+                                <div class="pipeline-track">
+                                    <div class="pipeline-bar" style={item.barStyle}></div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+                <div class="analytics-card clients-card">
+                    <h2 class="card-title">Participation sources</h2>
+                    <p class="mcc-blurb">Every visit is a <strong>Participation Event</strong> with a <strong>Participation Source</strong> (app, door scan, class booking, staff entry, APIs). Agents react to rollups — not to screenshots.</p>
+                    <ul class="mcc-list">
+                        <li>Rollups drive engagement score and risk movement.</li>
+                        <li>Freeze requests flow through Policy and Billing agent plus compliance logs.</li>
+                        <li>B2B employer promos land on membership via sponsor account and code.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="analytics-card table-card">
+                <div class="mcc-table-head">
+                    <h2 class="card-title">Membership roster</h2>
+                    <span class="mcc-rec-badge">{totalMembers} records</span>
+                </div>
+                <template if:true={hasMemberships}>
+                    <div class="table-responsive">
+                        <table class="rfp-table mcc-table">
+                            <thead>
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Location</th>
+                                    <th>Tier</th>
+                                    <th>Status</th>
+                                    <th>Engagement</th>
+                                    <th>30d visits</th>
+                                    <th>Risk</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={memberships} for:item="row">
+                                    <tr key={row.id} class="mcc-row" data-id={row.id} onclick={handleNavigateToMembership}>
+                                        <td>
+                                            <div class="mcc-member">
+                                                <span class="mcc-member-name">{row.memberName}</span>
+                                                <span class="mcc-member-sub">{row.name}</span>
+                                            </div>
+                                        </td>
+                                        <td>{row.locationName}</td>
+                                        <td>{row.tier}</td>
+                                        <td><span class={row.statusClass}>{row.status}</span></td>
+                                        <td>
+                                            <div class="mcc-prog">
+                                                <div class="mcc-prog-track">
+                                                    <div class="mcc-prog-fill" style={row.progressStyle}></div>
+                                                </div>
+                                                <span class="mcc-prog-pct">{row.engagementScore}%</span>
+                                            </div>
+                                        </td>
+                                        <td>{row.visits30} / {row.visitGoal}</td>
+                                        <td>{row.riskLevel}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+                <template if:false={hasMemberships}>
+                    <div class="empty-state mcc-empty">
+                        <lightning-icon icon-name="standard:customers" size="large"></lightning-icon>
+                        <p class="empty-title">No memberships yet</p>
+                        <p class="empty-subtitle">Seed demo data to light up the agentic timeline.</p>
+                    </div>
+                </template>
+            </div>
+
+            <template if:true={showDataSourcesPanel}>
+                <div class="panel-overlay" onclick={handleCloseDataSourcesPanel}></div>
+                <div class="slide-panel">
+                    <div class="slide-panel__header slide-panel__header_intake">
+                        <div class="slide-panel__title-section">
+                            <h2 class="slide-panel__title">Membership data sources</h2>
+                            <p class="slide-panel__subtitle">{activeDataSourceCount} connected channels</p>
+                        </div>
+                        <button type="button" class="slide-panel__close" onclick={handleCloseDataSourcesPanel}>
+                            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        </button>
+                    </div>
+                    <div class="slide-panel__body">
+                        <template for:each={dataSources} for:item="src">
+                            <div key={src.key} class="mini-card mcc-ds-card">
+                                <div class="mini-card__left">
+                                    <div class={src.iconBg}>
+                                        <lightning-icon icon-name={src.icon} size="small" class="mini-card__icon"></lightning-icon>
+                                    </div>
+                                </div>
+                                <div class="mini-card__body">
+                                    <div class="mini-card__top-row">
+                                        <span class="mini-card__name">{src.name}</span>
+                                        <span class={src.statusClass}>
+                                            <span class="status-dot"></span>
+                                            {src.status}
+                                        </span>
+                                    </div>
+                                    <p class="mini-card__desc">{src.description}</p>
+                                    <span class="mini-card__meta">{src.meta}</span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={showAgentsPanel}>
+                <div class="panel-overlay" onclick={handleCloseAgentsPanel}></div>
+                <div class="slide-panel">
+                    <div class="slide-panel__header slide-panel__header_agents">
+                        <div class="slide-panel__title-section">
+                            <h2 class="slide-panel__title">AI Agents</h2>
+                            <p class="slide-panel__subtitle">{activeAgentCount} of {totalAgentCount} agents online</p>
+                        </div>
+                        <button type="button" class="slide-panel__close" onclick={handleCloseAgentsPanel}>
+                            <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        </button>
+                    </div>
+                    <div class="slide-panel__body">
+                        <template for:each={agents} for:item="agent">
+                            <div key={agent.key} class="mini-card">
+                                <div class="mini-card__left">
+                                    <div class={agent.iconBg}>
+                                        <lightning-icon icon-name={agent.icon} size="small" class="mini-card__icon"></lightning-icon>
+                                    </div>
+                                    <template if:true={agent.pulse}>
+                                        <span class="pulse-ring"></span>
+                                    </template>
+                                </div>
+                                <div class="mini-card__body">
+                                    <div class="mini-card__top-row">
+                                        <span class="mini-card__name">{agent.name}</span>
+                                        <span class={agent.statusClass}>
+                                            <span class="status-dot"></span>
+                                            {agent.status}
+                                        </span>
+                                    </div>
+                                    <p class="mini-card__desc">{agent.description}</p>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={showEngineModal}>
+                <div class="engine-overlay" onclick={handleCloseEngineModal}></div>
+                <div class="engine-modal">
+                    <button type="button" class="engine-modal__close" onclick={handleCloseEngineModal}>
+                        <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                    </button>
+                    <h2 class="engine-modal__title">Membership OS</h2>
+                    <div class="engine-flow">
+                        <div class="engine-step engine-step_1">
+                            <div class="engine-step__icon">
+                                <lightning-icon icon-name="utility:download" size="small" class="engine-step__licon"></lightning-icon>
+                            </div>
+                            <span class="engine-step__label">Capture &amp;<br/>intake</span>
+                        </div>
+                        <div class="engine-arrow">
+                            <svg class="engine-arrow__svg" viewBox="0 0 80 24" preserveAspectRatio="none">
+                                <line x1="0" y1="12" x2="60" y2="12" class="engine-arrow__line"></line>
+                                <polygon points="58,6 72,12 58,18" class="engine-arrow__head"></polygon>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_1"></circle>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_2"></circle>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_3"></circle>
+                            </svg>
+                        </div>
+                        <div class="engine-step engine-step_2">
+                            <div class="engine-step__icon">
+                                <lightning-icon icon-name="utility:user" size="small" class="engine-step__licon"></lightning-icon>
+                            </div>
+                            <span class="engine-step__label">Unify<br/>identity</span>
+                        </div>
+                        <div class="engine-arrow">
+                            <svg class="engine-arrow__svg" viewBox="0 0 80 24" preserveAspectRatio="none">
+                                <line x1="0" y1="12" x2="60" y2="12" class="engine-arrow__line"></line>
+                                <polygon points="58,6 72,12 58,18" class="engine-arrow__head"></polygon>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_1"></circle>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_2"></circle>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_3"></circle>
+                            </svg>
+                        </div>
+                        <div class="engine-step engine-step_3">
+                            <div class="engine-step__icon">
+                                <lightning-icon icon-name="utility:trending" size="small" class="engine-step__licon"></lightning-icon>
+                            </div>
+                            <span class="engine-step__label">Participation<br/>signals</span>
+                        </div>
+                        <div class="engine-arrow">
+                            <svg class="engine-arrow__svg" viewBox="0 0 80 24" preserveAspectRatio="none">
+                                <line x1="0" y1="12" x2="60" y2="12" class="engine-arrow__line"></line>
+                                <polygon points="58,6 72,12 58,18" class="engine-arrow__head"></polygon>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_1"></circle>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_2"></circle>
+                                <circle cx="10" cy="12" r="3" class="engine-arrow__particle engine-arrow__particle_3"></circle>
+                            </svg>
+                        </div>
+                        <div class="engine-step engine-step_4">
+                            <div class="engine-step__icon">
+                                <lightning-icon icon-name="utility:send" size="small" class="engine-step__licon"></lightning-icon>
+                            </div>
+                            <span class="engine-step__label">Agents &amp;<br/>retention</span>
+                        </div>
+                    </div>
+                    <div class="engine-footer">
+                        <span class="engine-footer__label">Powered by:</span>
+                        <span class="engine-footer__tech">Participation Events</span>
+                        <span class="engine-footer__sep"></span>
+                        <span class="engine-footer__tech">Policy automation</span>
+                        <span class="engine-footer__sep"></span>
+                        <span class="engine-footer__tech">Background agents</span>
+                        <span class="engine-footer__sep"></span>
+                        <span class="engine-footer__tech">Member 360</span>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </template>
+</template>

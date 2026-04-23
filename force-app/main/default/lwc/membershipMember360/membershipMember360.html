@@ -1,0 +1,339 @@
+<template>
+    <template if:true={pending}>
+        <div class="m360-loading">
+            <lightning-spinner alternative-text="Loading member profile" size="medium"></lightning-spinner>
+        </div>
+    </template>
+
+    <template if:true={error}>
+        <div class="m360-error">
+            <lightning-icon icon-name="utility:error" variant="error" size="small"></lightning-icon>
+            <span>Unable to load member profile.</span>
+        </div>
+    </template>
+
+    <template if:true={payload}>
+        <article class="m360-root">
+            <div class="m360-topbar">
+                <div class={gearButtonClass}>
+                    <lightning-button-icon
+                        icon-name="utility:settings"
+                        variant="border-filled"
+                        alternative-text="Open demo simulations"
+                        title="Demo simulations — freeze approval &amp; collections"
+                        onclick={handleOpenSimPanel}
+                        class="m360-gear-btn"
+                    ></lightning-button-icon>
+                </div>
+            </div>
+
+            <template if:true={simPanelOpen}>
+                <div class="m360-sim-backdrop" onclick={handleCloseSimPanel}></div>
+                <div class="m360-sim-popout" role="dialog" aria-modal="true" aria-labelledby="m360-sim-panel-title">
+                    <div class="m360-sim-popout-inner">
+                        <header class="m360-sim-popout-head">
+                            <h2 id="m360-sim-panel-title" class="m360-sim-popout-title">Demo simulations</h2>
+                            <lightning-button-icon
+                                icon-name="utility:close"
+                                variant="border-filled"
+                                alternative-text="Close"
+                                title="Close"
+                                onclick={handleCloseSimPanel}
+                                class="m360-sim-close"
+                            ></lightning-button-icon>
+                        </header>
+                        <div class="m360-sim-popout-body">
+                            <section class="m360-sim-section m360-sim-section_pop">
+                                <h3 class="m360-sim-popsec-title">
+                                    <lightning-icon icon-name="utility:stage_collection" size="x-small" class="m360-sec-ic"></lightning-icon>
+                                    Freeze approval
+                                </h3>
+                                <p class="m360-section-sub m360-section-sub_compact">
+                                    Policy checks (tenure, allowance, status). Routes an approval <strong>Task</strong>: Location
+                                    <strong>Freeze Approver</strong>, then retention / Corporate paths, else record owner.
+                                </p>
+                                <template if:true={freezeDisabledHint}>
+                                    <p class="m360-sim-hint">{freezeDisabledHint}</p>
+                                </template>
+                                <div class="m360-sim-grid">
+                                    <lightning-input
+                                        type="number"
+                                        label="Freeze length (days)"
+                                        value={freezeDays}
+                                        min="14"
+                                        max="90"
+                                        step="1"
+                                        disabled={freezeSimDisabled}
+                                        onchange={handleFreezeDaysChange}
+                                        class="m360-sim-field"
+                                    ></lightning-input>
+                                    <lightning-textarea
+                                        label="Member reason (simulated)"
+                                        value={freezeReason}
+                                        max-length="2000"
+                                        disabled={freezeSimDisabled}
+                                        onchange={handleFreezeReasonChange}
+                                        placeholder="e.g. Medical travel, seasonal relocation…"
+                                        class="m360-sim-field m360-sim-reason"
+                                    ></lightning-textarea>
+                                </div>
+                                <div class="m360-sim-actions">
+                                    <lightning-button
+                                        variant="brand"
+                                        label="Simulate freeze approval request"
+                                        title="Creates agent logs and assigns an approval task when policy allows"
+                                        onclick={handleSimulateFreeze}
+                                        disabled={freezeSimDisabled}
+                                        loading={freezeBusy}
+                                    ></lightning-button>
+                                </div>
+                            </section>
+
+                            <section class="m360-sim-section m360-sim-section_pop">
+                                <h3 class="m360-sim-popsec-title">
+                                    <lightning-icon icon-name="utility:money" size="x-small" class="m360-sec-ic"></lightning-icon>
+                                    Delinquent dues &amp; collections
+                                </h3>
+                                <p class="m360-section-sub m360-section-sub_compact">
+                                    Simulates failed dues: <strong>Collections</strong> logs, status <strong>On Hold</strong>,
+                                    <strong>Dues Current</strong> false, simulated payment email — access revoked until paid.
+                                </p>
+                                <template if:true={collectionsDisabledHint}>
+                                    <p class="m360-sim-hint">{collectionsDisabledHint}</p>
+                                </template>
+                                <div class="m360-sim-actions">
+                                    <lightning-button
+                                        variant="destructive"
+                                        label="Simulate overdue dues &amp; access revocation"
+                                        title="Sets On Hold status, logs Collections + Policy agents, simulates collections email"
+                                        onclick={handleSimulateDelinquent}
+                                        disabled={collectionsSimDisabled}
+                                        loading={collectionsBusy}
+                                    ></lightning-button>
+                                </div>
+                            </section>
+
+                            <section class="m360-sim-section m360-sim-section_pop m360-sim-section_reset">
+                                <h3 class="m360-sim-popsec-title">
+                                    <lightning-icon icon-name="utility:refresh" size="x-small" class="m360-sec-ic"></lightning-icon>
+                                    Reset
+                                </h3>
+                                <p class="m360-section-sub m360-section-sub_compact">
+                                    Undo demo changes on <strong>this membership</strong>: set status to <strong>Active</strong>, dues current,
+                                    clear freeze dates and freeze-use counter, delete <strong>simulated</strong> agent log rows, and remove
+                                    freeze-approval tasks when allowed.
+                                </p>
+                                <div class="m360-sim-actions">
+                                    <lightning-button
+                                        variant="neutral"
+                                        label="Reset all simulations"
+                                        title="Confirm, then restore defaults and clear simulated logs"
+                                        onclick={handleResetSimulations}
+                                        disabled={resetSimDisabled}
+                                        loading={resetBusy}
+                                    ></lightning-button>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={showAccessHoldBanner}>
+                <div class="m360-collections-banner" role="alert">
+                    <lightning-icon
+                        icon-name="utility:warning"
+                        variant="warning"
+                        size="small"
+                        class="m360-cb-icon"
+                    ></lightning-icon>
+                    <div class="m360-cb-copy">
+                        <p class="m360-cb-title">Access on hold — dues not current</p>
+                        <p class="m360-cb-body">
+                            Physical and digital club access is revoked until payment is received. Check-in, door readers, and app unlock are blocked per access policy.
+                            Collections has sent (or queued) payment instructions to the member’s email on file.
+                        </p>
+                        <template if:true={profile.lastCollectionsEmailLabel}>
+                            <p class="m360-cb-meta">
+                                Last simulated collections notice:
+                                <strong>{profile.lastCollectionsEmailLabel}</strong>
+                            </p>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <header class="m360-hero">
+                <div class="m360-hero-main">
+                    <div class="m360-avatar-wrap">
+                        <template if:true={hasMemberPhoto}>
+                            <img class="m360-photo" src={profile.photoUrl} alt={profile.contactName} />
+                        </template>
+                        <template if:false={hasMemberPhoto}>
+                            <div class="m360-photo-fallback" aria-hidden="true">{initials}</div>
+                        </template>
+                    </div>
+                    <div class="m360-hero-text">
+                        <p class="m360-kicker">Member</p>
+                        <h1 class="m360-name">{profile.contactName}</h1>
+                        <p class="m360-meta-line">
+                            <template if:true={profile.email}>
+                                <span class="m360-meta-item">{profile.email}</span>
+                            </template>
+                            <template if:true={profile.phone}>
+                                <span class="m360-meta-item">{profile.phone}</span>
+                            </template>
+                            <template if:true={profile.mailingCity}>
+                                <span class="m360-meta-item">{profile.mailingCity}</span>
+                            </template>
+                        </p>
+                        <div class="m360-badges">
+                            <span class="m360-badge m360-badge_tier">{profile.tier}</span>
+                            <span class="m360-badge m360-badge_status">{profile.statusLabel}</span>
+                            <template if:true={profile.riskLevel}>
+                                <span class="m360-badge m360-badge_risk">Risk: {profile.riskLevel}</span>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+                <div class="m360-hero-side">
+                    <div class="m360-side-card">
+                        <p class="m360-side-label">Membership</p>
+                        <p class="m360-side-val">{profile.membershipNumber}</p>
+                        <p class="m360-side-sub">Home club · {profile.locationName}</p>
+                        <template if:true={profile.currentMonthlyRateLabel}>
+                            <p class="m360-side-rate">
+                                Current rate · <strong>{profile.currentMonthlyRateLabel}</strong>
+                            </p>
+                        </template>
+                    </div>
+                    <div class="m360-side-card">
+                        <p class="m360-side-label">Member since</p>
+                        <p class="m360-side-val">{profile.memberSinceLabel}</p>
+                        <template if:true={profile.promoCode}>
+                            <p class="m360-side-sub">Promo {profile.promoCode}</p>
+                        </template>
+                    </div>
+                    <div class="m360-side-card m360-engage-card">
+                        <p class="m360-side-label">Engagement</p>
+                        <div class="m360-engage-row">
+                            <div class="m360-engage-track">
+                                <div class="m360-engage-fill" style={engagementStyle}></div>
+                            </div>
+                            <span class="m360-engage-pct">{profile.engagementScore}%</span>
+                        </div>
+                        <p class="m360-side-sub">Visits (30d) · {profile.visits30} / {profile.visitGoal}</p>
+                    </div>
+                </div>
+            </header>
+
+            <section class="m360-stats">
+                <div class="m360-stat">
+                    <span class="m360-stat-val">{stats.activityCount30d}</span>
+                    <span class="m360-stat-lbl">Check-ins &amp; activities (30d)</span>
+                </div>
+                <div class="m360-stat">
+                    <span class="m360-stat-val">{stats.totalParticipationEvents}</span>
+                    <span class="m360-stat-lbl">Total logged events</span>
+                </div>
+                <div class="m360-stat">
+                    <span class="m360-stat-val m360-stat-val_txt">{stats.lastActivityLabel}</span>
+                    <span class="m360-stat-lbl">Last activity</span>
+                </div>
+            </section>
+
+            <template if:true={hasSignals}>
+                <section class="m360-section">
+                    <h2 class="m360-section-title">
+                        <lightning-icon icon-name="utility:einstein" size="small" class="m360-sec-ic"></lightning-icon>
+                        Agent signals &amp; flags
+                    </h2>
+                    <p class="m360-section-sub">Recent automated actions on this membership — orchestration layer across intake, engagement, policy, and retention.</p>
+                    <div class="m360-flag-grid">
+                        <template for:each={agentSignals} for:item="sig">
+                            <div key={sig.id} class="m360-flag-card">
+                                <div class="m360-flag-top">
+                                    <span class="m360-flag-role">{sig.role}</span>
+                                    <span class={sig.severityPillClass}>{sig.severity}</span>
+                                </div>
+                                <p class="m360-flag-sum">{sig.summary}</p>
+                                <div class="m360-flag-foot">
+                                    <span class="m360-flag-time">{sig.whenLabel}</span>
+                                    <template if:true={sig.simulated}>
+                                        <span class="m360-flag-sim">Simulated run</span>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </section>
+            </template>
+
+            <section class="m360-section">
+                <h2 class="m360-section-title">
+                    <lightning-icon icon-name="utility:event" size="small" class="m360-sec-ic"></lightning-icon>
+                    Participation &amp; activities
+                </h2>
+                <p class="m360-section-sub">Check-ins, classes, training, golf, stays, and partner-tracked sessions — powered by Participation Events.</p>
+
+                <template if:true={hasActivities}>
+                    <div class="m360-act-table-wrap">
+                        <table class="m360-act-table">
+                            <thead>
+                                <tr>
+                                    <th>When</th>
+                                    <th>Category</th>
+                                    <th>Channel</th>
+                                    <th>Detail</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={activities} for:item="act">
+                                    <tr key={act.id}>
+                                        <td class="m360-act-when">{act.whenLabel}</td>
+                                        <td>
+                                            <span class="m360-cat">
+                                                <lightning-icon icon-name={act.iconName} size="xx-small" class="m360-cat-ic"></lightning-icon>
+                                                {act.categoryLabel}
+                                            </span>
+                                        </td>
+                                        <td>{act.sourceLabel}</td>
+                                        <td class="m360-act-detail">{act.detail}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+                <template if:false={hasActivities}>
+                    <p class="m360-empty">No participation events yet — visits and sessions will appear here.</p>
+                </template>
+            </section>
+
+            <template if:true={hasLogs}>
+                <section class="m360-section">
+                    <h2 class="m360-section-title">
+                        <lightning-icon icon-name="utility:list" size="small" class="m360-sec-ic"></lightning-icon>
+                        Full agent activity log
+                    </h2>
+                    <div class="m360-log-list">
+                        <template for:each={agentLogs} for:item="log">
+                            <div key={log.Id} class="m360-log-row">
+                                <div class="m360-log-head">
+                                    <span class="m360-log-role">{log.Agent_Role__c}</span>
+                                    <span class={log.logSevClass}>{log.Severity__c}</span>
+                                    <span class="m360-log-time">{log.timeFormatted}</span>
+                                </div>
+                                <p class="m360-log-action">{log.Action_Type__c}</p>
+                                <p class="m360-log-sum">{log.Summary__c}</p>
+                                <template if:true={log.showSim}>
+                                    <span class="m360-log-sim">Simulated</span>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </section>
+            </template>
+        </article>
+    </template>
+</template>
