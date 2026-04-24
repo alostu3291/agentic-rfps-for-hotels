@@ -4,9 +4,13 @@ import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { refreshApex } from '@salesforce/apex';
 import getDashboardData from '@salesforce/apex/MembershipCommandCenterController.getDashboardData';
 import getLocationFilterOptions from '@salesforce/apex/MembershipCommandCenterController.getLocationFilterOptions';
+import getPendingFreezeTasksForWorkspace from '@salesforce/apex/MembershipAutomationService.getPendingFreezeTasksForWorkspace';
+import approveFreezeFromTask from '@salesforce/apex/MembershipAutomationService.approveFreezeFromTask';
+import rejectFreezeFromTask from '@salesforce/apex/MembershipAutomationService.rejectFreezeFromTask';
 import seedDemoWorkspace from '@salesforce/apex/MembershipDemoService.seedDemoWorkspace';
 import purgeDemoWorkspace from '@salesforce/apex/MembershipDemoService.purgeDemoWorkspace';
 import simulateAgentPulse from '@salesforce/apex/MembershipDemoService.simulateAgentPulse';
+import getCollectionsWorkspaceRows from '@salesforce/apex/MembershipCollectionsController.getCollectionsWorkspaceRows';
 
 export default class MembershipCommandCenter extends NavigationMixin(LightningElement) {
     dashData;
@@ -17,11 +21,23 @@ export default class MembershipCommandCenter extends NavigationMixin(LightningEl
     showEngineModal = false;
     wiredDashResult;
     wiredLocationFilterResult;
+    wiredFreezeQueueResult;
+    wiredCollWsResult;
+    freezeTaskBusyId;
     seeding = false;
     purging = false;
     pulsing = false;
     selectedLocationId = '';
     locationOptions = [];
+
+    /** Client-side roster filters (Membership roster table only) */
+    rosterSearch = '';
+    rosterFilterLocation = '';
+    rosterFilterTier = '';
+    rosterFilterStatus = '';
+    rosterFilterRisk = '';
+
+    rosterFilterPopoverOpen = false;
 
     @wire(getLocationFilterOptions)
     wiredLocationOptions(result) {
@@ -29,6 +45,16 @@ export default class MembershipCommandCenter extends NavigationMixin(LightningEl
         if (result.data) {
             this.locationOptions = result.data;
         }
+    }
+
+    @wire(getPendingFreezeTasksForWorkspace, { locationIdFilter: '$selectedLocationId' })
+    wiredFreezeQueue(result) {
+        this.wiredFreezeQueueResult = result;
+    }
+
+    @wire(getCollectionsWorkspaceRows, { locationIdFilter: '$selectedLocationId' })
+    wiredCollWs(result) {
+        this.wiredCollWsResult = result;
     }
 
     @wire(getDashboardData, { locationIdFilter: '$selectedLocationId' })
@@ -47,6 +73,7 @@ export default class MembershipCommandCenter extends NavigationMixin(LightningEl
     handleLocationChange(event) {
         this.selectedLocationId = event.detail.value || '';
         this.isLoading = true;
+        this.clearRosterFilters();
     }
 
     get locationScopeLabel() {
@@ -89,6 +116,207 @@ export default class MembershipCommandCenter extends NavigationMixin(LightningEl
 
     get memberships() { return this.dashData?.memberships || []; }
     get hasMemberships() { return this.memberships.length > 0; }
+
+    get filteredMemberships() {
+        let rows = [...this.memberships];
+        const q = (this.rosterSearch || '').trim().toLowerCase();
+        if (q) {
+            rows = rows.filter(
+                (r) =>
+                    (r.memberName || '').toLowerCase().includes(q) ||
+                    (r.name || '').toLowerCase().includes(q)
+            );
+        }
+        if (this.rosterFilterLocation) {
+            rows = rows.filter((r) => r.locationName === this.rosterFilterLocation);
+        }
+        if (this.rosterFilterTier) {
+            rows = rows.filter((r) => r.tier === this.rosterFilterTier);
+        }
+        if (this.rosterFilterStatus) {
+            rows = rows.filter((r) => r.status === this.rosterFilterStatus);
+        }
+        if (this.rosterFilterRisk) {
+            if (this.rosterFilterRisk === '__NONE__') {
+                rows = rows.filter((r) => !r.riskLevel);
+            } else {
+                rows = rows.filter((r) => r.riskLevel === this.rosterFilterRisk);
+            }
+        }
+        return rows;
+    }
+
+    get hasFilteredMemberships() {
+        return this.filteredMemberships.length > 0;
+    }
+
+    get hasActiveRosterFilters() {
+        return !!(
+            (this.rosterSearch && this.rosterSearch.trim()) ||
+            this.rosterFilterLocation ||
+            this.rosterFilterTier ||
+            this.rosterFilterStatus ||
+            this.rosterFilterRisk
+        );
+    }
+
+    get rosterMatchBadge() {
+        const total = this.memberships.length;
+        const n = this.filteredMemberships.length;
+        if (!this.hasActiveRosterFilters) {
+            return `${total} records`;
+        }
+        return `${n} of ${total} match`;
+    }
+
+    _distinctSorted(values) {
+        return [...new Set(values.filter((v) => v != null && String(v).trim() !== ''))]
+            .map((v) => String(v))
+            .sort((a, b) => a.localeCompare(b));
+    }
+
+    get rosterLocationFilterOptions() {
+        const locs = this._distinctSorted(this.memberships.map((r) => r.locationName));
+        const opts = [{ label: 'All locations', value: '' }];
+        locs.forEach((loc) => opts.push({ label: loc, value: loc }));
+        return opts;
+    }
+
+    get rosterTierFilterOptions() {
+        const tiers = this._distinctSorted(this.memberships.map((r) => r.tier));
+        const opts = [{ label: 'All tiers', value: '' }];
+        tiers.forEach((t) => opts.push({ label: t, value: t }));
+        return opts;
+    }
+
+    get rosterStatusFilterOptions() {
+        const sts = this._distinctSorted(this.memberships.map((r) => r.status));
+        const opts = [{ label: 'All statuses', value: '' }];
+        sts.forEach((s) => opts.push({ label: s, value: s }));
+        return opts;
+    }
+
+    get rosterRiskFilterOptions() {
+        const opts = [{ label: 'All risk levels', value: '' }];
+        const hasBlankRisk = this.memberships.some((r) => r.riskLevel == null || r.riskLevel === '');
+        if (hasBlankRisk) {
+            opts.push({ label: '— (not set)', value: '__NONE__' });
+        }
+        const riskValues = this._distinctSorted(this.memberships.map((r) => r.riskLevel).filter(Boolean));
+        riskValues.forEach((risk) => opts.push({ label: risk, value: risk }));
+        return opts;
+    }
+
+    handleRosterSearchInput(event) {
+        this.rosterSearch = event.target.value || '';
+    }
+
+    handleRosterFilterLocation(event) {
+        this.rosterFilterLocation = event.detail.value || '';
+    }
+
+    handleRosterFilterTier(event) {
+        this.rosterFilterTier = event.detail.value || '';
+    }
+
+    handleRosterFilterStatus(event) {
+        this.rosterFilterStatus = event.detail.value || '';
+    }
+
+    handleRosterFilterRisk(event) {
+        this.rosterFilterRisk = event.detail.value || '';
+    }
+
+    clearRosterFilters() {
+        this.rosterSearch = '';
+        this.rosterFilterLocation = '';
+        this.rosterFilterTier = '';
+        this.rosterFilterStatus = '';
+        this.rosterFilterRisk = '';
+        this.rosterFilterPopoverOpen = false;
+    }
+
+    handleClearRosterFilters() {
+        this.clearRosterFilters();
+    }
+
+    handleToggleRosterFilterPopover(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        this.rosterFilterPopoverOpen = !this.rosterFilterPopoverOpen;
+    }
+
+    handleCloseRosterFilterPopover() {
+        this.rosterFilterPopoverOpen = false;
+    }
+
+    get rosterFilterTriggerClass() {
+        return (
+            'mcc-roster-filter-trigger' +
+            (this.rosterFilterPopoverOpen
+                ? ' mcc-roster-filter-trigger_open'
+                : '') +
+            (this.hasColumnFiltersActive ? ' mcc-roster-filter-trigger_active' : '')
+        );
+    }
+
+    get rosterFilterAriaExpanded() {
+        return String(this.rosterFilterPopoverOpen === true);
+    }
+
+    get hasColumnFiltersActive() {
+        return !!(
+            this.rosterFilterLocation ||
+            this.rosterFilterTier ||
+            this.rosterFilterStatus ||
+            this.rosterFilterRisk
+        );
+    }
+
+    handleRosterPopoverInnerClick(event) {
+        event.stopPropagation();
+    }
+
+    get pendingFreezeTasks() {
+        return this.wiredFreezeQueueResult?.data || [];
+    }
+
+    get hasPendingFreezeTasks() {
+        return this.pendingFreezeTasks.length > 0;
+    }
+
+    get freezeQueueCount() {
+        return this.pendingFreezeTasks.length;
+    }
+
+    get freezeQueueRows() {
+        const busyId = this.freezeTaskBusyId;
+        return this.pendingFreezeTasks.map((row) => ({
+            ...row,
+            daysLabel: row.freezeDays != null ? `${row.freezeDays} days` : '—',
+            dueLabel: row.activityDate
+                ? new Date(row.activityDate + 'T12:00:00').toLocaleDateString(undefined, {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric'
+                  })
+                : '—',
+            actionBusy: busyId === row.taskId,
+            membershipLabel: row.membershipNumber || ''
+        }));
+    }
+
+    get collectionsWorkspaceRows() {
+        const raw = this.wiredCollWsResult?.data || [];
+        return raw.map((r) => ({
+            ...r,
+            openTasksLabel: r.openTaskCount != null ? r.openTaskCount : 0
+        }));
+    }
+
+    get hasCollectionsWorkspaceRows() {
+        return this.collectionsWorkspaceRows.length > 0;
+    }
 
     get agents() {
         return [
@@ -209,6 +437,12 @@ export default class MembershipCommandCenter extends NavigationMixin(LightningEl
             if (this.wiredLocationFilterResult) {
                 await refreshApex(this.wiredLocationFilterResult);
             }
+            if (this.wiredFreezeQueueResult) {
+                await refreshApex(this.wiredFreezeQueueResult);
+            }
+            if (this.wiredCollWsResult) {
+                await refreshApex(this.wiredCollWsResult);
+            }
         } catch (e) {
             this.dispatchEvent(new ShowToastEvent({
                 title: 'Clear failed',
@@ -236,6 +470,12 @@ export default class MembershipCommandCenter extends NavigationMixin(LightningEl
             if (this.wiredLocationFilterResult) {
                 await refreshApex(this.wiredLocationFilterResult);
             }
+            if (this.wiredFreezeQueueResult) {
+                await refreshApex(this.wiredFreezeQueueResult);
+            }
+            if (this.wiredCollWsResult) {
+                await refreshApex(this.wiredCollWsResult);
+            }
         } catch (e) {
             this.dispatchEvent(new ShowToastEvent({
                 title: 'Seed failed',
@@ -257,6 +497,12 @@ export default class MembershipCommandCenter extends NavigationMixin(LightningEl
                 variant: 'success'
             }));
             await refreshApex(this.wiredDashResult);
+            if (this.wiredFreezeQueueResult) {
+                await refreshApex(this.wiredFreezeQueueResult);
+            }
+            if (this.wiredCollWsResult) {
+                await refreshApex(this.wiredCollWsResult);
+            }
         } catch (e) {
             this.dispatchEvent(new ShowToastEvent({
                 title: 'Pulse failed',
@@ -266,5 +512,95 @@ export default class MembershipCommandCenter extends NavigationMixin(LightningEl
         } finally {
             this.pulsing = false;
         }
+    }
+
+    async handleApproveFreezeQueue(event) {
+        event.stopPropagation();
+        const taskId = event.currentTarget.dataset.taskId;
+        if (!taskId) return;
+        this.freezeTaskBusyId = taskId;
+        try {
+            await approveFreezeFromTask({ taskId });
+            await refreshApex(this.wiredDashResult);
+            if (this.wiredFreezeQueueResult) {
+                await refreshApex(this.wiredFreezeQueueResult);
+            }
+            if (this.wiredCollWsResult) {
+                await refreshApex(this.wiredCollWsResult);
+            }
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Freeze approved',
+                    message: 'Membership frozen. KPIs and roster refresh below.',
+                    variant: 'success'
+                })
+            );
+        } catch (e) {
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Approval failed',
+                    message: e.body?.message || e.message,
+                    variant: 'error'
+                })
+            );
+        } finally {
+            this.freezeTaskBusyId = undefined;
+        }
+    }
+
+    async handleRejectFreezeQueue(event) {
+        event.stopPropagation();
+        const taskId = event.currentTarget.dataset.taskId;
+        if (!taskId) return;
+        const ok = window.confirm('Decline this freeze request? The task will close without freezing.');
+        if (!ok) return;
+        this.freezeTaskBusyId = taskId;
+        try {
+            await rejectFreezeFromTask({ taskId });
+            await refreshApex(this.wiredDashResult);
+            if (this.wiredFreezeQueueResult) {
+                await refreshApex(this.wiredFreezeQueueResult);
+            }
+            if (this.wiredCollWsResult) {
+                await refreshApex(this.wiredCollWsResult);
+            }
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Request declined',
+                    message: 'Task closed.',
+                    variant: 'neutral'
+                })
+            );
+        } catch (e) {
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Decline failed',
+                    message: e.body?.message || e.message,
+                    variant: 'error'
+                })
+            );
+        } finally {
+            this.freezeTaskBusyId = undefined;
+        }
+    }
+
+    handleNavigateToMembershipFromTask(event) {
+        event.stopPropagation();
+        const id = event.currentTarget.dataset.id;
+        if (!id) return;
+        this[NavigationMixin.Navigate]({
+            type: 'standard__recordPage',
+            attributes: { recordId: id, actionName: 'view' }
+        });
+    }
+
+    handleNavigateCollWs(event) {
+        event.stopPropagation();
+        const id = event.currentTarget.dataset.id;
+        if (!id) return;
+        this[NavigationMixin.Navigate]({
+            type: 'standard__recordPage',
+            attributes: { recordId: id, actionName: 'view' }
+        });
     }
 }

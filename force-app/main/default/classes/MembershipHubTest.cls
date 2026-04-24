@@ -89,6 +89,46 @@ private class MembershipHubTest {
     }
 
     @IsTest
+    static void approve_freeze_task_activates_membership_and_closes_task() {
+        Contact c = new Contact(LastName = 'ApprFreeze');
+        insert c;
+
+        Membership__c m = new Membership__c(
+            Contact__c = c.Id,
+            Tier__c = 'Access',
+            Status__c = 'Active',
+            Start_Date__c = Date.today().addDays(-90),
+            Max_Freezes_Per_Year__c = 2,
+            Freezes_Used_Rolling_Year__c = 0,
+            OwnerId = UserInfo.getUserId()
+        );
+        insert m;
+
+        Map<String, Object> sim = MembershipAutomationService.simulateFreezeApprovalRequest(m.Id, 28, 'Travel');
+        System.assertEquals(true, sim.get('taskCreated'));
+        Id tid = (Id) sim.get('taskId');
+        System.assertNotEquals(null, tid);
+
+        Test.startTest();
+        Map<String, Object> app = MembershipAutomationService.approveFreezeFromTask(tid);
+        Test.stopTest();
+
+        System.assertEquals(true, app.get('success'));
+
+        Membership__c afterM = [
+            SELECT Status__c, Freeze_Start_Date__c, Freeze_End_Date__c
+            FROM Membership__c
+            WHERE Id = :m.Id
+        ];
+        System.assertEquals('Frozen', afterM.Status__c);
+        System.assertNotEquals(null, afterM.Freeze_Start_Date__c);
+        System.assertNotEquals(null, afterM.Freeze_End_Date__c);
+
+        Task tAfter = [SELECT Status, IsClosed FROM Task WHERE Id = :tid];
+        System.assertEquals(true, tAfter.IsClosed);
+    }
+
+    @IsTest
     static void simulate_delinquent_dues_sets_on_hold_and_logs() {
         Contact c = new Contact(LastName = 'PastDue', Email = 'past.due@test.example.org');
         insert c;

@@ -24,6 +24,8 @@
         <members>MembershipAdminControllerTest</members>
         <members>MembershipInvoiceController</members>
         <members>MembershipInvoiceControllerTest</members>
+        <members>MembershipCollectionsController</members>
+        <members>MembershipCollectionsControllerTest</members>
         <name>ApexClass</name>
     </types>
     <types>
@@ -58,6 +60,7 @@
         <members>Membership__c.Current_Monthly_Rate__c</members>
         <members>Membership__c.Billing_Agreement__c</members>
         <members>Membership__c.Contract_Language__c</members>
+        <members>Membership__c.Collections_Exposure_Amount__c</members>
         <members>Contact.Demo_Photo_URL__c</members>
         <name>CustomField</name>
     </types>

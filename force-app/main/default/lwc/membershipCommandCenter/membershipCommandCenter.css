@@ -1442,3 +1442,419 @@
 .mcc-gear-menu {
     margin-left: 0.25rem;
 }
+
+/* Pending freeze task queue (Command Center) */
+.freeze-queue-card {
+    margin-bottom: 1.5rem;
+    border: 1px solid #b6e0c6;
+    background: linear-gradient(180deg, #f4fbf6 0%, #ffffff 100%);
+}
+
+.freeze-queue-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+}
+
+.freeze-queue-head .freeze-queue-badge {
+    flex-shrink: 0;
+}
+
+.freeze-queue-sub {
+    margin: 0.35rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--cc-text-secondary);
+    max-width: 52rem;
+    line-height: 1.45;
+}
+
+.freeze-queue-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-top: 0.25rem;
+}
+
+.freeze-queue-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--cc-radius);
+    border: 1px solid var(--cc-border);
+    background: var(--cc-card);
+    box-shadow: var(--cc-shadow);
+}
+
+.freeze-queue-row-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.freeze-queue-member-link {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.6rem;
+    padding: 0;
+    margin: 0 0 0.25rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cc-green);
+    text-align: left;
+    font-family: inherit;
+}
+
+.freeze-queue-member-link:hover {
+    text-decoration: underline;
+}
+
+.freeze-queue-mnum {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--cc-text-secondary);
+}
+
+.freeze-queue-subj {
+    margin: 0 0 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cc-text);
+}
+
+.freeze-queue-meta {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    font-size: 0.78rem;
+    color: var(--cc-text-secondary);
+}
+
+.freeze-queue-snippet {
+    margin: 0.5rem 0 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #4b5563;
+}
+
+.freeze-queue-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* Roster: compact card title + table toolbar (search right, filter icon) */
+.mcc-table-head_roster-compact {
+    margin-bottom: 0.25rem;
+}
+
+.mcc-roster-table-shell {
+    margin-top: 0.35rem;
+}
+
+.mcc-roster-table-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+    margin-bottom: 0.65rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--cc-border);
+}
+
+.mcc-roster-rec-pill {
+    flex-shrink: 0;
+}
+
+.mcc-roster-controls-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+.mcc-roster-search-inline {
+    width: min(22rem, 92vw);
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--cc-border);
+    font-size: 0.875rem;
+    font-family: inherit;
+    color: var(--cc-text);
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.mcc-roster-search-inline:focus {
+    outline: 2px solid rgba(1, 118, 211, 0.35);
+    outline-offset: 1px;
+    border-color: var(--cc-blue);
+}
+
+.mcc-roster-filter-anchor {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.mcc-roster-filter-trigger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border-radius: 8px;
+    border: 1px solid var(--cc-border);
+    background: #ffffff;
+    cursor: pointer;
+    color: var(--cc-text-secondary);
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease;
+}
+
+.mcc-roster-filter-trigger:hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+}
+
+.mcc-roster-filter-trigger_open {
+    border-color: var(--cc-blue);
+    box-shadow: 0 0 0 2px rgba(1, 118, 211, 0.2);
+}
+
+.mcc-roster-filter-trigger_active:not(.mcc-roster-filter-trigger_open) {
+    border-color: #94a3b8;
+    background: #f1f5f9;
+}
+
+.mcc-roster-filter-ic {
+    pointer-events: none;
+}
+
+.mcc-roster-filter-dot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cc-blue);
+    border: 1px solid #ffffff;
+}
+
+.mcc-roster-filter-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(22rem, calc(100vw - 2rem));
+    z-index: 30;
+    padding: 0.65rem 0.85rem 0.85rem;
+    border-radius: var(--cc-radius);
+    border: 1px solid var(--cc-border);
+    background: var(--cc-card);
+    box-shadow: var(--cc-shadow-hover);
+}
+
+.mcc-roster-filter-popover-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.mcc-roster-filter-popover-title {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--cc-text);
+}
+
+.mcc-roster-filter-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    color: var(--cc-text-secondary);
+}
+
+.mcc-roster-filter-close:hover {
+    background: #f3f4f6;
+}
+
+.mcc-roster-filter-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.mcc-roster-filter-fields lightning-combobox {
+    --slds-c-input-radius-border: 8px;
+}
+
+.mcc-roster-filter-popover-foot {
+    margin-top: 0.65rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--cc-border);
+}
+
+.mcc-roster-table-wrap {
+    margin-top: 0;
+}
+
+.mcc-roster-empty-filter {
+    text-align: center;
+    padding: 2rem 1rem 1.5rem;
+    border-radius: var(--cc-radius);
+    border: 1px dashed var(--cc-border);
+    background: #fafafa;
+}
+
+.mcc-roster-empty-ic {
+    margin-bottom: 0.35rem;
+    color: var(--cc-text-secondary);
+}
+
+.mcc-roster-empty-title {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cc-text);
+}
+
+.mcc-roster-empty-sub {
+    margin: 0 0 1rem;
+    font-size: 0.8125rem;
+    color: var(--cc-text-secondary);
+    max-width: 26rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Collections workspace (Command Center) */
+.coll-workspace-card {
+    margin-bottom: 1.25rem;
+    border-left: 4px solid #ea580c;
+}
+
+.coll-ws-head {
+    margin-bottom: 0.5rem;
+}
+
+.coll-ws-sub {
+    margin: 0.35rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--cc-text-secondary);
+}
+
+.coll-ws-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.coll-ws-row {
+    padding: 0.85rem 1rem;
+    border-radius: var(--cc-radius);
+    border: 1px solid var(--cc-border);
+    background: #fafafa;
+}
+
+.coll-ws-member-link {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.65rem;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0176d3;
+    text-align: left;
+}
+
+.coll-ws-member-link:hover {
+    text-decoration: underline;
+}
+
+.coll-ws-mnum {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--cc-text-secondary);
+}
+
+.coll-ws-loc {
+    margin: 0.25rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--cc-text-secondary);
+}
+
+.coll-ws-meta {
+    margin: 0.45rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.coll-ws-pill {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.coll-ws-pill_st {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.coll-ws-pill_rk {
+    background: #fce7f3;
+    color: #9d174d;
+}
+
+.coll-ws-pill_exp {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.coll-ws-pill_tasks {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.coll-ws-hint {
+    margin: 0.5rem 0 0;
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+.coll-ws-empty {
+    margin: 0;
+    padding: 1rem 0.25rem;
+    font-size: 0.875rem;
+    color: var(--cc-text-secondary);
+}

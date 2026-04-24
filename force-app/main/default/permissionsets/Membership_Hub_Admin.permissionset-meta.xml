@@ -161,4 +161,9 @@
         <field>Membership__c.Contract_Language__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Membership__c.Collections_Exposure_Amount__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
 </PermissionSet>

@@ -113,6 +113,30 @@
                                 </div>
                             </section>
 
+                            <section class="m360-sim-section m360-sim-section_pop">
+                                <h3 class="m360-sim-popsec-title">
+                                    <lightning-icon icon-name="utility:task" size="x-small" class="m360-sec-ic"></lightning-icon>
+                                    Collections queue (demo)
+                                </h3>
+                                <p class="m360-section-sub m360-section-sub_compact">
+                                    Seeds <strong>MEM-COLL</strong> open Tasks (verify billing, retention outreach) and aligns
+                                    <strong>collections exposure</strong> on the membership for workspace views.
+                                </p>
+                                <template if:true={collQueueSimHint}>
+                                    <p class="m360-sim-hint">{collQueueSimHint}</p>
+                                </template>
+                                <div class="m360-sim-actions">
+                                    <lightning-button
+                                        variant="brand"
+                                        label="Seed collections queue tasks"
+                                        title="Creates demo follow-up tasks and ensures exposure amount is set"
+                                        onclick={handleSimulateCollQueue}
+                                        disabled={collSimQueueDisabled}
+                                        loading={collQueueBusy}
+                                    ></lightning-button>
+                                </div>
+                            </section>
+
                             <section class="m360-sim-section m360-sim-section_pop m360-sim-section_reset">
                                 <h3 class="m360-sim-popsec-title">
                                     <lightning-icon icon-name="utility:refresh" size="x-small" class="m360-sec-ic"></lightning-icon>
@@ -206,6 +230,11 @@
                                 Current rate · <strong>{profile.currentMonthlyRateLabel}</strong>
                             </p>
                         </template>
+                        <template if:true={showCollectionsSection}>
+                            <p class="m360-side-exposure">
+                                Revenue at risk · <strong>{collExposureDisplay}</strong>
+                            </p>
+                        </template>
                     </div>
                     <div class="m360-side-card">
                         <p class="m360-side-label">Member since</p>
@@ -226,6 +255,148 @@
                     </div>
                 </div>
             </header>
+
+            <template if:true={hasPendingFreezeTasks}>
+                <section class="m360-section m360-ft-queue">
+                    <h2 class="m360-section-title">
+                        <lightning-icon icon-name="utility:task" size="small" class="m360-sec-ic"></lightning-icon>
+                        Pending freeze approvals
+                    </h2>
+                    <p class="m360-section-sub">
+                        Open Tasks created when a freeze request was simulated or submitted. Approve to set membership status to
+                        <strong>Frozen</strong> and refresh hub dashboards; decline closes the task without freezing.
+                    </p>
+                    <div class="m360-ft-cards">
+                        <template for:each={freezeTaskCards} for:item="row">
+                            <article key={row.taskId} class="m360-ft-card">
+                                <div class="m360-ft-card-main">
+                                    <p class="m360-ft-card-title">{row.subject}</p>
+                                    <p class="m360-ft-card-meta">
+                                        <span><strong>Duration</strong> · {row.daysLabel}</span>
+                                        <span><strong>Due</strong> · {row.dueLabel}</span>
+                                        <span><strong>Assigned to</strong> · {row.ownerName}</span>
+                                    </p>
+                                    <template if:true={row.reasonSnippet}>
+                                        <p class="m360-ft-snippet">{row.reasonSnippet}</p>
+                                    </template>
+                                </div>
+                                <div class="m360-ft-card-actions">
+                                    <lightning-button
+                                        variant="brand"
+                                        label="Approve &amp; freeze"
+                                        title="Activate freeze on membership and complete task"
+                                        data-task-id={row.taskId}
+                                        onclick={handleApproveFreezeTask}
+                                        disabled={row.actionBusy}
+                                        loading={row.actionBusy}
+                                    ></lightning-button>
+                                    <lightning-button
+                                        variant="destructive-text"
+                                        label="Decline"
+                                        title="Close task without freezing"
+                                        data-task-id={row.taskId}
+                                        onclick={handleRejectFreezeTask}
+                                        disabled={row.actionBusy}
+                                    ></lightning-button>
+                                </div>
+                            </article>
+                        </template>
+                    </div>
+                </section>
+            </template>
+
+            <template if:true={showCollectionsSection}>
+                <section class="m360-section m360-coll-queue">
+                    <h2 class="m360-section-title">
+                        <lightning-icon icon-name="utility:money" size="small" class="m360-sec-ic"></lightning-icon>
+                        Collections workspace
+                    </h2>
+                    <p class="m360-section-sub">
+                        <strong>Revenue at risk</strong> on this membership is <strong>{collExposureDisplay}</strong> — tied to billing hold and
+                        recovery plays. Open items are queued work; completed rows show staff actions already taken.
+                    </p>
+
+                    <div class="m360-coll-actions">
+                        <lightning-combobox
+                            name="collStaffAction"
+                            label="Log a staff action"
+                            placeholder="Choose next play…"
+                            value={selectedCollAction}
+                            options={collActionOptionsForCombo}
+                            onchange={handleCollActionChange}
+                            disabled={collActionBusy}
+                            class="m360-coll-combo"
+                        ></lightning-combobox>
+                        <lightning-button
+                            variant="brand"
+                            label="Log action"
+                            title="Records agent log + completed MEM-COLL task"
+                            onclick={handleLogCollAction}
+                            disabled={collLogActionDisabled}
+                            loading={collActionBusy}
+                        ></lightning-button>
+                    </div>
+
+                    <template if:true={hasCollOpenTasks}>
+                        <h3 class="m360-coll-subtitle">Open follow-ups</h3>
+                        <div class="m360-coll-open-grid">
+                            <template for:each={collOpenTaskCards} for:item="t">
+                                <article key={t.taskId} class="m360-coll-open-card">
+                                    <p class="m360-coll-open-title">{t.subject}</p>
+                                    <p class="m360-coll-open-meta">
+                                        <span><strong>Due</strong> · {t.dueLabel}</span>
+                                        <span><strong>Owner</strong> · {t.ownerName}</span>
+                                        <span><strong>Status</strong> · {t.statusLabel}</span>
+                                    </p>
+                                    <template if:true={t.snippet}>
+                                        <p class="m360-coll-snippet">{t.snippet}</p>
+                                    </template>
+                                </article>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:false={hasCollOpenTasks}>
+                        <p class="m360-coll-empty">No open MEM-COLL tasks — use <em>Seed collections queue tasks</em> in demo simulations or run overdue dues.</p>
+                    </template>
+
+                    <template if:true={hasCollCompletedTasks}>
+                        <h3 class="m360-coll-subtitle">Recently completed (audit)</h3>
+                        <div class="m360-coll-done-table-wrap">
+                            <table class="m360-coll-done-table">
+                                <thead>
+                                    <tr>
+                                        <th>When</th>
+                                        <th>Subject</th>
+                                        <th>Owner</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={collCompletedTasks} for:item="d">
+                                        <tr key={d.taskId}>
+                                            <td>{d.completedLabel}</td>
+                                            <td>{d.subject}</td>
+                                            <td>{d.ownerName}</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </template>
+
+                    <template if:true={hasCollAgentTrail}>
+                        <h3 class="m360-coll-subtitle">Collections agent trail</h3>
+                        <ul class="m360-coll-trail">
+                            <template for:each={collAgentTrail} for:item="ln">
+                                <li key={ln.id} class="m360-coll-trail-li">
+                                    <span class="m360-coll-trail-time">{ln.whenLabel}</span>
+                                    <span class="m360-coll-trail-act">{ln.actionType}</span>
+                                    <span class="m360-coll-trail-sum">{ln.summary}</span>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                </section>
+            </template>
 
             <section class="m360-stats">
                 <div class="m360-stat">

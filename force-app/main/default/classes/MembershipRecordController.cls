@@ -23,6 +23,9 @@ public with sharing class MembershipRecordController {
         @AuraEnabled public String lastCollectionsEmailLabel;
         /** Display label for monthly dues (USD demo format). */
         @AuraEnabled public String currentMonthlyRateLabel;
+        /** Estimated collections exposure (lost / at-risk revenue) — demo currency. */
+        @AuraEnabled public String collectionsExposureLabel;
+        @AuraEnabled public Decimal collectionsExposureAmount;
     }
 
     public class MemberStats {
@@ -69,7 +72,7 @@ public with sharing class MembershipRecordController {
             SELECT Id, Name, Tier__c, Status__c, Engagement_Score__c, Risk_Level__c,
                    Start_Date__c, Visits_Last_30_Days__c, Monthly_Visit_Goal__c,
                    Promo_Code_Used__c, Dues_Current__c, Last_Collections_Email_Sent__c,
-                   Current_Monthly_Rate__c,
+                   Current_Monthly_Rate__c, Collections_Exposure_Amount__c,
                    Location__r.Name,
                    Contact__r.Id, Contact__r.Name, Contact__r.Email, Contact__r.Phone,
                    Contact__r.MailingCity, Contact__r.PhotoUrl, Contact__r.Demo_Photo_URL__c
@@ -116,6 +119,12 @@ public with sharing class MembershipRecordController {
             m.Last_Collections_Email_Sent__c != null ? m.Last_Collections_Email_Sent__c.format('MMM d, yyyy h:mm a') : '';
         p.currentMonthlyRateLabel =
             m.Current_Monthly_Rate__c != null ? '$' + String.valueOf(m.Current_Monthly_Rate__c.setScale(2)) + '/mo' : '';
+
+        p.collectionsExposureAmount = m.Collections_Exposure_Amount__c;
+        p.collectionsExposureLabel =
+            m.Collections_Exposure_Amount__c != null
+                ? '$' + String.valueOf(m.Collections_Exposure_Amount__c.setScale(2))
+                : '';
 
         Datetime since30 = Datetime.now().addDays(-30);
         Integer cnt30 = [

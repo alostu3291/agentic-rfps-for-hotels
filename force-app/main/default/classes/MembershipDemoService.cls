@@ -510,6 +510,7 @@ public without sharing class MembershipDemoService {
             Max_Freezes_Per_Year__c = 2,
             Freezes_Used_Rolling_Year__c = 1,
             Current_Monthly_Rate__c = rateSelectLA,
+            Collections_Exposure_Amount__c = (rateSelectLA * Decimal.valueOf('2.25')).setScale(2),
             Contract_Language__c = 'Spanish_United_States',
             Billing_Agreement__c = 'Monthly_Invoice_Email'
         ));
@@ -566,6 +567,22 @@ public without sharing class MembershipDemoService {
         MembershipAutomationService.refreshParticipationRollups(mems[0].Id);
         MembershipAutomationService.refreshParticipationRollups(mems[1].Id);
         MembershipAutomationService.refreshParticipationRollups(mems[2].Id);
+
+        // Rollups can promote/demote status & risk from visit math — re-assert the demo story so Command Center
+        // collections workspace and At Risk KPIs stay populated after seed.
+        update new List<Membership__c>{
+            new Membership__c(
+                Id = mems[1].Id,
+                Status__c = 'At_Risk',
+                Risk_Level__c = 'High',
+                Collections_Exposure_Amount__c = (rateSelectLA * Decimal.valueOf('2.25')).setScale(2)
+            ),
+            new Membership__c(
+                Id = mems[2].Id,
+                Risk_Level__c = 'Medium',
+                Status__c = 'Trial'
+            )
+        };
 
         MembershipAutomationService.logAgent(mems[0].Id, 'Intake', 'Signal Bonded', 'Member identity reconciled across app + access reader IDs.', 'Info', true);
         MembershipAutomationService.logAgent(mems[1].Id, 'Retention', 'Risk Escalation', '21-day dormancy detected. Personalized return offer drafted.', 'Warning', true);

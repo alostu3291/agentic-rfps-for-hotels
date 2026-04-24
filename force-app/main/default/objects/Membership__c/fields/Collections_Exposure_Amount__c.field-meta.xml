@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Collections_Exposure_Amount__c</fullName>
+    <description>Estimated dues / fee exposure at collections risk (demo — ties to retention &amp; on-hold workflows).</description>
+    <externalId>false</externalId>
+    <label>Collections Exposure</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

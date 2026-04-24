@@ -127,6 +127,109 @@
                 </div>
             </div>
 
+            <template if:true={hasPendingFreezeTasks}>
+                <div class="analytics-card freeze-queue-card">
+                    <div class="mcc-table-head freeze-queue-head">
+                        <div>
+                            <h2 class="card-title">Freeze approvals (pending)</h2>
+                            <p class="freeze-queue-sub">
+                                Tasks routed from simulated or real freeze requests. Approve to set status to Frozen and update hub metrics.
+                            </p>
+                        </div>
+                        <span class="mcc-rec-badge freeze-queue-badge">{freezeQueueCount} open</span>
+                    </div>
+                    <div class="freeze-queue-grid">
+                        <template for:each={freezeQueueRows} for:item="ft">
+                            <div key={ft.taskId} class="freeze-queue-row">
+                                <div class="freeze-queue-row-main">
+                                    <button
+                                        type="button"
+                                        class="freeze-queue-member-link"
+                                        data-id={ft.membershipId}
+                                        onclick={handleNavigateToMembershipFromTask}
+                                    >
+                                        {ft.memberName}
+                                        <span class="freeze-queue-mnum">{ft.membershipLabel}</span>
+                                    </button>
+                                    <p class="freeze-queue-subj">{ft.subject}</p>
+                                    <p class="freeze-queue-meta">
+                                        <span>{ft.locationName}</span>
+                                        <span>{ft.daysLabel}</span>
+                                        <span>Due {ft.dueLabel}</span>
+                                        <span>Approver · {ft.ownerName}</span>
+                                    </p>
+                                    <template if:true={ft.reasonSnippet}>
+                                        <p class="freeze-queue-snippet">{ft.reasonSnippet}</p>
+                                    </template>
+                                </div>
+                                <div class="freeze-queue-actions">
+                                    <lightning-button
+                                        variant="brand"
+                                        label="Approve &amp; freeze"
+                                        title="Freeze membership and complete task"
+                                        data-task-id={ft.taskId}
+                                        onclick={handleApproveFreezeQueue}
+                                        disabled={ft.actionBusy}
+                                        loading={ft.actionBusy}
+                                    ></lightning-button>
+                                    <lightning-button
+                                        variant="destructive-text"
+                                        label="Decline"
+                                        data-task-id={ft.taskId}
+                                        onclick={handleRejectFreezeQueue}
+                                        disabled={ft.actionBusy}
+                                    ></lightning-button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <div class="analytics-card coll-workspace-card">
+                <div class="mcc-table-head coll-ws-head">
+                    <div>
+                        <h2 class="card-title">Collections &amp; revenue at risk</h2>
+                        <p class="coll-ws-sub">
+                            Includes At Risk / On Hold / Past Due, medium or high risk, dues not current, or any membership with
+                            <strong>collections exposure</strong> set — ordered by exposure. Open MEM-COLL task count is shown for triage.
+                        </p>
+                    </div>
+                </div>
+                <template if:true={hasCollectionsWorkspaceRows}>
+                    <div class="coll-ws-grid">
+                        <template for:each={collectionsWorkspaceRows} for:item="cr">
+                            <div key={cr.membershipId} class="coll-ws-row">
+                                <div class="coll-ws-row-main">
+                                    <button
+                                        type="button"
+                                        class="coll-ws-member-link"
+                                        data-id={cr.membershipId}
+                                        onclick={handleNavigateCollWs}
+                                    >
+                                        {cr.memberName}
+                                        <span class="coll-ws-mnum">{cr.membershipNumber}</span>
+                                    </button>
+                                    <p class="coll-ws-loc">{cr.locationName}</p>
+                                    <p class="coll-ws-meta">
+                                        <span class="coll-ws-pill coll-ws-pill_st">{cr.statusLabel}</span>
+                                        <template if:true={cr.riskLevel}>
+                                            <span class="coll-ws-pill coll-ws-pill_rk">Risk {cr.riskLevel}</span>
+                                        </template>
+                                        <span class="coll-ws-pill coll-ws-pill_exp">{cr.exposureLabel}</span>
+                                        <span class="coll-ws-pill coll-ws-pill_tasks">{cr.openTasksLabel} MEM-COLL open</span>
+                                    </p>
+                                    <p class="coll-ws-hint">{cr.overdueHint}</p>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                <template if:false={hasCollectionsWorkspaceRows}>
+                    <p class="coll-ws-empty">No accounts match this workspace for the selected location scope.</p>
+                </template>
+            </div>
+
             <div class="analytics-row">
                 <div class="analytics-card pipeline-card">
                     <h2 class="card-title">Lifecycle pulse</h2>
@@ -157,12 +260,115 @@
             </div>
 
             <div class="analytics-card table-card">
-                <div class="mcc-table-head">
+                <div class="mcc-table-head mcc-table-head_roster-compact">
                     <h2 class="card-title">Membership roster</h2>
-                    <span class="mcc-rec-badge">{totalMembers} records</span>
                 </div>
                 <template if:true={hasMemberships}>
-                    <div class="table-responsive">
+                    <div class="mcc-roster-table-shell">
+                        <div class="mcc-roster-table-controls">
+                            <span class="mcc-rec-badge mcc-roster-rec-pill">{rosterMatchBadge}</span>
+                            <div class="mcc-roster-controls-right">
+                                <input
+                                    type="search"
+                                    class="mcc-roster-search-inline"
+                                    placeholder="Search name or membership #…"
+                                    value={rosterSearch}
+                                    oninput={handleRosterSearchInput}
+                                    aria-label="Search membership roster by name or number"
+                                />
+                                <div class="mcc-roster-filter-anchor">
+                                    <button
+                                        type="button"
+                                        class={rosterFilterTriggerClass}
+                                        onclick={handleToggleRosterFilterPopover}
+                                        aria-expanded={rosterFilterAriaExpanded}
+                                        aria-haspopup="dialog"
+                                        aria-label="Open column filters for location, tier, status, risk"
+                                        title="Filter by location, tier, status, risk"
+                                    >
+                                        <lightning-icon
+                                            icon-name="utility:filterList"
+                                            size="x-small"
+                                            class="mcc-roster-filter-ic"
+                                        ></lightning-icon>
+                                        <template if:true={hasColumnFiltersActive}>
+                                            <span class="mcc-roster-filter-dot" aria-hidden="true"></span>
+                                        </template>
+                                    </button>
+                                    <template if:true={rosterFilterPopoverOpen}>
+                                        <div
+                                            class="mcc-roster-filter-popover"
+                                            role="dialog"
+                                            aria-label="Roster column filters"
+                                            onclick={handleRosterPopoverInnerClick}
+                                        >
+                                            <div class="mcc-roster-filter-popover-head">
+                                                <span class="mcc-roster-filter-popover-title">Column filters</span>
+                                                <button
+                                                    type="button"
+                                                    class="mcc-roster-filter-close"
+                                                    onclick={handleCloseRosterFilterPopover}
+                                                    aria-label="Close filters"
+                                                    title="Close"
+                                                >
+                                                    <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                                                </button>
+                                            </div>
+                                            <div class="mcc-roster-filter-fields">
+                                                <lightning-combobox
+                                                    name="rosterLoc"
+                                                    label="Location"
+                                                    value={rosterFilterLocation}
+                                                    placeholder="All locations"
+                                                    options={rosterLocationFilterOptions}
+                                                    onchange={handleRosterFilterLocation}
+                                                    dropdown-alignment="bottom-left"
+                                                ></lightning-combobox>
+                                                <lightning-combobox
+                                                    name="rosterTier"
+                                                    label="Tier"
+                                                    value={rosterFilterTier}
+                                                    placeholder="All tiers"
+                                                    options={rosterTierFilterOptions}
+                                                    onchange={handleRosterFilterTier}
+                                                    dropdown-alignment="bottom-left"
+                                                ></lightning-combobox>
+                                                <lightning-combobox
+                                                    name="rosterStatus"
+                                                    label="Status"
+                                                    value={rosterFilterStatus}
+                                                    placeholder="All statuses"
+                                                    options={rosterStatusFilterOptions}
+                                                    onchange={handleRosterFilterStatus}
+                                                    dropdown-alignment="bottom-left"
+                                                ></lightning-combobox>
+                                                <lightning-combobox
+                                                    name="rosterRisk"
+                                                    label="Risk"
+                                                    value={rosterFilterRisk}
+                                                    placeholder="All risk levels"
+                                                    options={rosterRiskFilterOptions}
+                                                    onchange={handleRosterFilterRisk}
+                                                    dropdown-alignment="bottom-left"
+                                                ></lightning-combobox>
+                                            </div>
+                                            <template if:true={hasActiveRosterFilters}>
+                                                <div class="mcc-roster-filter-popover-foot">
+                                                    <lightning-button
+                                                        variant="neutral"
+                                                        label="Clear all"
+                                                        title="Reset search and column filters"
+                                                        onclick={handleClearRosterFilters}
+                                                    ></lightning-button>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    <template if:true={hasFilteredMemberships}>
+                    <div class="table-responsive mcc-roster-table-wrap">
                         <table class="rfp-table mcc-table">
                             <thead>
                                 <tr>
@@ -176,7 +382,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <template for:each={memberships} for:item="row">
+                                <template for:each={filteredMemberships} for:item="row">
                                     <tr key={row.id} class="mcc-row" data-id={row.id} onclick={handleNavigateToMembership}>
                                         <td>
                                             <div class="mcc-member">
@@ -201,6 +407,16 @@
                                 </template>
                             </tbody>
                         </table>
+                    </div>
+                    </template>
+                    <template if:false={hasFilteredMemberships}>
+                        <div class="mcc-roster-empty-filter">
+                            <lightning-icon icon-name="utility:filterList" size="small" class="mcc-roster-empty-ic"></lightning-icon>
+                            <p class="mcc-roster-empty-title">No members match your filters</p>
+                            <p class="mcc-roster-empty-sub">Try another search keyword or loosen the Location / Tier / Status / Risk filters.</p>
+                            <lightning-button variant="neutral" label="Clear filters" onclick={handleClearRosterFilters}></lightning-button>
+                        </div>
+                    </template>
                     </div>
                 </template>
                 <template if:false={hasMemberships}>
@@ -294,7 +510,7 @@
                     <button type="button" class="engine-modal__close" onclick={handleCloseEngineModal}>
                         <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
                     </button>
-                    <h2 class="engine-modal__title">Membership OS</h2>
+                    <h2 class="engine-modal__title">Membership Operating Model</h2>
                     <div class="engine-flow">
                         <div class="engine-step engine-step_1">
                             <div class="engine-step__icon">

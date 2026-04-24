@@ -2,9 +2,15 @@ import { LightningElement, api, wire } from 'lwc';
 import { refreshApex } from '@salesforce/apex';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import getMember360 from '@salesforce/apex/MembershipRecordController.getMember360';
+import getPendingFreezeTasksForMembership from '@salesforce/apex/MembershipAutomationService.getPendingFreezeTasksForMembership';
 import simulateFreezeApprovalRequest from '@salesforce/apex/MembershipAutomationService.simulateFreezeApprovalRequest';
 import simulateDelinquentDues from '@salesforce/apex/MembershipAutomationService.simulateDelinquentDues';
 import resetMembershipSimulations from '@salesforce/apex/MembershipAutomationService.resetMembershipSimulations';
+import approveFreezeFromTask from '@salesforce/apex/MembershipAutomationService.approveFreezeFromTask';
+import rejectFreezeFromTask from '@salesforce/apex/MembershipAutomationService.rejectFreezeFromTask';
+import getMembershipCollectionsBundle from '@salesforce/apex/MembershipCollectionsController.getMembershipCollectionsBundle';
+import simulateCollectionsQueue from '@salesforce/apex/MembershipCollectionsController.simulateCollectionsQueue';
+import recordCollectionsStaffAction from '@salesforce/apex/MembershipCollectionsController.recordCollectionsStaffAction';
 
 const ELIGIBLE_SIM_STATUS = new Set(['Active', 'Trial', 'At_Risk']);
 
@@ -35,10 +41,32 @@ export default class MembershipMember360 extends LightningElement {
 
     collectionsBusy = false;
 
+    collQueueBusy = false;
+
+    collActionBusy = false;
+
+    selectedCollAction = '';
+
     resetBusy = false;
+
+    freezeTaskBusyId;
 
     /** Demo simulations panel (gear menu) */
     simPanelOpen = false;
+
+    wiredFreezeTasksResult;
+
+    wiredCollBundleResult;
+
+    @wire(getMembershipCollectionsBundle, { membershipId: '$recordId' })
+    wiredCollBundle(result) {
+        this.wiredCollBundleResult = result;
+    }
+
+    @wire(getPendingFreezeTasksForMembership, { membershipId: '$recordId' })
+    wiredFreezeTasks(result) {
+        this.wiredFreezeTasksResult = result;
+    }
 
     @wire(getMember360, { membershipId: '$recordId' })
     wiredMember360(result) {
@@ -58,6 +86,113 @@ export default class MembershipMember360 extends LightningElement {
 
     get profile() {
         return this.payload?.profile;
+    }
+
+    get pendingFreezeTasks() {
+        return this.wiredFreezeTasksResult?.data || [];
+    }
+
+    get hasPendingFreezeTasks() {
+        return this.pendingFreezeTasks.length > 0;
+    }
+
+    get collectionsUiEligible() {
+        const p = this.profile;
+        if (!p) return false;
+        const s = p.statusApi;
+        if (s === 'At_Risk' || s === 'On_Hold' || s === 'Past_Due') return true;
+        if (p.riskLevel === 'High' || p.riskLevel === 'Medium') return true;
+        if (p.duesCurrent === false) return true;
+        return false;
+    }
+
+    get showCollectionsSection() {
+        return !!this.recordId && this.collectionsUiEligible;
+    }
+
+    get collBundle() {
+        return this.wiredCollBundleResult?.data;
+    }
+
+    get collExposureDisplay() {
+        return this.collBundle?.exposureLabel || this.profile?.collectionsExposureLabel || '—';
+    }
+
+    get collOpenTaskCards() {
+        const rows = this.collBundle?.openTasks || [];
+        return rows.map((row) => ({
+            ...row,
+            dueLabel: row.activityDate
+                ? new Date(row.activityDate + 'T12:00:00').toLocaleDateString(undefined, {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric'
+                  })
+                : '—'
+        }));
+    }
+
+    get hasCollOpenTasks() {
+        return this.collOpenTaskCards.length > 0;
+    }
+
+    get collCompletedTasks() {
+        return this.collBundle?.completedTasks || [];
+    }
+
+    get hasCollCompletedTasks() {
+        return this.collCompletedTasks.length > 0;
+    }
+
+    get collAgentTrail() {
+        return this.collBundle?.agentTrail || [];
+    }
+
+    get hasCollAgentTrail() {
+        return this.collAgentTrail.length > 0;
+    }
+
+    get collActionOptionsForCombo() {
+        const opts = this.collBundle?.actionOptions || [];
+        return opts.map((o) => ({ label: o.label, value: o.apiValue }));
+    }
+
+    get collSimQueueDisabled() {
+        if (!this.collectionsUiEligible || !this.recordId) return true;
+        return this.collQueueBusy || this.freezeBusy || this.collectionsBusy || this.resetBusy;
+    }
+
+    get collQueueSimHint() {
+        if (this.collectionsUiEligible) return '';
+        return 'Seeds when status is At Risk, On Hold, or Past Due; risk is Medium/High; or dues are not current.';
+    }
+
+    get collLogActionDisabled() {
+        return (
+            !this.recordId ||
+            !this.selectedCollAction ||
+            this.collActionBusy ||
+            this.freezeBusy ||
+            this.collectionsBusy ||
+            this.resetBusy ||
+            this.collQueueBusy
+        );
+    }
+
+    get freezeTaskCards() {
+        const busyId = this.freezeTaskBusyId;
+        return this.pendingFreezeTasks.map((row) => ({
+            ...row,
+            daysLabel: row.freezeDays != null ? `${row.freezeDays} days` : '—',
+            dueLabel: row.activityDate
+                ? new Date(row.activityDate + 'T12:00:00').toLocaleDateString(undefined, {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric'
+                  })
+                : '—',
+            actionBusy: busyId === row.taskId
+        }));
     }
 
     get hasMemberPhoto() {
@@ -147,7 +282,15 @@ export default class MembershipMember360 extends LightningElement {
     }
 
     get freezeSimDisabled() {
-        if (!this.profile?.statusApi || this.freezeBusy || this.collectionsBusy || this.resetBusy) return true;
+        if (
+            !this.profile?.statusApi ||
+            this.freezeBusy ||
+            this.collectionsBusy ||
+            this.resetBusy ||
+            this.collQueueBusy ||
+            this.collActionBusy
+        )
+            return true;
         return !ELIGIBLE_SIM_STATUS.has(this.profile.statusApi);
     }
 
@@ -165,12 +308,27 @@ export default class MembershipMember360 extends LightningElement {
     }
 
     get collectionsSimDisabled() {
-        if (!this.profile?.statusApi || this.collectionsBusy || this.freezeBusy || this.resetBusy) return true;
+        if (
+            !this.profile?.statusApi ||
+            this.collectionsBusy ||
+            this.freezeBusy ||
+            this.resetBusy ||
+            this.collQueueBusy ||
+            this.collActionBusy
+        )
+            return true;
         return !ELIGIBLE_SIM_STATUS.has(this.profile.statusApi);
     }
 
     get resetSimDisabled() {
-        return !this.recordId || this.resetBusy || this.freezeBusy || this.collectionsBusy;
+        return (
+            !this.recordId ||
+            this.resetBusy ||
+            this.freezeBusy ||
+            this.collectionsBusy ||
+            this.collQueueBusy ||
+            this.collActionBusy
+        );
     }
 
     get collectionsDisabledHint() {
@@ -222,6 +380,12 @@ export default class MembershipMember360 extends LightningElement {
                 reason: this.freezeReason || ''
             });
             await refreshApex(this.wiredMember360Result);
+            if (this.wiredFreezeTasksResult) {
+                await refreshApex(this.wiredFreezeTasksResult);
+            }
+            if (this.wiredCollBundleResult) {
+                await refreshApex(this.wiredCollBundleResult);
+            }
 
             const taskCreated = out.taskCreated === true;
             const name = out.approverName || 'Approver';
@@ -260,14 +424,24 @@ export default class MembershipMember360 extends LightningElement {
 
         this.collectionsBusy = true;
         try {
-            await simulateDelinquentDues({ membershipId: this.recordId });
+            const delinqOut = await simulateDelinquentDues({ membershipId: this.recordId });
             await refreshApex(this.wiredMember360Result);
+            if (this.wiredCollBundleResult) {
+                await refreshApex(this.wiredCollBundleResult);
+            }
+
+            const exp = delinqOut?.collectionsExposure;
+            const expNote =
+                exp != null
+                    ? ` At-risk revenue (exposure) set to $${Number(exp).toFixed(2)} on this membership.`
+                    : '';
 
             this.dispatchEvent(
                 new ShowToastEvent({
                     title: 'Collections simulation complete',
                     message:
-                        'Status set to On Hold; dues flagged not current; simulated collections email logged. Physical access revoked until payment.',
+                        'Status set to On Hold; dues flagged not current; simulated collections email logged. Physical access revoked until payment.' +
+                        expNote,
                     variant: 'warning',
                     mode: 'sticky'
                 })
@@ -300,7 +474,7 @@ export default class MembershipMember360 extends LightningElement {
         // Use native confirm: lightning/confirm LightningConfirm is undefined in some orgs/runtime builds (throws on .open).
         const confirmed = window.confirm(
             'Reset all simulations?\n\n' +
-                'This restores Active status, clears dues and freeze simulation fields, deletes simulated agent log rows for this membership, and removes freeze approval tasks when your user can delete them.'
+                'This restores Active status, clears dues and freeze simulation fields, deletes simulated agent log rows for this membership, removes collections-queue (MEM-COLL) tasks, and removes freeze approval tasks when your user can delete them.'
         );
 
         if (!confirmed) return;
@@ -309,15 +483,22 @@ export default class MembershipMember360 extends LightningElement {
         try {
             const out = await resetMembershipSimulations({ membershipId: this.recordId });
             await refreshApex(this.wiredMember360Result);
+            if (this.wiredFreezeTasksResult) {
+                await refreshApex(this.wiredFreezeTasksResult);
+            }
+            if (this.wiredCollBundleResult) {
+                await refreshApex(this.wiredCollBundleResult);
+            }
 
             const logs = out.simulatedLogsRemoved ?? 0;
             const tasks = out.freezeTasksRemoved ?? 0;
             const taskAttempt = out.freezeTasksAttempted ?? 0;
+            const collTasks = out.collectionsTasksRemoved ?? 0;
 
             this.dispatchEvent(
                 new ShowToastEvent({
                     title: 'Simulations reset',
-                    message: `Removed ${logs} simulated log row(s). Freeze approval tasks removed: ${tasks}${
+                    message: `Removed ${logs} simulated log row(s). Collections queue tasks removed: ${collTasks}. Freeze approval tasks removed: ${tasks}${
                         taskAttempt > tasks ? ` (${taskAttempt - tasks} skipped — permissions or ownership)` : ''
                     }.`,
                     variant: 'success'
@@ -340,4 +521,153 @@ export default class MembershipMember360 extends LightningElement {
             this.resetBusy = false;
         }
     }
+
+    async handleApproveFreezeTask(event) {
+        const taskId = event.currentTarget.dataset.taskId;
+        if (!taskId) return;
+        this.freezeTaskBusyId = taskId;
+        try {
+            await approveFreezeFromTask({ taskId });
+            await refreshApex(this.wiredMember360Result);
+            if (this.wiredFreezeTasksResult) {
+                await refreshApex(this.wiredFreezeTasksResult);
+            }
+            if (this.wiredCollBundleResult) {
+                await refreshApex(this.wiredCollBundleResult);
+            }
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Freeze approved',
+                    message: 'Membership status updated to Frozen. Command Center metrics will refresh when you return.',
+                    variant: 'success'
+                })
+            );
+        } catch (e) {
+            const msg =
+                e.body && e.body.message ? e.body.message : e.message || 'Could not approve freeze.';
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Approval failed',
+                    message: msg,
+                    variant: 'error',
+                    mode: 'sticky'
+                })
+            );
+        } finally {
+            this.freezeTaskBusyId = undefined;
+        }
+    }
+
+    async handleRejectFreezeTask(event) {
+        const taskId = event.currentTarget.dataset.taskId;
+        if (!taskId) return;
+        const ok = window.confirm('Decline this freeze request? The task will be closed without freezing the membership.');
+        if (!ok) return;
+        this.freezeTaskBusyId = taskId;
+        try {
+            await rejectFreezeFromTask({ taskId });
+            await refreshApex(this.wiredMember360Result);
+            if (this.wiredFreezeTasksResult) {
+                await refreshApex(this.wiredFreezeTasksResult);
+            }
+            if (this.wiredCollBundleResult) {
+                await refreshApex(this.wiredCollBundleResult);
+            }
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Request declined',
+                    message: 'Freeze approval task closed.',
+                    variant: 'neutral'
+                })
+            );
+        } catch (e) {
+            const msg =
+                e.body && e.body.message ? e.body.message : e.message || 'Could not decline request.';
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Decline failed',
+                    message: msg,
+                    variant: 'error',
+                    mode: 'sticky'
+                })
+            );
+        } finally {
+            this.freezeTaskBusyId = undefined;
+        }
+    }
+
+    handleCollActionChange(event) {
+        this.selectedCollAction = event.detail.value || '';
+    }
+
+    async handleLogCollAction() {
+        if (this.collLogActionDisabled || !this.recordId) return;
+        this.collActionBusy = true;
+        try {
+            await recordCollectionsStaffAction({
+                membershipId: this.recordId,
+                actionApi: this.selectedCollAction
+            });
+            await refreshApex(this.wiredMember360Result);
+            if (this.wiredCollBundleResult) {
+                await refreshApex(this.wiredCollBundleResult);
+            }
+            this.selectedCollAction = '';
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Collections action logged',
+                    message: 'Staff play recorded on membership; completed MEM-COLL task added for audit.',
+                    variant: 'success'
+                })
+            );
+        } catch (e) {
+            const msg =
+                e.body && e.body.message ? e.body.message : e.message || 'Could not log collections action.';
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Action not logged',
+                    message: msg,
+                    variant: 'error',
+                    mode: 'sticky'
+                })
+            );
+        } finally {
+            this.collActionBusy = false;
+        }
+    }
+
+    async handleSimulateCollQueue() {
+        if (this.collSimQueueDisabled || !this.recordId) return;
+        this.collQueueBusy = true;
+        try {
+            const sim = await simulateCollectionsQueue({ membershipId: this.recordId });
+            await refreshApex(this.wiredMember360Result);
+            if (this.wiredCollBundleResult) {
+                await refreshApex(this.wiredCollBundleResult);
+            }
+            const n = sim?.tasksCreated ?? 0;
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Collections queue seeded',
+                    message: `Open follow-up tasks created (${n}). Exposure aligned to membership record.`,
+                    variant: 'success',
+                    mode: 'sticky'
+                })
+            );
+        } catch (e) {
+            const msg =
+                e.body && e.body.message ? e.body.message : e.message || 'Could not seed collections queue.';
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Queue seed blocked',
+                    message: msg,
+                    variant: 'error',
+                    mode: 'sticky'
+                })
+            );
+        } finally {
+            this.collQueueBusy = false;
+        }
+    }
+
 }
