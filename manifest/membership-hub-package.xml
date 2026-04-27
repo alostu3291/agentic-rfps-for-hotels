@@ -53,6 +53,12 @@
         <members>Participation_Event__c</members>
         <members>Location__c</members>
         <members>Membership_Admin</members>
+        <members>Membership_Tier_Definition__c</members>
+        <members>Benefit_Definition__c</members>
+        <members>Membership_Tier_Benefit__c</members>
+        <members>Location_Access_Price__c</members>
+        <members>Membership_Invoice__c</members>
+        <members>Membership_Agent_Log__c</members>
         <name>CustomTab</name>
     </types>
     <types>
@@ -68,6 +74,15 @@
     </types>
     <types>
         <members>Membership__c-Membership Layout</members>
+        <members>Membership_Tier_Definition__c-Membership Tier Definition Layout</members>
+        <members>Benefit_Definition__c-Benefit Definition Layout</members>
+        <members>Membership_Tier_Benefit__c-Membership Tier Benefit Layout</members>
+        <members>Location_Access_Price__c-Location Access Price Layout</members>
+        <members>Membership_Invoice__c-Membership Invoice Layout</members>
+        <members>Membership_Agent_Log__c-Membership Agent Log Layout</members>
+        <members>Location__c-Location Layout</members>
+        <members>Participation_Event__c-Participation Event Layout</members>
+        <members>Promotion_Campaign__c-Promotion Campaign Layout</members>
         <name>Layout</name>
     </types>
     <types>
