@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tier_Definition__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Membership product tier — define rows in Membership Tier Definitions.</description>
+    <externalId>false</externalId>
+    <label>Tier Definition</label>
+    <referenceTo>Membership_Tier_Definition__c</referenceTo>
+    <relationshipLabel>Memberships</relationshipLabel>
+    <relationshipName>Memberships</relationshipName>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Removes legacy tier *picklists* left in subscriber orgs after migrating to Tier_Definition__c lookups.
+     Deploy with: sf project deploy start --manifest manifest/empty-package.xml --post-destructive-changes manifest/destructiveChangesPost.xml
+     Skip on greenfield orgs where these fields were never deployed (destructive deploy would fail). -->
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Membership_Tier_Benefit__c.Membership_Tier__c</members>
+        <members>Location_Access_Price__c.Membership_Tier__c</members>
+        <members>Membership__c.Tier__c</members>
+        <name>CustomField</name>
+    </types>
+    <version>66.0</version>
+</Package>

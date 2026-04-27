@@ -248,27 +248,47 @@ public without sharing class MembershipDemoService {
         return byName;
     }
 
-    private static List<Membership_Tier_Benefit__c> tierBenefitRows(String tier, Map<String, Id> benefitByName, List<String> benefitNames) {
+    /** Canonical hub tiers — upserted so demo seed and tests stay aligned with Membership Tier Definitions. */
+    private static Map<String, Id> upsertCanonicalTierDefinitions() {
+        List<Membership_Tier_Definition__c> defs = new List<Membership_Tier_Definition__c>{
+            new Membership_Tier_Definition__c(Name = 'Access', Tier_Code__c = 'Access', Sort_Order__c = 10, Active__c = true),
+            new Membership_Tier_Definition__c(Name = 'Select', Tier_Code__c = 'Select', Sort_Order__c = 20, Active__c = true),
+            new Membership_Tier_Definition__c(Name = 'Premier', Tier_Code__c = 'Premier', Sort_Order__c = 30, Active__c = true),
+            new Membership_Tier_Definition__c(Name = 'Corporate', Tier_Code__c = 'Corporate', Sort_Order__c = 40, Active__c = true)
+        };
+        upsert defs Tier_Code__c;
+        Map<String, Id> byCode = new Map<String, Id>();
+        for (Membership_Tier_Definition__c d : defs) {
+            byCode.put(d.Tier_Code__c, d.Id);
+        }
+        return byCode;
+    }
+
+    private static List<Membership_Tier_Benefit__c> tierBenefitRows(
+        Id tierDefinitionId,
+        Map<String, Id> benefitByName,
+        List<String> benefitNames
+    ) {
         List<Membership_Tier_Benefit__c> rows = new List<Membership_Tier_Benefit__c>();
         for (String bn : benefitNames) {
             Id bid = benefitByName.get(bn);
-            if (bid != null) {
-                rows.add(new Membership_Tier_Benefit__c(Benefit_Definition__c = bid, Membership_Tier__c = tier));
+            if (bid != null && tierDefinitionId != null) {
+                rows.add(new Membership_Tier_Benefit__c(Benefit_Definition__c = bid, Tier_Definition__c = tierDefinitionId));
             }
         }
         return rows;
     }
 
-    private static void insertTierBenefitLinks(Map<String, Id> benefitByName) {
+    private static void insertTierBenefitLinks(Map<String, Id> benefitByName, Map<String, Id> tierIdsByCode) {
         List<Membership_Tier_Benefit__c> links = new List<Membership_Tier_Benefit__c>();
-        links.addAll(tierBenefitRows('Access', benefitByName, new List<String>{ 'Home club access', 'Digital coaching hub' }));
-        links.addAll(tierBenefitRows('Select', benefitByName, new List<String>{
+        links.addAll(tierBenefitRows(tierIdsByCode.get('Access'), benefitByName, new List<String>{ 'Home club access', 'Digital coaching hub' }));
+        links.addAll(tierBenefitRows(tierIdsByCode.get('Select'), benefitByName, new List<String>{
             'Home club access',
             'Guest passes (2 per month)',
             'Unlimited studio classes',
             'Digital coaching hub'
         }));
-        links.addAll(tierBenefitRows('Premier', benefitByName, new List<String>{
+        links.addAll(tierBenefitRows(tierIdsByCode.get('Premier'), benefitByName, new List<String>{
             'Home club access',
             'Regional network privileges',
             'Guest passes (2 per month)',
@@ -276,7 +296,7 @@ public without sharing class MembershipDemoService {
             'Spa & recovery discount',
             'Digital coaching hub'
         }));
-        links.addAll(tierBenefitRows('Corporate', benefitByName, new List<String>{
+        links.addAll(tierBenefitRows(tierIdsByCode.get('Corporate'), benefitByName, new List<String>{
             'Home club access',
             'Regional network privileges',
             'Full network passport',
@@ -288,16 +308,20 @@ public without sharing class MembershipDemoService {
         insert links;
     }
 
-    private static void insertLocationPricing(List<Location__c> locs) {
+    private static void insertLocationPricing(List<Location__c> locs, Map<String, Id> tierIdsByCode) {
         Integer maxClubs = Math.min(8, locs.size());
         List<String> tiers = new List<String>{ 'Access', 'Select', 'Premier', 'Corporate' };
         List<Location_Access_Price__c> laps = new List<Location_Access_Price__c>();
         for (Integer i = 0; i < maxClubs; i++) {
             Id locId = locs[i].Id;
             for (String tier : tiers) {
+                Id tid = tierIdsByCode.get(tier);
+                if (tid == null) {
+                    continue;
+                }
                 laps.add(new Location_Access_Price__c(
                     Location__c = locId,
-                    Membership_Tier__c = tier,
+                    Tier_Definition__c = tid,
                     Monthly_Rate__c = standardMonthlyRate(i, tier),
                     Access_Scope__c = accessScopeForTier(tier, i)
                 ));
@@ -466,12 +490,14 @@ public without sharing class MembershipDemoService {
             );
         }
 
+        Map<String, Id> tierIdsByCode = upsertCanonicalTierDefinitions();
+
         List<Location__c> locs = buildDemoLocations();
         insert locs;
 
         Map<String, Id> benefitIds = insertBenefitDefinitions();
-        insertTierBenefitLinks(benefitIds);
-        insertLocationPricing(locs);
+        insertTierBenefitLinks(benefitIds, tierIdsByCode);
+        insertLocationPricing(locs, tierIdsByCode);
         insertPromotionCampaigns();
 
         Decimal ratePremierNY = standardMonthlyRate(0, 'Premier');
@@ -482,7 +508,7 @@ public without sharing class MembershipDemoService {
         mems.add(new Membership__c(
             Contact__c = demoContactIds[0],
             Location__c = locs[0].Id,
-            Tier__c = 'Premier',
+            Tier_Definition__c = tierIdsByCode.get('Premier'),
             Status__c = 'Active',
             Start_Date__c = Date.today().addDays(-120),
             Monthly_Visit_Goal__c = 10,
@@ -499,7 +525,7 @@ public without sharing class MembershipDemoService {
         mems.add(new Membership__c(
             Contact__c = demoContactIds[1],
             Location__c = locs[1].Id,
-            Tier__c = 'Select',
+            Tier_Definition__c = tierIdsByCode.get('Select'),
             Status__c = 'At_Risk',
             Start_Date__c = Date.today().addDays(-200),
             Monthly_Visit_Goal__c = 8,
@@ -517,7 +543,7 @@ public without sharing class MembershipDemoService {
         mems.add(new Membership__c(
             Contact__c = demoContactIds[2],
             Location__c = locs[2].Id,
-            Tier__c = 'Corporate',
+            Tier_Definition__c = tierIdsByCode.get('Corporate'),
             Status__c = 'Trial',
             Start_Date__c = Date.today().addDays(-14),
             Monthly_Visit_Goal__c = 6,

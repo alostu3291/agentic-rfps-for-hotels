@@ -69,7 +69,7 @@ public with sharing class MembershipRecordController {
         }
 
         List<Membership__c> rows = [
-            SELECT Id, Name, Tier__c, Status__c, Engagement_Score__c, Risk_Level__c,
+            SELECT Id, Name, Tier_Definition__r.Name, Tier_Definition__r.Tier_Code__c, Status__c, Engagement_Score__c, Risk_Level__c,
                    Start_Date__c, Visits_Last_30_Days__c, Monthly_Visit_Goal__c,
                    Promo_Code_Used__c, Dues_Current__c, Last_Collections_Email_Sent__c,
                    Current_Monthly_Rate__c, Collections_Exposure_Amount__c,
@@ -104,7 +104,7 @@ public with sharing class MembershipRecordController {
         } else {
             p.photoUrl = null;
         }
-        p.tier = m.Tier__c;
+        p.tier = m.Tier_Definition__r != null ? m.Tier_Definition__r.Name : '';
         p.statusApi = m.Status__c;
         p.statusLabel = friendlyStatus(m.Status__c);
         p.engagementScore = m.Engagement_Score__c != null ? m.Engagement_Score__c.intValue() : 0;

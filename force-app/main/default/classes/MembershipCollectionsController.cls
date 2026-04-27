@@ -57,7 +57,7 @@ public with sharing class MembershipCollectionsController {
         List<Membership__c> rows;
         if (locId == null) {
             rows = [
-                SELECT Id, Name, Tier__c, Status__c, Risk_Level__c, Dues_Current__c,
+                SELECT Id, Name, Tier_Definition__r.Name, Status__c, Risk_Level__c, Dues_Current__c,
                        Collections_Exposure_Amount__c, Current_Monthly_Rate__c,
                        Contact__r.Name, Location__r.Name
                 FROM Membership__c
@@ -71,7 +71,7 @@ public with sharing class MembershipCollectionsController {
             ];
         } else {
             rows = [
-                SELECT Id, Name, Tier__c, Status__c, Risk_Level__c, Dues_Current__c,
+                SELECT Id, Name, Tier_Definition__r.Name, Status__c, Risk_Level__c, Dues_Current__c,
                        Collections_Exposure_Amount__c, Current_Monthly_Rate__c,
                        Contact__r.Name, Location__r.Name
                 FROM Membership__c

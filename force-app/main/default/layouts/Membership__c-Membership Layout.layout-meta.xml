@@ -28,7 +28,7 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Required</behavior>
-                <field>Tier__c</field>
+                <field>Tier_Definition__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Required</behavior>

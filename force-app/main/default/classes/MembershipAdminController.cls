@@ -25,6 +25,15 @@ public without sharing class MembershipAdminController {
         @AuraEnabled public String endDateLabel;
     }
 
+    public class TierInfoDto {
+        @AuraEnabled public Id id;
+        @AuraEnabled public String tierCode;
+        @AuraEnabled public String name;
+        @AuraEnabled public Decimal sortOrder;
+        @AuraEnabled public Boolean active;
+        @AuraEnabled public String description;
+    }
+
     public class LocationPricingRowDto {
         @AuraEnabled public Id locationId;
         @AuraEnabled public String locationName;
@@ -33,24 +42,40 @@ public without sharing class MembershipAdminController {
     }
 
     public class AdminConsolePayload {
+        /** Ordered tier codes — keys for tierBenefitIncluded and pricing maps. */
         @AuraEnabled public List<String> tiers;
+        @AuraEnabled public List<TierInfoDto> tierDefinitions;
         @AuraEnabled public List<BenefitDto> benefits;
         @AuraEnabled public Map<String, Map<String, Boolean>> tierBenefitIncluded;
         @AuraEnabled public List<LocationPricingRowDto> pricingGrid;
         @AuraEnabled public List<PromoDto> promotions;
     }
 
-    private static final List<String> TIER_ORDER = new List<String>{
-        'Access',
-        'Select',
-        'Premier',
-        'Corporate'
-    };
-
     @AuraEnabled
     public static AdminConsolePayload loadAdminConsole() {
         AdminConsolePayload out = new AdminConsolePayload();
-        out.tiers = new List<String>(TIER_ORDER);
+
+        List<Membership_Tier_Definition__c> tierDefs = [
+            SELECT Id, Name, Tier_Code__c, Sort_Order__c, Active__c, Description__c
+            FROM Membership_Tier_Definition__c
+            ORDER BY Sort_Order__c NULLS LAST, Name
+        ];
+
+        List<String> tierCodes = new List<String>();
+        List<TierInfoDto> infoList = new List<TierInfoDto>();
+        for (Membership_Tier_Definition__c td : tierDefs) {
+            tierCodes.add(td.Tier_Code__c);
+            TierInfoDto ti = new TierInfoDto();
+            ti.id = td.Id;
+            ti.tierCode = td.Tier_Code__c;
+            ti.name = td.Name;
+            ti.sortOrder = td.Sort_Order__c;
+            ti.active = td.Active__c == true;
+            ti.description = td.Description__c;
+            infoList.add(ti);
+        }
+        out.tiers = tierCodes;
+        out.tierDefinitions = infoList;
 
         List<Benefit_Definition__c> benefitRows = [
             SELECT Id, Name, Category__c, Summary__c, Sort_Order__c
@@ -71,7 +96,7 @@ public without sharing class MembershipAdminController {
         out.benefits = bdto;
 
         Map<String, Map<String, Boolean>> matrix = new Map<String, Map<String, Boolean>>();
-        for (String t : TIER_ORDER) {
+        for (String t : tierCodes) {
             matrix.put(t, new Map<String, Boolean>());
             for (BenefitDto d : bdto) {
                 matrix.get(t).put(String.valueOf(d.id), false);
@@ -79,11 +104,11 @@ public without sharing class MembershipAdminController {
         }
 
         List<Membership_Tier_Benefit__c> links = [
-            SELECT Benefit_Definition__c, Membership_Tier__c
+            SELECT Benefit_Definition__c, Tier_Definition__r.Tier_Code__c
             FROM Membership_Tier_Benefit__c
         ];
         for (Membership_Tier_Benefit__c row : links) {
-            String tier = row.Membership_Tier__c;
+            String tier = row.Tier_Definition__r != null ? row.Tier_Definition__r.Tier_Code__c : null;
             Id bid = row.Benefit_Definition__c;
             if (tier != null && matrix.containsKey(tier) && bid != null) {
                 Map<String, Boolean> tierRow = matrix.get(tier);
@@ -109,12 +134,15 @@ public without sharing class MembershipAdminController {
                 locIds.add(L.Id);
             }
             for (Location_Access_Price__c lap : [
-                SELECT Location__c, Membership_Tier__c, Monthly_Rate__c, Access_Scope__c
+                SELECT Location__c, Tier_Definition__r.Tier_Code__c, Monthly_Rate__c, Access_Scope__c
                 FROM Location_Access_Price__c
                 WHERE Location__c IN :locIds
             ]) {
-                String k = String.valueOf(lap.Location__c) + '|' + lap.Membership_Tier__c;
-                lapKey.put(k, lap);
+                String code = lap.Tier_Definition__r != null ? lap.Tier_Definition__r.Tier_Code__c : null;
+                if (code != null) {
+                    String k = String.valueOf(lap.Location__c) + '|' + code;
+                    lapKey.put(k, lap);
+                }
             }
         }
 
@@ -125,7 +153,7 @@ public without sharing class MembershipAdminController {
             row.locationName = loc.Name;
             row.rateByTier = new Map<String, Decimal>();
             row.scopeByTier = new Map<String, String>();
-            for (String tier : TIER_ORDER) {
+            for (String tier : tierCodes) {
                 Location_Access_Price__c lap = lapKey.get(String.valueOf(loc.Id) + '|' + tier);
                 if (lap != null) {
                     row.rateByTier.put(tier, lap.Monthly_Rate__c);
@@ -163,6 +191,43 @@ public without sharing class MembershipAdminController {
         out.promotions = plist;
 
         return out;
+    }
+
+    /**
+     * Creates a new catalog tier (product level). Tier code is permanent and used in matrices and integrations.
+     */
+    @AuraEnabled
+    public static Id createMembershipTier(String tierCode, String displayName, Decimal sortOrder, String description) {
+        if (String.isBlank(tierCode) || String.isBlank(displayName)) {
+            throw new AuraHandledException('Tier code and display name are required.');
+        }
+        String code = tierCode.trim();
+        if (code.length() > 80) {
+            throw new AuraHandledException('Tier code must be 80 characters or fewer.');
+        }
+        if (!Pattern.matches('^[A-Za-z][A-Za-z0-9_]*$', code)) {
+            throw new AuraHandledException(
+                'Tier code must start with a letter and contain only letters, numbers, and underscores (no spaces).'
+            );
+        }
+
+        Membership_Tier_Definition__c row = new Membership_Tier_Definition__c(
+            Name = displayName.trim(),
+            Tier_Code__c = code,
+            Sort_Order__c = sortOrder,
+            Active__c = true,
+            Description__c = description
+        );
+        try {
+            insert row;
+        } catch (DmlException e) {
+            String em = e.getDmlMessage(0);
+            if (em != null && em.containsIgnoreCase('duplicate')) {
+                throw new AuraHandledException('A tier with this code already exists. Choose a different tier code.');
+            }
+            throw new AuraHandledException(em != null ? em : e.getMessage());
+        }
+        return row.Id;
     }
 
     private static String friendlyScope(String api) {

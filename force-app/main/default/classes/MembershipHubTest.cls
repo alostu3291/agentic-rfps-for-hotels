@@ -1,5 +1,14 @@
 @IsTest
 private class MembershipHubTest {
+    @testSetup
+    static void seedTiers() {
+        MembershipTierTestFactory.upsertCanonicalTiers();
+    }
+
+    private static Id tierId(String tierCode) {
+        return [SELECT Id FROM Membership_Tier_Definition__c WHERE Tier_Code__c = :tierCode LIMIT 1].Id;
+    }
+
     @IsTest
     static void dashboard_and_logs_smoke() {
         Contact c = new Contact(LastName = 'MemberTest');
@@ -7,7 +16,7 @@ private class MembershipHubTest {
 
         Membership__c m = new Membership__c(
             Contact__c = c.Id,
-            Tier__c = 'Access',
+            Tier_Definition__c = tierId('Access'),
             Status__c = 'Active',
             Start_Date__c = Date.today().addDays(-90),
             Monthly_Visit_Goal__c = 8,
@@ -37,7 +46,7 @@ private class MembershipHubTest {
 
         Membership__c m = new Membership__c(
             Contact__c = c.Id,
-            Tier__c = 'Access',
+            Tier_Definition__c = tierId('Access'),
             Status__c = 'Active',
             Start_Date__c = Date.today().addDays(-10),
             Max_Freezes_Per_Year__c = 2,
@@ -61,7 +70,7 @@ private class MembershipHubTest {
 
         Membership__c m = new Membership__c(
             Contact__c = c.Id,
-            Tier__c = 'Access',
+            Tier_Definition__c = tierId('Access'),
             Status__c = 'Active',
             Start_Date__c = Date.today().addDays(-90),
             Max_Freezes_Per_Year__c = 2,
@@ -95,7 +104,7 @@ private class MembershipHubTest {
 
         Membership__c m = new Membership__c(
             Contact__c = c.Id,
-            Tier__c = 'Access',
+            Tier_Definition__c = tierId('Access'),
             Status__c = 'Active',
             Start_Date__c = Date.today().addDays(-90),
             Max_Freezes_Per_Year__c = 2,
@@ -135,7 +144,7 @@ private class MembershipHubTest {
 
         Membership__c m = new Membership__c(
             Contact__c = c.Id,
-            Tier__c = 'Access',
+            Tier_Definition__c = tierId('Access'),
             Status__c = 'Active',
             Start_Date__c = Date.today().addDays(-120),
             Monthly_Visit_Goal__c = 8,
@@ -177,7 +186,7 @@ private class MembershipHubTest {
 
         Membership__c m = new Membership__c(
             Contact__c = c.Id,
-            Tier__c = 'Access',
+            Tier_Definition__c = tierId('Access'),
             Status__c = 'Active',
             Start_Date__c = Date.today().addDays(-120),
             Max_Freezes_Per_Year__c = 2,
@@ -221,7 +230,7 @@ private class MembershipHubTest {
         Membership__c m = new Membership__c(
             Contact__c = c.Id,
             Location__c = loc.Id,
-            Tier__c = 'Access',
+            Tier_Definition__c = tierId('Access'),
             Status__c = 'Active',
             Start_Date__c = Date.today(),
             Monthly_Visit_Goal__c = 6,

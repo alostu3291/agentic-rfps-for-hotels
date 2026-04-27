@@ -2,6 +2,7 @@
 private class MembershipCollectionsControllerTest {
     @IsTest
     static void workspace_and_bundle_return_rows() {
+        Map<String, Id> tierMap = MembershipTierTestFactory.upsertCanonicalTiers();
         Contact c = new Contact(LastName = 'CollWS');
         insert c;
         Location__c loc = new Location__c(Name = 'Collections Test Club', Active__c = true);
@@ -11,7 +12,7 @@ private class MembershipCollectionsControllerTest {
         Membership__c m = new Membership__c(
             Contact__c = c.Id,
             Location__c = loc.Id,
-            Tier__c = 'Access',
+            Tier_Definition__c = tierMap.get('Access'),
             Status__c = 'At_Risk',
             Start_Date__c = Date.today().addDays(-100),
             Monthly_Visit_Goal__c = 6,

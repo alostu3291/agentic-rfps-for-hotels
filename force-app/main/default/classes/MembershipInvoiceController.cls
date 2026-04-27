@@ -80,7 +80,7 @@ public with sharing class MembershipInvoiceController {
         }
 
         List<Membership__c> rows = [
-            SELECT Id, Name, Tier__c, Status__c, Start_Date__c, Current_Monthly_Rate__c, Dues_Current__c,
+            SELECT Id, Name, Tier_Definition__r.Name, Tier_Definition__r.Tier_Code__c, Status__c, Start_Date__c, Current_Monthly_Rate__c, Dues_Current__c,
                    Promo_Code_Used__c, Contract_Language__c, Billing_Agreement__c,
                    Location__r.Name, Contact__r.Name
             FROM Membership__c
@@ -95,9 +95,11 @@ public with sharing class MembershipInvoiceController {
         out.membershipNumber = m.Name;
         out.memberName = m.Contact__r != null ? m.Contact__r.Name : '';
         out.homeClubName = m.Location__r != null ? m.Location__r.Name : '—';
-        out.tierLabel = m.Tier__c != null ? m.Tier__c.replace('_', ' ') : '';
+        out.tierLabel = m.Tier_Definition__r != null ? m.Tier_Definition__r.Name : '';
         out.statusLabel = m.Status__c != null ? m.Status__c.replace('_', ' ') : '';
-        out.accessScopeNarrative = accessNarrativeForTier(m.Tier__c);
+        out.accessScopeNarrative = accessNarrativeForTier(
+            m.Tier_Definition__r != null ? m.Tier_Definition__r.Tier_Code__c : null
+        );
         out.billingAgreementLabel = billingAgreementDisplay(m.Billing_Agreement__c);
         out.contractLanguageLabel = contractLanguageDisplay(m.Contract_Language__c);
         out.currentRateDisplay =

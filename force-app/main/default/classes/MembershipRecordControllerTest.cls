@@ -8,9 +8,10 @@ private class MembershipRecordControllerTest {
         c.Demo_Photo_URL__c = 'https://example.com/demo.jpg';
         update c;
 
+        Map<String, Id> tierMap = MembershipTierTestFactory.upsertCanonicalTiers();
         Membership__c m = new Membership__c(
             Contact__c = c.Id,
-            Tier__c = 'Premier',
+            Tier_Definition__c = tierMap.get('Premier'),
             Status__c = 'Active',
             Start_Date__c = Date.today().addDays(-60),
             Monthly_Visit_Goal__c = 10,

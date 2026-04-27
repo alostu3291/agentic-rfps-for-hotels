@@ -2,12 +2,13 @@
 private class MembershipInvoiceControllerTest {
     @IsTest
     static void getRecentInvoices_returns_rows() {
+        Map<String, Id> tierMap = MembershipTierTestFactory.upsertCanonicalTiers();
         Contact c = new Contact(LastName = 'InvoiceTest');
         insert c;
 
         Membership__c m = new Membership__c(
             Contact__c = c.Id,
-            Tier__c = 'Access',
+            Tier_Definition__c = tierMap.get('Access'),
             Status__c = 'Active',
             Start_Date__c = Date.today(),
             Monthly_Visit_Goal__c = 6,
@@ -50,6 +51,7 @@ private class MembershipInvoiceControllerTest {
 
     @IsTest
     static void getContractSnapshot_returns_summary() {
+        Map<String, Id> tierMap = MembershipTierTestFactory.upsertCanonicalTiers();
         Contact c = new Contact(LastName = 'Snap', FirstName = 'Contract');
         insert c;
         Location__c loc = new Location__c(Name = 'Chicago Demo Club', Active__c = true);
@@ -58,7 +60,7 @@ private class MembershipInvoiceControllerTest {
         Membership__c m = new Membership__c(
             Contact__c = c.Id,
             Location__c = loc.Id,
-            Tier__c = 'Premier',
+            Tier_Definition__c = tierMap.get('Premier'),
             Status__c = 'Active',
             Start_Date__c = Date.today().addDays(-60),
             Monthly_Visit_Goal__c = 8,

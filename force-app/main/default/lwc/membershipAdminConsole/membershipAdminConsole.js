@@ -1,6 +1,8 @@
 import { LightningElement } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
+import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import loadAdminConsole from '@salesforce/apex/MembershipAdminController.loadAdminConsole';
+import createMembershipTier from '@salesforce/apex/MembershipAdminController.createMembershipTier';
 
 const TIER_KEYS = ['Access', 'Select', 'Premier', 'Corporate'];
 
@@ -9,6 +11,12 @@ export default class MembershipAdminConsole extends NavigationMixin(LightningEle
     payload;
     /** @type { unknown } */
     error;
+
+    newTierCode = '';
+    newTierName = '';
+    newTierSort = '';
+    newTierDescription = '';
+    tierCreateBusy = false;
 
     connectedCallback() {
         this.refreshCatalog();
@@ -78,7 +86,53 @@ export default class MembershipAdminConsole extends NavigationMixin(LightningEle
     }
 
     get tierColumns() {
+        const defs = this.payload?.tierDefinitions;
+        if (defs && defs.length > 0) {
+            return defs.map((d) => ({
+                key: d.tierCode,
+                label: d.active === false ? `${d.name} (inactive)` : d.name
+            }));
+        }
         return (this.payload?.tiers || TIER_KEYS).map((t) => ({ key: t, label: t }));
+    }
+
+    get tierCardRows() {
+        const defs = this.payload?.tierDefinitions || [];
+        return defs.map((d, idx) => {
+            const active = d.active !== false;
+            const code = (d.tierCode || '').trim();
+            const codeLabel = `TIER_${idx + 1}`;
+            return {
+                id: d.id,
+                name: d.name || code || 'Tier',
+                tierCode: code,
+                active,
+                codeLabel,
+                cardClass: active
+                    ? 'mac-card mac-card_tier mac-card_tier_on'
+                    : 'mac-card mac-card_tier mac-card_tier_off',
+                iconBgClass: active ? 'mac-tier-icon-bg mac-tier-icon-bg_on' : 'mac-tier-icon-bg mac-tier-icon-bg_off',
+                summaryLine: this.describeTierCard(d)
+            };
+        });
+    }
+
+    describeTierCard(d) {
+        if (d.description && d.description.trim().length > 0) {
+            return d.description.trim();
+        }
+        const code = (d.tierCode || '').toLowerCase();
+        const fallbacks = {
+            access:    'Home club access and digital coaching. Entry point into the membership program.',
+            select:    'Regional studio access, guest passes, and unlimited classes included.',
+            premier:   'Full regional network with spa perks, coaching, and priority booking.',
+            corporate: 'Employer-sponsored tier with full network access and HR utilization reporting.'
+        };
+        return fallbacks[code] || 'Add benefit links and club pricing rows to complete this tier.';
+    }
+
+    get hasTierDefinitions() {
+        return (this.payload?.tierDefinitions || []).length > 0;
     }
 
     get pricingRows() {
@@ -129,6 +183,73 @@ export default class MembershipAdminConsole extends NavigationMixin(LightningEle
             n *= 100;
         }
         return `${n.toFixed(0)}%`;
+    }
+
+    handleNewTierCodeChange(event) {
+        this.newTierCode = event.target.value || '';
+    }
+
+    handleNewTierNameChange(event) {
+        this.newTierName = event.target.value || '';
+    }
+
+    handleNewTierSortChange(event) {
+        this.newTierSort = event.target.value || '';
+    }
+
+    handleNewTierDescriptionChange(event) {
+        this.newTierDescription = event.target.value || '';
+    }
+
+    get tierCreateDisabled() {
+        return (
+            this.tierCreateBusy ||
+            !(this.newTierCode || '').trim() ||
+            !(this.newTierName || '').trim()
+        );
+    }
+
+    async handleCreateTier() {
+        if (this.tierCreateDisabled) return;
+        this.tierCreateBusy = true;
+        try {
+            let sortNum = null;
+            if ((this.newTierSort || '').trim() !== '') {
+                const n = Number(this.newTierSort);
+                if (!Number.isNaN(n)) sortNum = n;
+            }
+            await createMembershipTier({
+                tierCode: this.newTierCode.trim(),
+                displayName: this.newTierName.trim(),
+                sortOrder: sortNum,
+                description: this.newTierDescription || ''
+            });
+            this.newTierCode = '';
+            this.newTierName = '';
+            this.newTierSort = '';
+            this.newTierDescription = '';
+            await this.refreshCatalog();
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Tier created',
+                    message:
+                        'New tier is available for memberships and catalog rows. Add benefit links and location pricing for this tier.',
+                    variant: 'success'
+                })
+            );
+        } catch (e) {
+            const msg = e.body?.message || e.message || 'Could not create tier.';
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Tier not created',
+                    message: msg,
+                    variant: 'error',
+                    mode: 'sticky'
+                })
+            );
+        } finally {
+            this.tierCreateBusy = false;
+        }
     }
 
     /** Quick-open standard new record forms for catalog administrators. */

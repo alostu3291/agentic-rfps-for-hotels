@@ -118,7 +118,7 @@ public with sharing class MembershipCommandCenterController {
         List<Membership__c> rows;
         if (locId == null) {
             rows = [
-                SELECT Id, Name, Tier__c, Status__c, Engagement_Score__c, Risk_Level__c,
+                SELECT Id, Name, Tier_Definition__r.Name, Status__c, Engagement_Score__c, Risk_Level__c,
                        Visits_Last_30_Days__c, Monthly_Visit_Goal__c,
                        Contact__r.Name, Location__r.Name
                 FROM Membership__c
@@ -127,7 +127,7 @@ public with sharing class MembershipCommandCenterController {
             ];
         } else {
             rows = [
-                SELECT Id, Name, Tier__c, Status__c, Engagement_Score__c, Risk_Level__c,
+                SELECT Id, Name, Tier_Definition__r.Name, Status__c, Engagement_Score__c, Risk_Level__c,
                        Visits_Last_30_Days__c, Monthly_Visit_Goal__c,
                        Contact__r.Name, Location__r.Name
                 FROM Membership__c
@@ -144,7 +144,7 @@ public with sharing class MembershipCommandCenterController {
             mr.id = m.Id;
             mr.name = m.Name;
             mr.memberName = m.Contact__r != null ? m.Contact__r.Name : '';
-            mr.tier = m.Tier__c;
+            mr.tier = m.Tier_Definition__r != null ? m.Tier_Definition__r.Name : '';
             mr.status = friendlyStatus(m.Status__c);
             mr.engagementScore = m.Engagement_Score__c != null ? m.Engagement_Score__c.intValue() : 0;
             mr.visits30 = m.Visits_Last_30_Days__c;

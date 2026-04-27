@@ -10,6 +10,7 @@
         <members>Location_Access_Price__c</members>
         <members>Promotion_Campaign__c</members>
         <members>Membership_Invoice__c</members>
+        <members>Membership_Tier_Definition__c</members>
         <name>CustomObject</name>
     </types>
     <types>
@@ -26,6 +27,7 @@
         <members>MembershipInvoiceControllerTest</members>
         <members>MembershipCollectionsController</members>
         <members>MembershipCollectionsControllerTest</members>
+        <members>MembershipTierTestFactory</members>
         <name>ApexClass</name>
     </types>
     <types>

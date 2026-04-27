@@ -85,6 +85,49 @@
     align-self: flex-start;
 }
 
+.mac-header_actions_stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    min-width: min(100%, 320px);
+}
+
+.mac-tier-quickcreate {
+    padding: 1rem 1.1rem;
+    border-radius: var(--mac-radius);
+    border: 1px solid var(--mac-border);
+    background: var(--mac-card);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.mac-tier-quickcreate-label {
+    margin: 0 0 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--mac-muted);
+    text-transform: uppercase;
+}
+
+.mac-tier-quickcreate-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+}
+
+.mac-tier-quickcreate-fields lightning-input {
+    --slds-c-input-spacing-block-start: 0;
+}
+
+.mac-tier-quickcreate-desc {
+    margin-top: 0.65rem;
+}
+
+.mac-tier-quickcreate-submit {
+    margin-top: 0.85rem;
+}
+
 .mac-create-btn {
     border-radius: 999px;
 }
@@ -330,4 +373,101 @@
     margin: 0.6rem 0 0;
     font-size: 0.78rem;
     color: var(--mac-muted);
+}
+
+.mac-section_tiers {
+    border-left: 4px solid var(--mac-accent);
+}
+
+/* ── Tier cards ── */
+.mac-tier-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.mac-card_tier {
+    transition: box-shadow 0.15s ease;
+}
+
+.mac-card_tier_on {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.mac-card_tier_off {
+    opacity: 0.80;
+    filter: saturate(0.7);
+}
+
+.mac-tier-card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.65rem;
+}
+
+/* Icon bubble + pulse — mirrors AI agents panel */
+.mac-tier-icon-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.mac-tier-icon-bg {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mac-tier-icon-bg_on {
+    background: #e8f5e9;
+    --sds-c-icon-color-foreground-default: #2e844a;
+}
+
+.mac-tier-icon-bg_off {
+    background: #f0f0f0;
+    --sds-c-icon-color-foreground-default: #9e9e9e;
+}
+
+/* Exact pulse-ring from the AI agents panel */
+.mac-tier-pulse-ring {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #2e844a;
+    border: 2px solid var(--mac-card);
+    animation: macTierPulse 2s infinite;
+}
+
+@keyframes macTierPulse {
+    0%   { box-shadow: 0 0 0 0   rgba(46, 132, 74, 0.5); }
+    70%  { box-shadow: 0 0 0 6px rgba(46, 132, 74, 0);   }
+    100% { box-shadow: 0 0 0 0   rgba(46, 132, 74, 0);   }
+}
+
+.mac-tier-card-cat {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--mac-muted);
+    margin: 0;
+}
+
+.mac-tier-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 0.3rem;
+    line-height: 1.25;
+}
+
+.mac-tier-card-body {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--mac-muted);
+    line-height: 1.45;
 }

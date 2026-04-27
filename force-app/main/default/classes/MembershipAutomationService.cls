@@ -200,7 +200,7 @@ public with sharing class MembershipAutomationService {
             return new RoutingResult(target, detail);
         }
 
-        if ('Corporate'.equalsIgnoreCase(m.Tier__c)) {
+        if (m.Tier_Definition__r != null && 'Corporate'.equalsIgnoreCase(m.Tier_Definition__r.Tier_Code__c)) {
             Id target = managerOrSelf(ownerAnchor);
             String detail = target == ownerAnchor
                 ? 'Corporate tier — coordinator has no manager; routed to membership owner'
@@ -230,7 +230,9 @@ public with sharing class MembershipAutomationService {
         }
 
         Membership__c m = [
-            SELECT Id, OwnerId, Status__c, Start_Date__c, Tier__c, Risk_Level__c,
+            SELECT Id, OwnerId, Status__c, Start_Date__c,
+                   Tier_Definition__r.Tier_Code__c,
+                   Risk_Level__c,
                    Freezes_Used_Rolling_Year__c, Max_Freezes_Per_Year__c,
                    Contact__c, Contact__r.Name,
                    Location__r.Id, Location__r.Freeze_Approver__c
@@ -587,7 +589,7 @@ public with sharing class MembershipAutomationService {
         Datetime sentAt = System.now();
 
         Decimal monthlyRate = m.Current_Monthly_Rate__c != null ? m.Current_Monthly_Rate__c : Decimal.valueOf('149');
-        Decimal exposure = monthlyRate.multiply(Decimal.valueOf('2.35')).setScale(2);
+        Decimal exposure = (monthlyRate * Decimal.valueOf('2.35')).setScale(2);
 
         update new Membership__c(
             Id = membershipId,

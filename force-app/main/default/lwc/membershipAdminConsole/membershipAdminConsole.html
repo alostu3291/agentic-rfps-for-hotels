@@ -51,6 +51,11 @@
                         onselect={handleCreateCatalogItem}
                     >
                         <lightning-menu-item
+                            value="Membership_Tier_Definition__c"
+                            label="Membership tier definition"
+                            prefix-icon-name="utility:strategy"
+                        ></lightning-menu-item>
+                        <lightning-menu-item
                             value="Benefit_Definition__c"
                             label="Benefit definition"
                             prefix-icon-name="utility:picklist_choice"
@@ -73,6 +78,41 @@
                     </lightning-button-menu>
                 </div>
             </header>
+
+            <section class="mac-section">
+                <h2 class="mac-sec-title">Membership tiers</h2>
+                <p class="mac-sec-sub">Product tiers used in pricing matrices and enrollments. A glowing green dot means the tier is active.</p>
+                <template if:true={hasTierDefinitions}>
+                    <div class="mac-tier-cards">
+                        <template for:each={tierCardRows} for:item="td">
+                            <article key={td.id} class={td.cardClass}>
+                                <div class="mac-tier-card-head">
+                                    <div class="mac-tier-icon-wrap">
+                                        <div class={td.iconBgClass}>
+                                            <lightning-icon
+                                                icon-name="utility:strategy"
+                                                size="small"
+                                                class="mac-tier-icon"
+                                            ></lightning-icon>
+                                        </div>
+                                        <template if:true={td.active}>
+                                            <span
+                                                class="mac-tier-pulse-ring"
+                                                role="img"
+                                                aria-label="Active"
+                                                title="Active — available for enrollments"
+                                            ></span>
+                                        </template>
+                                    </div>
+                                    <p class="mac-tier-card-cat">{td.codeLabel}</p>
+                                </div>
+                                <h3 class="mac-tier-card-title">{td.name}</h3>
+                                <p class="mac-tier-card-body">{td.summaryLine}</p>
+                            </article>
+                        </template>
+                    </div>
+                </template>
+            </section>
 
             <section class="mac-section">
                 <h2 class="mac-sec-title">Benefit definitions</h2>
